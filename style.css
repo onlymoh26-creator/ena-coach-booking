@@ -1,0 +1,96 @@
+/* ENA COACH — style.css
+   External stylesheet for the ENA Coach booking homepage.
+   Orange / charcoal / soft-grey visual system.
+*/
+:root {
+  --ena-orange: #f58220;
+  --ena-orange-dark: #d96712;
+  --ena-black: #171717;
+  --ena-charcoal: #242424;
+  --ena-grey: #6b7280;
+  --ena-light: #f5f6f7;
+  --ena-white: #ffffff;
+  --ena-border: #e5e7eb;
+  --ena-radius: 16px;
+  --ena-shadow: 0 10px 28px rgba(20, 20, 20, .08);
+}
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body {
+  margin: 0;
+  color: var(--ena-black);
+  background: var(--ena-light);
+  font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  line-height: 1.55;
+}
+img { max-width: 100%; height: auto; }
+a { color: inherit; }
+button, input, select, textarea { font: inherit; }
+button, [type="submit"] {
+  cursor: pointer;
+}
+button:disabled, [type="submit"]:disabled {
+  cursor: not-allowed;
+  opacity: .55;
+}
+.container, .wrapper, main {
+  width: min(1120px, calc(100% - 32px));
+  margin-inline: auto;
+}
+header, .site-header, nav {
+  position: relative;
+}
+header, .site-header {
+  background: var(--ena-white);
+}
+.logo, .site-logo, header img[alt*="ENA"], header img[alt*="Ena"] {
+  object-fit: contain;
+}
+section { scroll-margin-top: 84px; }
+.card, .booking-card, .route-card, .feature-card {
+  background: var(--ena-white);
+  border: 1px solid var(--ena-border);
+  border-radius: var(--ena-radius);
+  box-shadow: var(--ena-shadow);
+}
+input, select, textarea {
+  width: 100%;
+  min-height: 46px;
+  padding: 11px 13px;
+  border: 1px solid #d1d5db;
+  border-radius: 10px;
+  background: #fff;
+  color: var(--ena-black);
+}
+input:focus, select:focus, textarea:focus {
+  outline: 3px solid rgba(245, 130, 32, .2);
+  border-color: var(--ena-orange);
+}
+label { display: block; font-weight: 600; margin-bottom: 6px; }
+button, .btn, .button, .primary-btn {
+  border: 0;
+  border-radius: 11px;
+  padding: 12px 18px;
+  font-weight: 700;
+  background: var(--ena-orange);
+  color: #fff;
+  transition: background .18s ease, transform .18s ease;
+}
+button:hover, .btn:hover, .button:hover, .primary-btn:hover {
+  background: var(--ena-orange-dark);
+}
+button:active, .btn:active, .button:active { transform: translateY(1px); }
+.secondary-btn, .btn-secondary {
+  background: var(--ena-charcoal);
+}
+.secondary-btn:hover, .btn-secondary:hover { background: #000; }
+.notice, .message, [role="status"] {
+  border-radius: 10px;
+  padding: 12px 14px;
+}
+footer { color: #d1d5db; background: var(--ena-charcoal); }
+@media (max-width: 640px) {
+  .container, .wrapper, main { width: min(100% - 24px, 1120px); }
+  section { padding-inline: 0; }
+  button, .btn, .button, .primary-btn { min-height: 44px; }
+}
