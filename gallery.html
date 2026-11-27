@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#f47721">
+  <meta name="description" content="Explore ENA COACH fleet and travel photos. Exemplary Service.">
+  <title>Gallery | ENA COACH</title>
+  <style>
+    :root{--orange:#f47721;--orange-dark:#d85e0d;--black:#171717;--grey:#555b63;--line:#e7e9ec;--light:#f5f6f7;--white:#fff;}
+    *{box-sizing:border-box}
+    body{margin:0;font-family:Arial,Helvetica,sans-serif;color:var(--black);background:#fff;line-height:1.5}
+    a{color:inherit;text-decoration:none}button{font:inherit}
+    .container{width:min(1160px,calc(100% - 36px));margin:0 auto}
+    .topline{background:var(--black);color:#eee;font-size:12px}
+    .topline-inner{min-height:34px;display:flex;align-items:center;justify-content:space-between;gap:12px}
+    .topline strong{color:var(--orange)}
+    header{position:sticky;top:0;z-index:10;background:#fff;border-bottom:1px solid #eee}
+    .header-inner{min-height:82px;display:flex;align-items:center;justify-content:space-between;gap:18px}
+    .brand{display:flex;align-items:center;gap:10px}
+    .brand img{width:60px;height:54px;object-fit:contain}
+    .brand-name{font-size:22px;font-weight:900;line-height:1.05}
+    .slogan{font-size:9px;color:var(--orange-dark);letter-spacing:1.5px;font-weight:800;margin-top:5px}
+    nav{display:flex;align-items:center;gap:22px;font-size:13px;font-weight:700}
+    nav a:hover,nav a.active{color:var(--orange-dark)}
+    .nav-cta{background:var(--orange);color:#fff;padding:11px 16px;border-radius:8px}
+    .menu-toggle{display:none;background:#fff;border:1px solid var(--line);border-radius:8px;padding:8px 12px;font-size:22px}
+    .page-intro{padding:42px 0 20px;text-align:center}
+    .eyebrow{color:var(--orange-dark);font-size:11px;letter-spacing:2px;text-transform:uppercase;font-weight:800}
+    h1{font-size:clamp(30px,4vw,44px);margin:8px 0 10px;line-height:1.1}
+    .page-intro p{color:var(--grey);font-size:14px;margin:0 auto;max-width:600px}
+    .featured{margin:22px auto 34px;border-radius:18px;overflow:hidden;background:var(--light)}
+    .featured img{display:block;width:100%;max-height:540px;aspect-ratio:16/7;object-fit:cover}
+    .gallery-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;padding-bottom:58px}
+    .photo{border:0;padding:0;background:var(--light);border-radius:12px;overflow:hidden;cursor:pointer;aspect-ratio:4/3;display:block}
+    .photo img{width:100%;height:100%;display:block;object-fit:cover;transition:transform .35s}
+    .photo:hover img{transform:scale(1.04)}
+    footer{background:var(--black);color:#fff;padding:28px 0;font-size:12px}
+    footer p{color:#bfc2c6;margin:5px 0 0}
+    .footer-row{display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap}
+    .footer-brand{font-size:20px;font-weight:900}.footer-brand span{color:var(--orange)}
+    .lightbox{position:fixed;inset:0;background:rgba(0,0,0,.92);z-index:40;display:none;align-items:center;justify-content:center;padding:18px}
+    .lightbox.open{display:flex}
+    .lightbox img{max-width:min(1100px,92vw);max-height:85vh;object-fit:contain}
+    .lightbox button{position:absolute;border:0;background:rgba(255,255,255,.14);color:#fff;border-radius:50%;width:44px;height:44px;font-size:26px;cursor:pointer}
+    .close{top:18px;right:18px}.prev{left:18px}.next{right:18px}
+    .whatsapp-float{position:fixed;right:17px;bottom:17px;width:58px;height:58px;border-radius:50%;background:#25D366;display:grid;place-items:center;z-index:30;box-shadow:0 7px 22px rgba(0,0,0,.2);animation:gentle-bounce 7s ease-in-out infinite}
+    .whatsapp-float svg{width:34px;height:34px;fill:#fff}
+    @keyframes gentle-bounce{0%,88%,100%{transform:translateY(0)}91%{transform:translateY(-8px)}94%{transform:translateY(0)}97%{transform:translateY(-4px)}}
+    @media(max-width:900px){nav{gap:13px}.gallery-grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
+    @media(max-width:650px){
+      .topline-inner{justify-content:center;text-align:center}.topline-inner span:last-child{display:none}
+      .header-inner{min-height:70px}.brand img{width:48px;height:44px}.brand-name{font-size:19px}.slogan{font-size:8px}
+      .menu-toggle{display:block}nav{display:none;position:absolute;top:70px;left:0;right:0;background:#fff;padding:18px;border-bottom:1px solid #eee;flex-direction:column;align-items:stretch;gap:13px}
+      nav.open{display:flex}nav a{padding:5px 0}nav .nav-cta{text-align:center;padding:12px}
+      .page-intro{padding:32px 0 12px}.featured{margin:16px auto 24px}.featured img{aspect-ratio:4/3}
+      .gallery-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px;padding-bottom:40px}
+      .whatsapp-float{width:52px;height:52px;right:12px;bottom:12px}.whatsapp-float svg{width:30px;height:30px}
+      .prev{left:8px}.next{right:8px}
+    }
+  </style>
+</head>
+<body>
+  <div class="topline"><div class="container topline-inner"><span><strong>ENA COACH</strong> — Exemplary Service</span><span>Travel comfortably. Arrive safely.</span></div></div>
+  <header>
+    <div class="container header-inner">
+      <a class="brand" href="index.html" aria-label="ENA COACH homepage">
+        <img src="images/ena-coach-logo.png" alt="ENA COACH logo" onerror="this.style.display='none'">
+        <div><div class="brand-name">ENA COACH</div><div class="slogan">Exemplary Service</div></div>
+      </a>
+      <button class="menu-toggle" id="menuToggle" aria-label="Open navigation" aria-expanded="false">☰</button>
+      <nav id="mainNav">
+        <a href="booking.html">Book a Bus</a>
+        <a href="gallery.html" class="active">Gallery</a>
+        <a href="index.html#routes">Our Routes</a>
+        <a href="index.html#how">How It Works</a>
+        <a href="index.html#contact">Contact</a>
+        <a class="nav-cta" href="booking.html">Book Now</a>
+      </nav>
+    </div>
+  </header>
+  <main class="container">
+    <section class="page-intro">
+      <div class="eyebrow">ENA COACH</div>
+      <h1>Gallery</h1>
+      <p>Explore our coaches, journeys and travel moments.</p>
+    </section>
+    <button class="featured photo" type="button" aria-label="Open featured photo">
+      <img src="images/main/main-coach.jpg" alt="ENA COACH featured fleet photo">
+    </button>
+    <section class="gallery-grid" aria-label="ENA COACH photo gallery">
+      <button class="photo" type="button" aria-label="Open gallery photo 1"><img src="images/gallery/gallery-01.jpg" alt="ENA COACH fleet and travel photo 1" loading="lazy"></button>
+      <button class="photo" type="button" aria-label="Open gallery photo 2"><img src="images/gallery/gallery-02.jpg" alt="ENA COACH fleet and travel photo 2" loading="lazy"></button>
+      <button class="photo" type="button" aria-label="Open gallery photo 3"><img src="images/gallery/gallery-03.jpg" alt="ENA COACH fleet and travel photo 3" loading="lazy"></button>
+      <button class="photo" type="button" aria-label="Open gallery photo 4"><img src="images/gallery/gallery-04.jpg" alt="ENA COACH fleet and travel photo 4" loading="lazy"></button>
+      <button class="photo" type="button" aria-label="Open gallery photo 5"><img src="images/gallery/gallery-05.jpg" alt="ENA COACH fleet and travel photo 5" loading="lazy"></button>
+      <button class="photo" type="button" aria-label="Open gallery photo 6"><img src="images/gallery/gallery-06.jpg" alt="ENA COACH fleet and travel photo 6" loading="lazy"></button>
+      <button class="photo" type="button" aria-label="Open gallery photo 7"><img src="images/gallery/gallery-07.jpg" alt="ENA COACH fleet and travel photo 7" loading="lazy"></button>
+      <button class="photo" type="button" aria-label="Open gallery photo 8"><img src="images/gallery/gallery-08.jpg" alt="ENA COACH fleet and travel photo 8" loading="lazy"></button>
+      <button class="photo" type="button" aria-label="Open gallery photo 9"><img src="images/gallery/gallery-09.jpg" alt="ENA COACH fleet and travel photo 9" loading="lazy"></button>
+      <button class="photo" type="button" aria-label="Open gallery photo 10"><img src="images/gallery/gallery-10.jpg" alt="ENA COACH fleet and travel photo 10" loading="lazy"></button>
+      <button class="photo" type="button" aria-label="Open gallery photo 11"><img src="images/gallery/gallery-11.jpg" alt="ENA COACH fleet and travel photo 11" loading="lazy"></button>
+      <button class="photo" type="button" aria-label="Open gallery photo 12"><img src="images/gallery/gallery-12.jpg" alt="ENA COACH fleet and travel photo 12" loading="lazy"></button>
+      <button class="photo" type="button" aria-label="Open gallery photo 13"><img src="images/gallery/gallery-13.jpg" alt="ENA COACH fleet and travel photo 13" loading="lazy"></button>
+      <button class="photo" type="button" aria-label="Open gallery photo 14"><img src="images/gallery/gallery-14.jpg" alt="ENA COACH fleet and travel photo 14" loading="lazy"></button>
+      <button class="photo" type="button" aria-label="Open gallery photo 15"><img src="images/gallery/gallery-15.jpg" alt="ENA COACH fleet and travel photo 15" loading="lazy"></button>
+      <button class="photo" type="button" aria-label="Open gallery photo 16"><img src="images/gallery/gallery-16.jpg" alt="ENA COACH fleet and travel photo 16" loading="lazy"></button>
+      <button class="photo" type="button" aria-label="Open gallery photo 17"><img src="images/gallery/gallery-17.jpg" alt="ENA COACH fleet and travel photo 17" loading="lazy"></button>
+      <button class="photo" type="button" aria-label="Open gallery photo 18"><img src="images/gallery/gallery-18.jpg" alt="ENA COACH fleet and travel photo 18" loading="lazy"></button>
+      <button class="photo" type="button" aria-label="Open gallery photo 19"><img src="images/gallery/gallery-19.jpg" alt="ENA COACH fleet and travel photo 19" loading="lazy"></button>
+      <button class="photo" type="button" aria-label="Open gallery photo 20"><img src="images/gallery/gallery-20.jpg" alt="ENA COACH fleet and travel photo 20" loading="lazy"></button>
+    </section>
+  </main>
+  <footer><div class="container footer-row"><div><div class="footer-brand">ENA <span>COACH</span></div><p>Exemplary Service</p></div><div>© <span id="year"></span> ENA COACH. All rights reserved.</div></div></footer>
+  <div class="lightbox" id="lightbox" aria-modal="true" role="dialog" aria-label="Photo viewer">
+    <button class="close" id="closeLightbox" aria-label="Close photo">×</button>
+    <button class="prev" id="prevPhoto" aria-label="Previous photo">‹</button>
+    <img id="lightboxImage" src="" alt="ENA COACH gallery photo">
+    <button class="next" id="nextPhoto" aria-label="Next photo">›</button>
+  </div>
+  <a class="whatsapp-float" href="https://wa.me/254786738701" target="_blank" rel="noopener" aria-label="Contact ENA COACH on WhatsApp">
+    <svg viewBox="0 0 32 32" aria-hidden="true"><path d="M16 .8A15.1 15.1 0 0 0 3.1 23.7L1 31l7.5-2A15.2 15.2 0 1 0 16 .8zm0 27.5a12.3 12.3 0 0 1-6.3-1.7l-.5-.3-4.4 1.2 1.2-4.3-.3-.5A12.4 12.4 0 1 1 16 28.3zm6.8-9.2c-.4-.2-2.1-1-2.4-1.1-.3-.1-.6-.2-.8.2-.3.4-1.1 1.3-1.6 1.6-.3.2.3.4.7.6 1.1.2.3.1.6-.1.8-.2.3-.5.6-.7.8-.2.2-.4.4-.2.7.2.3.9 1.5 2 2.4 1.3.9 1.9 1.2 2.2 1.3.3.1.6.1.8-.2.2-.3.9-1.1 1.1-1.4.2-.3.5-.3.8-.2.3.1 1.8.8 2.1 1 .3.2.5.2.6.4.1.2.1 1.1-.3 2.1-.4 1-2.1 1.8-2.9 1.9-.7.1-1.6.2-2.6-.1-.6-.2-1.4-.5-2.4-.9-4.2-1.8-6.9-6-7.1-6.3-.2-.3-1.7-2.3-1.7-4.4 0-2.1 1.1-3.1 1.5-3.5.4-.4.8-.5 1.1-.5h.8c.3 0 .6 0 .9.7.3.7 1 2.4 1.1 2.6.1.2.1.5 0 .8-.1.3-.2.5-.4.7-.2.2-.4.5-.6.7-.2.2-.4.4-.2.7.2.3.8 1.4 1.8 2.3 1.2 1.1 2.3 1.5 2.6 1.7.3.2.5.1.7-.1.2-.2.8-.9 1-1.2.2-.3.4-.2.7-.1.3.1 1.8.9 2.1 1 .3.2.5.2.5.3.1.2.1.9-.2 1.7z"/></svg>
+  </a>
+  <script>
+    const menuToggle=document.getElementById('menuToggle');
+    const mainNav=document.getElementById('mainNav');
+    menuToggle.addEventListener('click',()=>{const open=mainNav.classList.toggle('open');menuToggle.setAttribute('aria-expanded',String(open));menuToggle.textContent=open?'×':'☰';});
+    mainNav.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>{mainNav.classList.remove('open');menuToggle.setAttribute('aria-expanded','false');menuToggle.textContent='☰';}));
+    document.getElementById('year').textContent=new Date().getFullYear();
+    const lightbox=document.getElementById('lightbox'), lightboxImage=document.getElementById('lightboxImage');
+    const photoButtons=[...document.querySelectorAll('.photo')];
+    const photoSources=photoButtons.map(b=>b.querySelector('img').getAttribute('src'));
+    let current=0;
+    function openPhoto(index){current=(index+photoSources.length)%photoSources.length;lightboxImage.src=photoSources[current];lightbox.classList.add('open');document.body.style.overflow='hidden';}
+    function closePhoto(){lightbox.classList.remove('open');document.body.style.overflow='';}
+    photoButtons.forEach((button,index)=>button.addEventListener('click',()=>openPhoto(index)));
+    document.getElementById('closeLightbox').addEventListener('click',closePhoto);
+    document.getElementById('prevPhoto').addEventListener('click',()=>openPhoto(current-1));
+    document.getElementById('nextPhoto').addEventListener('click',()=>openPhoto(current+1));
+    lightbox.addEventListener('click',e=>{if(e.target===lightbox)closePhoto();});
+    document.addEventListener('keydown',e=>{if(!lightbox.classList.contains('open'))return;if(e.key==='Escape')closePhoto();if(e.key==='ArrowLeft')openPhoto(current-1);if(e.key==='ArrowRight')openPhoto(current+1);});
+  </script>
+</body>
+</html>
