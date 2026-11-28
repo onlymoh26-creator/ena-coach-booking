@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#102b46">
+<meta name="description" content="View your ENA COACH booking invoice.">
+<title>ENA COACH | Booking Invoice</title>
+<style>
+:root{--navy:#102b46;--navy2:#173d60;--red:#c9363e;--orange:#f28c00;--ink:#17212b;--muted:#657383;--line:#e4e9ee;--paper:#fff;--bg:#eef2f5}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);font-family:Arial,Helvetica,sans-serif;color:var(--ink);line-height:1.5}
+.topbar{background:var(--navy);color:#fff;padding:18px 16px}
+.topbar-inner{max-width:900px;margin:auto;display:flex;align-items:center;justify-content:space-between;gap:12px}
+.brand{font-weight:900;font-size:23px;letter-spacing:1px;line-height:1.1}
+.brand span{display:block;font-size:11px;letter-spacing:2.4px;font-weight:600;color:#dbe6ef;margin-top:5px}
+.top-note{font-size:12px;color:#dbe6ef;text-align:right}
+.wrap{max-width:900px;margin:28px auto;padding:0 14px 36px}
+.actions{display:flex;gap:10px;justify-content:flex-end;flex-wrap:wrap;margin:0 0 14px}
+.btn{border:0;border-radius:7px;padding:11px 16px;font-weight:700;font-size:14px;cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;justify-content:center}
+.btn-print{background:var(--navy);color:white}.btn-share{background:#168b56;color:white}
+.invoice{background:var(--paper);border-radius:12px;overflow:hidden;box-shadow:0 8px 30px #102b4612;border:1px solid #e5eaf0}
+.invoice-head{padding:28px 30px 24px;border-bottom:4px solid var(--red);display:flex;justify-content:space-between;gap:20px;align-items:flex-start}
+.invoice-title h1{margin:0;color:var(--navy);font-size:28px;letter-spacing:.4px}
+.invoice-title p{margin:5px 0 0;color:var(--muted);font-size:13px}
+.status{display:inline-block;background:#fff3d7;color:#805300;border:1px solid #f1d28b;border-radius:20px;padding:7px 12px;font-size:11px;font-weight:800;letter-spacing:.5px;text-transform:uppercase;white-space:nowrap}
+.invoice-body{padding:26px 30px 30px}
+.meta-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px 22px;margin-bottom:25px}
+.meta{padding:12px 14px;background:#f7f9fb;border:1px solid #edf0f3;border-radius:7px}
+.label{font-size:10px;font-weight:800;letter-spacing:1px;color:var(--muted);text-transform:uppercase}
+.value{font-size:14px;font-weight:700;margin-top:4px;overflow-wrap:anywhere}
+.section-title{font-size:12px;color:var(--navy);font-weight:900;letter-spacing:1px;text-transform:uppercase;border-bottom:1px solid var(--line);padding-bottom:9px;margin:24px 0 13px}
+.detail-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px 24px}
+.detail .value{font-size:15px}
+.route{display:grid;grid-template-columns:1fr 34px 1fr;align-items:center;gap:10px;padding:18px;background:#f7f9fb;border:1px solid #edf0f3;border-radius:8px}
+.route-name{font-size:17px;font-weight:800;color:var(--navy);overflow-wrap:anywhere}
+.route-arrow{text-align:center;color:var(--red);font-size:24px;font-weight:900}
+.route-sub{font-size:11px;color:var(--muted);margin-top:4px}
+table{width:100%;border-collapse:collapse;margin-top:8px}
+th,td{padding:12px 10px;border-bottom:1px solid var(--line);text-align:left;font-size:13px}
+th{background:#f5f7f9;color:var(--muted);font-size:10px;text-transform:uppercase;letter-spacing:.6px}
+td:last-child,th:last-child{text-align:right}
+.total-row td{border-bottom:0;font-size:17px;font-weight:900;color:var(--navy);padding-top:17px}
+.payment-box{background:#f7f9fb;border-left:4px solid var(--red);padding:15px 17px;border-radius:5px;font-size:13px}
+.payment-box strong{color:var(--navy)}
+.terms{font-size:12px;color:#4c5967;padding-left:18px;margin:10px 0 0}
+.terms li{margin:6px 0}
+.footer{background:var(--navy);color:#fff;text-align:center;padding:18px 24px;font-size:12px}
+.footer strong{display:block;font-size:15px;letter-spacing:1px;margin-bottom:4px}
+.footer a{color:#fff}
+.loading,.error{background:#fff;border-radius:10px;padding:30px;text-align:center;border:1px solid var(--line);color:var(--muted)}
+.error h2{color:var(--red)}
+.hidden{display:none!important}
+@media(max-width:600px){
+ .topbar-inner{align-items:flex-start}.brand{font-size:20px}.top-note{max-width:120px}
+ .wrap{margin:16px auto;padding:0 9px 25px}
+ .invoice-head{padding:22px 18px;flex-direction:column;gap:12px}
+ .invoice-title h1{font-size:24px}
+ .invoice-body{padding:20px 17px}
+ .meta-grid{grid-template-columns:1fr 1fr;gap:8px}
+ .meta{padding:10px}
+ .detail-grid{gap:12px}
+ .route{padding:13px 10px;grid-template-columns:1fr 24px 1fr;gap:5px}
+ .route-name{font-size:14px}
+ th,td{padding:10px 6px;font-size:12px}
+ .actions{justify-content:stretch}.btn{flex:1}
+}
+@media print{
+ @page{size:A4;margin:12mm}
+ body{background:#fff;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+ .topbar,.actions{display:none!important}
+ .wrap{max-width:none;margin:0;padding:0}
+ .invoice{box-shadow:none;border:1px solid #ddd;border-radius:0}
+ .invoice-head,.invoice-body{padding:20px}
+ .footer{break-inside:avoid}
+}
+</style>
+</head>
+<body>
+<header class="topbar">
+  <div class="topbar-inner">
+    <div class="brand">ENA COACH<span>EXEMPLARY SERVICE</span></div>
+    <div class="top-note">OFFICIAL BOOKING<br>INVOICE</div>
+  </div>
+</header>
+<main class="wrap">
+  <div class="actions hidden" id="actions">
+    <button class="btn btn-share" id="shareBtn" type="button">Share Invoice</button>
+    <button class="btn btn-print" type="button" onclick="window.print()">Print / Save PDF</button>
+  </div>
+  <div id="loading" class="loading">Loading your invoice securely…</div>
+  <div id="error" class="error hidden"><h2>Invoice unavailable</h2><p id="errorText">We could not load this invoice.</p><p>Please check that you opened the complete invoice link or contact ENA COACH.</p></div>
+  <article class="invoice hidden" id="invoice">
+    <div class="invoice-head">
+      <div class="invoice-title"><h1>BOOKING INVOICE</h1><p>ENA COACH · Exemplary Service</p></div>
+      <div class="status" id="paymentStatus">AWAITING PAYMENT</div>
+    </div>
+    <div class="invoice-body">
+      <div class="meta-grid">
+        <div class="meta"><div class="label">Invoice Number</div><div class="value" id="invoiceNumber">—</div></div>
+        <div class="meta"><div class="label">Booking Reference</div><div class="value" id="bookingReference">—</div></div>
+        <div class="meta"><div class="label">Issue Date</div><div class="value" id="issueDate">—</div></div>
+        <div class="meta"><div class="label">Booking Status</div><div class="value" id="bookingStatus">Pending</div></div>
+      </div>
+      <div class="section-title">Passenger Details</div>
+      <div class="detail-grid">
+        <div class="detail"><div class="label">Passenger Name</div><div class="value" id="passengerName">—</div></div>
+        <div class="detail"><div class="label">Phone Number</div><div class="value" id="passengerPhone">—</div></div>
+        <div class="detail"><div class="label">Email Address</div><div class="value" id="passengerEmail">—</div></div>
+        <div class="detail"><div class="label">Passengers</div><div class="value" id="passengerCount">—</div></div>
+      </div>
+      <div class="section-title">Journey Details</div>
+      <div class="route">
+        <div><div class="label">From</div><div class="route-name" id="departure">—</div><div class="route-sub" id="departureTime"></div></div>
+        <div class="route-arrow">→</div>
+        <div><div class="label">To</div><div class="route-name" id="destination">—</div><div class="route-sub" id="arrivalDate"></div></div>
+      </div>
+      <div class="detail-grid" style="margin-top:16px">
+        <div class="detail"><div class="label">Travel Date</div><div class="value" id="travelDate">—</div></div>
+        <div class="detail"><div class="label">Journey Type</div><div class="value" id="journeyType">One Way</div></div>
+        <div class="detail"><div class="label">Return Date</div><div class="value" id="returnDate">—</div></div>
+        <div class="detail"><div class="label">Return Time</div><div class="value" id="returnTime">—</div></div>
+        <div class="detail"><div class="label">Selected Seats</div><div class="value" id="seats">—</div></div>
+      </div>
+      <div class="section-title">Fare Summary</div>
+      <table aria-label="Fare summary">
+        <thead><tr><th>Description</th><th>Details</th><th>Amount (KSh)</th></tr></thead>
+        <tbody>
+          <tr><td>Coach journey</td><td id="fareDetails">Selected journey</td><td id="fareAmount">—</td></tr>
+          <tr class="total-row"><td colspan="2">TOTAL AMOUNT</td><td id="totalAmount">—</td></tr>
+        </tbody>
+      </table>
+      <div class="section-title">Payment Instructions</div>
+      <div class="payment-box"><strong>Payment status: <span id="paymentStatusText">Awaiting payment</span></strong><br>Please contact ENA COACH to confirm the official payment instructions before making payment. Keep your invoice number and booking reference for payment confirmation.</div>
+      <div class="section-title">Booking Terms</div>
+      <ol class="terms">
+        <li>This invoice is a booking record and does not by itself confirm payment.</li>
+        <li>Your booking remains pending until ENA COACH confirms the booking and payment, where applicable.</li>
+        <li>Please arrive at the boarding point in good time and present your booking reference.</li>
+        <li>For changes or assistance, contact ENA COACH and quote your booking reference.</li>
+      </ol>
+    </div>
+    <div class="footer"><strong>ENA COACH</strong>EXEMPLARY SERVICE<br>For booking assistance, WhatsApp <a href="https://wa.me/254786738701" target="_blank" rel="noopener">0786 738 701</a></div>
+  </article>
+</main>
+<script>
+const API_BASE = "https://ena-coach-booking-api.onlymoh26.workers.dev";
+const $ = id => document.getElementById(id);
+const text = (id, value) => { $(id).textContent = value == null || value === "" ? "—" : String(value); };
+const money = value => Number(value || 0).toLocaleString("en-KE", {maximumFractionDigits:0});
+const dateFormat = value => {
+  if(!value) return "—";
+  const d = new Date(value.length === 10 ? value + "T00:00:00" : value);
+  return Number.isNaN(d.getTime()) ? value : d.toLocaleDateString("en-KE",{day:"2-digit",month:"short",year:"numeric"});
+};
+const timeFormat = value => {
+  if(!value) return "";
+  const m = String(value).match(/^(\d{1,2}):(\d{2})/);
+  if(!m) return value;
+  let h = Number(m[1]), suffix = h >= 12 ? "PM" : "AM";
+  h = h % 12 || 12;
+  return `${h}:${m[2]} ${suffix}`;
+};
+function parseSeats(data){
+  if(Array.isArray(data.seats)) return data.seats;
+  try { return JSON.parse(data.seats_json || "[]"); } catch { return []; }
+}
+function displaySeats(seats){
+  return seats.map(s => typeof s === "object" ? (s.number ?? s.seat ?? s.id ?? JSON.stringify(s)) : s).join(", ") || "—";
+}
+function showError(message){
+  $("loading").classList.add("hidden");
+  $("error").classList.remove("hidden");
+  $("errorText").textContent = message;
+}
+async function loadInvoice(){
+  const token = new URLSearchParams(location.search).get("token") || "";
+  if(!/^[a-f0-9]{64}$/.test(token)){showError("The invoice link is incomplete or invalid.");return;}
+  try{
+    const response = await fetch(`${API_BASE}/api/invoice?token=${encodeURIComponent(token)}`, {headers:{"Accept":"application/json"}});
+    const result = await response.json();
+    if(!response.ok || !result.success || !result.invoice) throw new Error(result.message || "This invoice could not be found.");
+    const d = result.invoice;
+    const seats = parseSeats(d);
+    text("invoiceNumber",d.invoice_number);
+    text("bookingReference",d.booking_reference);
+    text("issueDate",dateFormat(d.created_at));
+    text("bookingStatus",(d.booking_status || "pending").replaceAll("_"," "));
+    text("paymentStatus",(d.payment_status || "awaiting_payment").replaceAll("_"," ").toUpperCase());
+    text("paymentStatusText",(d.payment_status || "awaiting_payment").replaceAll("_"," "));
+    text("passengerName",d.passenger_name);
+    text("passengerPhone",d.passenger_phone);
+    text("passengerEmail",d.passenger_email || "Not provided");
+    text("passengerCount",d.passenger_count);
+    text("departure",d.departure);
+    text("destination",d.destination);
+    text("departureTime",timeFormat(d.departure_time));
+    text("arrivalDate",d.return_date ? "Return journey included" : "");
+    text("travelDate",dateFormat(d.travel_date));
+    text("journeyType",(d.journey_type || "one_way").replaceAll("_"," "));
+    text("returnDate",dateFormat(d.return_date));
+    text("returnTime",timeFormat(d.return_time));
+    text("seats",displaySeats(seats));
+    text("fareDetails",`${d.passenger_count || seats.length || 1} passenger(s) · Seat(s): ${displaySeats(seats)}`);
+    text("fareAmount",money(d.total_amount));
+    text("totalAmount",money(d.total_amount));
+    $("loading").classList.add("hidden");
+    $("invoice").classList.remove("hidden");
+    $("actions").classList.remove("hidden");
+    const shareText = `ENA COACH Booking Invoice\nInvoice: ${d.invoice_number}\nBooking Reference: ${d.booking_reference}\nPassenger: ${d.passenger_name}\nJourney: ${d.departure} to ${d.destination}\nTravel date: ${dateFormat(d.travel_date)}\nSeats: ${displaySeats(seats)}\nTotal: KSh ${money(d.total_amount)}\nInvoice: ${location.href}`;
+    $("shareBtn").addEventListener("click",async()=>{
+      if(navigator.share){
+        try{await navigator.share({title:"ENA COACH Booking Invoice",text:shareText,url:location.href});}
+        catch(e){if(e.name!=="AbortError") window.open("https://wa.me/?text="+encodeURIComponent(shareText),"_blank","noopener");}
+      }else{
+        window.open("https://wa.me/?text="+encodeURIComponent(shareText),"_blank","noopener");
+      }
+    });
+  }catch(error){
+    showError(error.message || "A connection error occurred. Please try again.");
+  }
+}
+loadInvoice();
+</script>
+</body>
+</html>
