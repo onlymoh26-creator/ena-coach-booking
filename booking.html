@@ -11,431 +11,194 @@
 *{box-sizing:border-box}
 body{margin:0;font-family:Arial,sans-serif;background:var(--grey);color:var(--text)}
 header{background:var(--dark);color:white;padding:18px;display:flex;align-items:center;justify-content:space-between}
-header a{color:white;text-decoration:none}
-.brand{font-size:22px;font-weight:bold}.brand span{color:var(--orange)}
-.container{max-width:750px;margin:25px auto;padding:15px}
-.card{background:white;padding:22px;border-radius:14px;box-shadow:0 4px 18px #0000000c}
-h1{font-size:24px;margin-top:0}h2{font-size:20px}
-.progress{display:flex;gap:5px;margin:20px 0}
-.progress div{height:6px;flex:1;background:#ddd;border-radius:10px}
-.progress div.active{background:var(--orange)}
-.step-label{color:#777;font-size:13px;margin-bottom:8px}
-label{display:block;font-weight:bold;margin:15px 0 7px}
+header a{color:white;text-decoration:none}.brand{font-size:22px;font-weight:bold}.brand span{color:var(--orange)}
+.container{max-width:750px;margin:25px auto;padding:15px}.card{background:white;padding:22px;border-radius:14px;box-shadow:0 4px 18px #0000000c}
+h1{font-size:24px;margin-top:0}h2{font-size:20px}.progress{display:flex;gap:5px;margin:20px 0}
+.progress div{height:6px;flex:1;background:#ddd;border-radius:10px}.progress div.active{background:var(--orange)}
+.step-label{color:#777;font-size:13px;margin-bottom:8px}label{display:block;font-weight:bold;margin:15px 0 7px}
 input,select{width:100%;padding:13px;border:1px solid #ccc;border-radius:8px;font-size:16px;background:white}
-.row{display:grid;grid-template-columns:1fr 1fr;gap:12px}
-button{border:none;border-radius:8px;padding:13px 18px;font-size:15px;font-weight:bold;cursor:pointer}
-.primary{background:var(--orange);color:white}.secondary{background:#e8e8e8;color:#222}
-.buttons{display:flex;justify-content:space-between;gap:10px;margin-top:25px}
-.buttons button{flex:1}.hidden{display:none!important}
-.bus-option{border:1px solid #ddd;padding:15px;border-radius:10px;margin:12px 0;cursor:pointer}
-.bus-option.selected{border:2px solid var(--orange);background:#fff8ed}
-.bus-option input{width:auto;margin-right:7px}
-.seat-map{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:20px 0}
-.seat{padding:13px 5px;border-radius:8px;border:1px solid #ccc;background:white;text-align:center;font-weight:bold;cursor:pointer;min-height:50px}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:12px}button{border:none;border-radius:8px;padding:13px 18px;font-size:15px;font-weight:bold;cursor:pointer}
+.primary{background:var(--orange);color:white}.secondary{background:#e8e8e8;color:#222}.buttons{display:flex;justify-content:space-between;gap:10px;margin-top:25px}
+.buttons button{flex:1}.hidden{display:none!important}.bus-option{border:1px solid #ddd;padding:15px;border-radius:10px;margin:12px 0;cursor:pointer}
+.bus-option.selected{border:2px solid var(--orange);background:#fff8ed}.bus-option input{width:auto;margin-right:7px}
+.bus-shell{background:#f8f9fa;border:2px solid #cbd0d6;border-radius:34px 34px 18px 18px;padding:18px 14px 16px;margin:20px auto;max-width:430px}
+.bus-front{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:5px 8px 16px;border-bottom:1px dashed #c4c9cf;margin-bottom:14px}
+.driver{background:#343a40;color:#fff;border-radius:9px;padding:12px 8px;text-align:center;font-size:12px;min-width:72px}
+.front-reserved{background:#b9bdc3;color:#333;border-radius:9px;padding:12px 8px;text-align:center;font-size:12px;min-width:72px}
+.bus-grid{display:grid;grid-template-columns:1fr 1fr 26px 1fr 1fr;gap:8px;align-items:center}
+.bus-grid .aisle{height:100%;min-height:42px}
+.seat{padding:10px 3px;border-radius:8px;border:1px solid #ccc;background:white;text-align:center;font-weight:bold;cursor:pointer;min-height:44px;font-size:14px}
 .seat.vip{background:var(--vip);border:2px solid var(--vip-border);color:#8a4b00}
 .seat.booked{background:#b9bdc3;color:#444;border:none;cursor:not-allowed}
-.seat.selected{background:var(--orange);color:white;border-color:var(--orange)}
-.seat.selected.vip{background:#c86b00;border-color:#c86b00;color:white}
-.legend{display:flex;gap:12px;flex-wrap:wrap;font-size:12px}
-.legend span{display:flex;align-items:center;gap:5px}
+.seat.selected{background:var(--orange);color:white;border-color:var(--orange)}.seat.selected.vip{background:#c86b00;border-color:#c86b00;color:white}
+.legend{display:flex;gap:12px;flex-wrap:wrap;font-size:12px}.legend span{display:flex;align-items:center;gap:5px}
 .legend i{width:13px;height:13px;display:inline-block;border-radius:3px}
 .summary{background:#f7f7f7;padding:15px;border-radius:8px;line-height:1.8;overflow-wrap:anywhere}
-.invoice{border:2px solid var(--dark);padding:20px;border-radius:10px}
-.invoice-head{border-bottom:2px solid var(--orange);padding-bottom:12px;margin-bottom:15px}
-.invoice table{width:100%;border-collapse:collapse}
-.invoice td{padding:9px 3px;border-bottom:1px solid #ddd;vertical-align:top}
-.invoice td:last-child{text-align:right}
+.invoice{border:2px solid var(--dark);padding:20px;border-radius:10px}.invoice-head{border-bottom:2px solid var(--orange);padding-bottom:12px;margin-bottom:15px}
+.invoice table{width:100%;border-collapse:collapse}.invoice td{padding:9px 3px;border-bottom:1px solid #ddd;vertical-align:top}.invoice td:last-child{text-align:right;overflow-wrap:anywhere}
 .status{display:inline-block;background:#fff0d9;color:#9b5700;padding:6px 12px;border-radius:20px;font-weight:bold}
-.note{color:#777;font-size:13px;line-height:1.5}
-footer{text-align:center;padding:25px;color:#777;font-size:13px}
-@media(max-width:500px){.row{grid-template-columns:1fr}.card{padding:17px}.seat-map{gap:7px}.seat{padding:11px 3px;font-size:14px}}
+.note{color:#777;font-size:13px;line-height:1.5}footer{text-align:center;padding:25px;color:#777;font-size:13px}
+@media(max-width:500px){.row{grid-template-columns:1fr}.card{padding:17px}.bus-shell{padding:12px 8px}.bus-grid{gap:5px;grid-template-columns:1fr 1fr 16px 1fr 1fr}.seat{padding:9px 1px;font-size:12px;min-height:40px}}
 @media print{header,footer,.progress,.step-label,.buttons,.no-print,#navigation{display:none!important}body{background:white}.container{margin:0;max-width:100%}.card{box-shadow:none}#invoiceSection{display:block!important}}
 </style>
 </head>
 <body>
-<header>
-<a class="brand" href="index.html">ENA <span>COACH</span></a>
-<a href="index.html">Home</a>
-</header>
-
-<div class="container">
-<div class="card">
-<h1>Book Your Trip</h1>
-<p class="note">Complete the steps below to prepare your booking invoice.</p>
+<header><a class="brand" href="index.html">ENA <span>COACH</span></a><a href="index.html">Home</a></header>
+<div class="container"><div class="card">
+<h1>Book Your Trip</h1><p class="note">Complete the steps below to prepare your booking invoice.</p>
 <div class="progress" id="progress"><div class="active"></div><div></div><div></div><div></div><div></div><div></div></div>
 <div class="step-label" id="stepLabel">STEP 1 OF 6</div>
-
 <section class="step">
 <h2>Choose Your Trip</h2>
-<label for="origin">From</label>
-<select id="origin" required>
-<option value="">Select departure town</option>
-<option>Nairobi</option><option>Mombasa</option><option>Nakuru</option><option>Kisumu</option><option>Eldoret</option><option>Kericho</option><option>Kakamega</option>
-</select>
-<label for="destination">To</label>
-<select id="destination" required>
-<option value="">Select destination</option>
-<option>Nairobi</option><option>Mombasa</option><option>Nakuru</option><option>Kisumu</option><option>Eldoret</option><option>Kericho</option><option>Kakamega</option>
-</select>
-<div class="row">
-<div><label for="travelDate">Travel Date</label><input type="date" id="travelDate" required></div>
-<div><label for="tripType">Trip Type</label><select id="tripType"><option value="One Way">One Way</option><option value="Return">Return</option></select></div>
-</div>
+<label for="origin">From</label><select id="origin" required><option value="">Select departure town</option><option>Nairobi</option><option>Mombasa</option><option>Nakuru</option><option>Kisumu</option><option>Eldoret</option><option>Kericho</option><option>Kakamega</option></select>
+<label for="destination">To</label><select id="destination" required><option value="">Select destination</option><option>Nairobi</option><option>Mombasa</option><option>Nakuru</option><option>Kisumu</option><option>Eldoret</option><option>Kericho</option><option>Kakamega</option></select>
+<div class="row"><div><label for="travelDate">Travel Date</label><input type="date" id="travelDate" required></div><div><label for="tripType">Trip Type</label><select id="tripType"><option value="One Way">One Way</option><option value="Return">Return</option></select></div></div>
 <div id="returnArea" class="hidden"><label for="returnDate">Return Date</label><input type="date" id="returnDate"></div>
 </section>
-
-<section class="step hidden">
-<h2>Choose Your Bus</h2>
-<p class="note">Select your preferred departure.</p>
+<section class="step hidden"><h2>Choose Your Bus</h2><p class="note">Select your preferred departure.</p>
 <div class="bus-option selected" onclick="selectBus(this,'ENA Coach - Morning','08:00 AM')"><input type="radio" name="bus" checked><strong>ENA Coach</strong><br><span>Morning Departure — 08:00 AM</span></div>
 <div class="bus-option" onclick="selectBus(this,'ENA Coach - Afternoon','02:00 PM')"><input type="radio" name="bus"><strong>ENA Coach</strong><br><span>Afternoon Departure — 02:00 PM</span></div>
 <div class="bus-option" onclick="selectBus(this,'ENA Coach - Evening','08:00 PM')"><input type="radio" name="bus"><strong>ENA Coach</strong><br><span>Evening Departure — 08:00 PM</span></div>
-<p class="note">These are sample departures. Replace them with your actual bus schedules.</p>
-</section>
-
-<section class="step hidden">
-<h2>Select Your Seats</h2>
-<p>Tap the seats you would like to select.</p>
-<div class="legend">
-<span><i style="background:white;border:1px solid #ccc"></i> Available</span>
-<span><i style="background:#fff1df;border:2px solid #f28c00"></i> VIP (Rows 1–3)</span>
-<span><i style="background:#b9bdc3"></i> Reserved</span>
-<span><i style="background:#f28c00"></i> Selected</span>
-</div>
-<div class="seat-map" id="seatMap"></div>
-<p><strong>Selected seats:</strong> <span id="selectedSeats">None</span></p>
-<p><strong>Number of seats:</strong> <span id="seatCount">0</span></p>
-<p class="note">The first three rows (seats 1–12) are VIP. Grey seats are fixed reserved seats. Seat selections are visual only and are not live seat locks.</p>
-</section>
-
-<section class="step hidden">
-<h2>Passenger Details</h2>
-<label for="passengerName">Full Name</label><input id="passengerName" type="text" placeholder="Enter passenger's full name" autocomplete="name">
-<label for="phone">Phone Number</label><input id="phone" type="tel" placeholder="07XXXXXXXX" autocomplete="tel">
-<label for="email">Email (Optional)</label><input id="email" type="email" placeholder="Email address" autocomplete="email">
-</section>
-
-<section class="step hidden">
-<h2>Review Your Booking</h2>
-<div class="summary" id="reviewSummary"></div>
-<p class="note">Please check your details carefully before creating the invoice.</p>
-</section>
-
-<section class="step hidden" id="invoiceSection">
-<h2>Your Booking Invoice</h2>
-<div class="invoice" id="invoice">
-<div class="invoice-head"><h2>ENA COACH</h2><p>Exemplary Service</p><span class="status">PENDING</span></div>
-<p><strong>Invoice Ref:</strong> <span id="invoiceRef"></span></p>
-<p><strong>Date Created:</strong> <span id="createdDate"></span></p>
-<table>
-<tr><td>Passenger</td><td id="invName"></td></tr>
-<tr><td>Phone</td><td id="invPhone"></td></tr>
-<tr><td>Route</td><td id="invRoute"></td></tr>
-<tr><td>Travel Date</td><td id="invDate"></td></tr>
-<tr id="returnInvoiceRow" class="hidden"><td>Return Date</td><td id="invReturnDate"></td></tr>
-<tr><td>Departure</td><td id="invDeparture"></td></tr>
-<tr><td>Bus</td><td id="invBus"></td></tr>
-<tr><td>VIP Seats</td><td id="invVipSeats"></td></tr>
-<tr><td>Regular Seats</td><td id="invRegularSeats"></td></tr>
-<tr><td>Seat Numbers</td><td id="invSeats"></td></tr>
-<tr><td>VIP fare</td><td id="invVipFare"></td></tr>
-<tr><td>Regular fare</td><td id="invRegularFare"></td></tr>
-<tr><td>Trip Type</td><td id="invType"></td></tr>
-<tr><td>Number of journey legs</td><td id="invLegs"></td></tr>
-<tr><td><strong>Total</strong></td><td><strong id="invTotal"></strong></td></tr>
-</table>
-<p class="note">This invoice is pending confirmation. Please contact ENA COACH for payment instructions and booking confirmation.</p>
-</div>
-<div class="buttons no-print">
-<button class="secondary" onclick="window.print()">Print Invoice</button>
-<button class="primary" onclick="shareInvoice()">Share on WhatsApp</button>
-</div>
-</section>
-
-<div class="buttons" id="navigation">
-<button class="secondary" id="previous" onclick="previousStep()" disabled>Previous</button>
-<button class="primary" id="next" onclick="nextStep()">Next</button>
-</div>
-</div>
-</div>
-
-<footer>ENA COACH | Exemplary Service</footer>
-
+<p class="note">Sample departures for testing.</p></section>
+<section class="step hidden"><h2>Select Your Seats</h2><p>Choose seats from the bus layout below. This is a visual representation only.</p>
+<div class="legend"><span><i style="background:white;border:1px solid #ccc"></i> Available</span><span><i style="background:#fff1df;border:2px solid #f28c00"></i> VIP (Rows 1–3)</span><span><i style="background:#b9bdc3"></i> Reserved</span><span><i style="background:#f28c00"></i> Selected</span></div>
+<div class="bus-shell"><div class="bus-front"><div class="driver">DRIVER<br>Not for booking</div><div class="front-reserved">FRONT SEAT<br>Reserved</div></div><div class="bus-grid" id="seatMap"></div></div>
+<p><strong>Selected seats:</strong> <span id="selectedSeats">None</span></p><p><strong>Number of seats:</strong> <span id="seatCount">0</span></p>
+<p class="note">VIP seats are in the first three passenger rows. Grey seats are randomly reserved for display and remain consistent on this browser. Seat selection is not live seat locking.</p></section>
+<section class="step hidden"><h2>Passenger Details</h2><label for="passengerName">Full Name</label><input id="passengerName" type="text" placeholder="Enter passenger's full name" autocomplete="name">
+<label for="phone">Phone Number</label><input id="phone" type="tel" placeholder="07XXXXXXXX" autocomplete="tel"><label for="email">Email (Optional)</label><input id="email" type="email" placeholder="Email address" autocomplete="email"></section>
+<section class="step hidden"><h2>Review Your Booking</h2><div class="summary" id="reviewSummary"></div><p class="note">Please check your details carefully before creating the invoice.</p></section>
+<section class="step hidden" id="invoiceSection"><h2>Your Booking Invoice</h2><div class="invoice" id="invoice">
+<div class="invoice-head"><h2>ENA COACH</h2><p>Exemplary Service</p><span class="status">PENDING — AWAITING PAYMENT</span></div>
+<p><strong>Invoice Ref:</strong> <span id="invoiceRef"></span></p><p><strong>Booking Reference:</strong> <span id="bookingRef"></span></p><p><strong>Date Created:</strong> <span id="createdDate"></span></p>
+<table><tr><td>Passenger</td><td id="invName"></td></tr><tr><td>Phone</td><td id="invPhone"></td></tr><tr><td>Email</td><td id="invEmail"></td></tr><tr><td>Route</td><td id="invRoute"></td></tr><tr><td>Travel Date</td><td id="invDate"></td></tr><tr id="returnInvoiceRow" class="hidden"><td>Return Date</td><td id="invReturnDate"></td></tr><tr><td>Departure</td><td id="invDeparture"></td></tr><tr><td>Bus</td><td id="invBus"></td></tr><tr><td>VIP Seats</td><td id="invVipSeats"></td></tr><tr><td>Regular Seats</td><td id="invRegularSeats"></td></tr><tr><td>Seat Numbers</td><td id="invSeats"></td></tr><tr><td>VIP fare</td><td id="invVipFare"></td></tr><tr><td>Regular fare</td><td id="invRegularFare"></td></tr><tr><td>Trip Type</td><td id="invType"></td></tr><tr><td>Number of journey legs</td><td id="invLegs"></td></tr><tr><td><strong>Total</strong></td><td><strong id="invTotal"></strong></td></tr></table>
+<p class="note">This invoice is pending confirmation. Please contact ENA COACH for payment instructions and booking confirmation.</p></div>
+<div class="buttons no-print"><button class="secondary" onclick="window.print()">Print / Save PDF</button><button class="primary" onclick="shareInvoice()">Share Invoice via WhatsApp</button></div>
+<p class="note" id="invoiceMessage" aria-live="polite"></p></section>
+<div class="buttons" id="navigation"><button class="secondary" id="previous" onclick="previousStep()" disabled>Previous</button><button class="primary" id="next" onclick="nextStep()">Next</button></div>
+</div></div><footer>ENA COACH | Exemplary Service</footer>
 <script>
-/* =====================================
-   ENA COACH BOOKING SETTINGS
-   Sample prices and fixed reserved seats.
-   Change these values to your actual fares
-   and reserved seat numbers.
-===================================== */
-
-// First 3 rows of a 4-seat-per-row coach = seats 1 to 12.
+const API_BASE = "https://ena-coach-booking-api.onlymoh26.workers.dev";
 const VIP_SEATS = [1,2,3,4,5,6,7,8,9,10,11,12];
-
-// These seats always appear reserved for every visitor.
-// Several reserved seats are in the VIP rows.
-const RESERVED_SEATS = [2,5,8,11,14,17,20,23,26,29,32,35,38,41,44];
-
 const TOTAL_SEATS = 45;
-const VIP_FARE = 2000;      // Sample VIP fare in KSh
-const REGULAR_FARE = 1500;  // Sample regular fare in KSh
+const VIP_FARE = 2000, REGULAR_FARE = 1500;
+const MAX_PASSENGERS = 10;
+let currentStep=0, selectedSeats=[], selectedBus="ENA Coach - Morning", selectedDeparture="08:00 AM";
+let invoiceLink="", invoiceReference="", bookingReference="";
+const steps=document.querySelectorAll(".step"), progress=document.querySelectorAll(".progress div"), seatMap=document.getElementById("seatMap");
 
-let currentStep = 0;
-let selectedSeats = [];
-let selectedBus = "ENA Coach - Morning";
-let selectedDeparture = "08:00 AM";
-
-const steps = document.querySelectorAll(".step");
-const progress = document.querySelectorAll(".progress div");
-const seatMap = document.getElementById("seatMap");
-
-function formatMoney(amount) {
-  return "KSh " + Number(amount).toLocaleString("en-KE");
+function formatMoney(n){return "KSh "+Number(n).toLocaleString("en-KE")}
+function getSeatFare(seat){return VIP_SEATS.includes(seat)?VIP_FARE:REGULAR_FARE}
+function getSeatCounts(){const vip=selectedSeats.filter(s=>VIP_SEATS.includes(s)).length;return{vip,regular:selectedSeats.length-vip}}
+function getFareTotal(){const oneLeg=selectedSeats.reduce((sum,s)=>sum+getSeatFare(s),0),legs=document.getElementById("tripType").value==="Return"?2:1;return{oneLeg,legs,total:oneLeg*legs}}
+function getReservedSeats(){
+  const key="enaDemoReservedSeatsV1";
+  try{
+    const saved=localStorage.getItem(key);
+    if(saved){const parsed=JSON.parse(saved);if(Array.isArray(parsed)&&parsed.length===15)return parsed;}
+    const available=Array.from({length:TOTAL_SEATS},(_,i)=>i+1).filter(n=>!VIP_SEATS.includes(n));
+    // Keep front VIP seats reserved, plus randomly chosen seats elsewhere for demonstration.
+    const reserved=[2,5,8,11,14];
+    while(reserved.length<15){const pick=available[Math.floor(Math.random()*available.length)];if(!reserved.includes(pick))reserved.push(pick);}
+    localStorage.setItem(key,JSON.stringify(reserved));return reserved;
+  }catch(e){return [2,5,8,11,14,17,20,23,26,29,32,35,38,41,44];}
 }
+const RESERVED_SEATS=getReservedSeats();
 
-function getSeatFare(seat) {
-  return VIP_SEATS.includes(seat) ? VIP_FARE : REGULAR_FARE;
+function buildSeatMap(){
+ seatMap.innerHTML="";
+ for(let row=0;row<9;row++){
+   // Four passenger seats in each row, with a central aisle.
+   for(let col=0;col<5;col++){
+     if(col===2){const aisle=document.createElement("div");aisle.className="aisle";aisle.setAttribute("aria-hidden","true");seatMap.appendChild(aisle);continue;}
+     const seat=row*4+(col<2?col+1:col-1)+1;
+     const btn=document.createElement("button");btn.type="button";btn.className="seat";btn.textContent=seat;btn.setAttribute("aria-label","Seat "+seat);
+     if(VIP_SEATS.includes(seat)){btn.classList.add("vip");btn.title="VIP seat";}
+     if(RESERVED_SEATS.includes(seat)){btn.classList.add("booked");btn.disabled=true;btn.title="Reserved seat";}
+     else btn.onclick=()=>toggleSeat(seat,btn);
+     seatMap.appendChild(btn);
+   }
+ }
 }
-
-function getSeatCounts() {
-  const vip = selectedSeats.filter(seat => VIP_SEATS.includes(seat)).length;
-  const regular = selectedSeats.length - vip;
-  return { vip, regular };
+function toggleSeat(seat,button){
+ if(selectedSeats.includes(seat)){selectedSeats=selectedSeats.filter(s=>s!==seat);button.classList.remove("selected");}
+ else{if(selectedSeats.length>=MAX_PASSENGERS){alert("You can select up to "+MAX_PASSENGERS+" seats per booking.");return;}selectedSeats.push(seat);button.classList.add("selected");}
+ selectedSeats.sort((a,b)=>a-b);document.getElementById("selectedSeats").textContent=selectedSeats.length?selectedSeats.join(", "):"None";document.getElementById("seatCount").textContent=selectedSeats.length;
 }
-
-function getFareTotal() {
-  const oneLeg = selectedSeats.reduce((sum, seat) => sum + getSeatFare(seat), 0);
-  const legs = document.getElementById("tripType").value === "Return" ? 2 : 1;
-  return { oneLeg, legs, total: oneLeg * legs };
+function selectBus(el,bus,departure){document.querySelectorAll(".bus-option").forEach(o=>{o.classList.remove("selected");o.querySelector("input").checked=false});el.classList.add("selected");el.querySelector("input").checked=true;selectedBus=bus;selectedDeparture=departure}
+function showStep(){steps.forEach((s,i)=>s.classList.toggle("hidden",i!==currentStep));progress.forEach((b,i)=>b.classList.toggle("active",i<=currentStep));document.getElementById("stepLabel").textContent="STEP "+(currentStep+1)+" OF 6";document.getElementById("previous").disabled=currentStep===0;document.getElementById("next").textContent=currentStep===4?"Create Invoice":"Next";document.getElementById("navigation").classList.toggle("hidden",currentStep===5)}
+function validateStep(){
+ if(currentStep===0){const from=origin.value,to=destination.value,date=travelDate.value;if(!from||!to||!date){alert("Please select departure, destination and travel date.");return false}if(from===to){alert("Departure and destination cannot be the same.");return false}if(date<localToday){alert("Travel date cannot be in the past.");return false}if(tripType.value==="Return"){if(!returnDate.value){alert("Please select your return date.");return false}if(returnDate.value<date){alert("Return date cannot be before travel date.");return false}}}
+ if(currentStep===2&&(selectedSeats.length===0||selectedSeats.length>MAX_PASSENGERS)){alert("Please select between 1 and "+MAX_PASSENGERS+" seats.");return false}
+ if(currentStep===3){if(!passengerName.value.trim()||!phone.value.trim()){alert("Please enter passenger name and phone number.");return false}if(email.value.trim()&&!email.checkValidity()){alert("Please enter a valid email address.");return false}}
+ return true
 }
-
-function buildSeatMap() {
-  seatMap.innerHTML = "";
-  for (let seat = 1; seat <= TOTAL_SEATS; seat++) {
-    const button = document.createElement("button");
-    button.type = "button";
-    button.className = "seat";
-    button.textContent = seat;
-
-    if (VIP_SEATS.includes(seat)) {
-      button.classList.add("vip");
-      button.title = "VIP seat";
-    }
-
-    if (RESERVED_SEATS.includes(seat)) {
-      button.classList.add("booked");
-      button.disabled = true;
-      button.title = VIP_SEATS.includes(seat) ? "Reserved VIP seat" : "Reserved seat";
-    } else {
-      button.onclick = function() { toggleSeat(seat, button); };
-    }
-    seatMap.appendChild(button);
-  }
+async function nextStep(){
+ if(!validateStep())return;
+ if(currentStep===4){const btn=document.getElementById("next");btn.disabled=true;btn.textContent="Creating invoice…";try{await createInvoice();currentStep=5;showStep()}catch(e){alert(e.message||"Unable to create invoice. Please try again.");}finally{btn.disabled=false;btn.textContent="Create Invoice"}return}
+ if(currentStep<5){currentStep++;if(currentStep===4)buildReview();showStep()}
 }
-
-function toggleSeat(seat, button) {
-  if (selectedSeats.includes(seat)) {
-    selectedSeats = selectedSeats.filter(s => s !== seat);
-    button.classList.remove("selected");
-  } else {
-    selectedSeats.push(seat);
-    button.classList.add("selected");
-  }
-  selectedSeats.sort((a, b) => a - b);
-  document.getElementById("selectedSeats").textContent =
-    selectedSeats.length ? selectedSeats.join(", ") : "None";
-  document.getElementById("seatCount").textContent = selectedSeats.length;
+function previousStep(){if(currentStep>0&&currentStep<5){currentStep--;showStep()}}
+function safe(v){return String(v).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#039;"}[c]))}
+function buildReview(){
+ const counts=getSeatCounts(),fare=getFareTotal(),type=tripType.value;
+ document.getElementById("reviewSummary").innerHTML=`<strong>Passenger:</strong> ${safe(passengerName.value.trim())}<br><strong>Phone:</strong> ${safe(phone.value.trim())}<br><strong>Route:</strong> ${safe(origin.value)} to ${safe(destination.value)}<br><strong>Travel date:</strong> ${safe(travelDate.value)}<br>${type==="Return"?`<strong>Return date:</strong> ${safe(returnDate.value)}<br>`:""}<strong>Bus:</strong> ${safe(selectedBus)}<br><strong>Departure:</strong> ${safe(selectedDeparture)}<br><strong>Seats:</strong> ${selectedSeats.join(", ")}<br><strong>VIP:</strong> ${counts.vip} × ${formatMoney(VIP_FARE)} per leg<br><strong>Regular:</strong> ${counts.regular} × ${formatMoney(REGULAR_FARE)} per leg<br><strong>Journey legs:</strong> ${fare.legs}<br><strong>Total:</strong> ${formatMoney(fare.total)}`
 }
-
-function selectBus(element, bus, departure) {
-  document.querySelectorAll(".bus-option").forEach(option => {
-    option.classList.remove("selected");
-    option.querySelector("input").checked = false;
-  });
-  element.classList.add("selected");
-  element.querySelector("input").checked = true;
-  selectedBus = bus;
-  selectedDeparture = departure;
+async function createInvoice(){
+ const counts=getSeatCounts(),fare=getFareTotal(),type=tripType.value;
+ const payload={
+   passenger_name:passengerName.value.trim(),
+   passenger_phone:phone.value.trim(),
+   passenger_email:email.value.trim()||null,
+   departure:origin.value,
+   destination:destination.value,
+   travel_date:travelDate.value,
+   departure_time:selectedDeparture,
+   return_date:type==="Return"?returnDate.value:null,
+   return_time:null,
+   journey_type:type==="Return"?"return":"one_way",
+   seats:selectedSeats.map(Number),
+   passenger_count:selectedSeats.length,
+   total_amount:fare.total
+ };
+ let result;
+ try{
+   const res=await fetch(API_BASE+"/api/bookings",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(payload)});
+   result=await res.json();
+   if(!res.ok||!result.success)throw new Error(result.message||"Booking could not be saved.");
+ }catch(error){throw new Error("Could not save invoice to ENA COACH storage. Check your internet connection and try again. "+(error.message||""))}
+ invoiceLink=result.invoice_url;invoiceReference=result.invoice_number;bookingReference=result.booking_reference;
+ document.getElementById("invoiceRef").textContent=invoiceReference;
+ document.getElementById("bookingRef").textContent=bookingReference;
+ document.getElementById("createdDate").textContent=new Date().toLocaleDateString("en-KE");
+ document.getElementById("invName").textContent=passengerName.value.trim();
+ document.getElementById("invPhone").textContent=phone.value.trim();
+ document.getElementById("invEmail").textContent=email.value.trim()||"—";
+ document.getElementById("invRoute").textContent=origin.value+" → "+destination.value;
+ document.getElementById("invDate").textContent=travelDate.value;
+ document.getElementById("returnInvoiceRow").classList.toggle("hidden",type!=="Return");
+ document.getElementById("invReturnDate").textContent=type==="Return"?returnDate.value:"";
+ document.getElementById("invDeparture").textContent=selectedDeparture;
+ document.getElementById("invBus").textContent=selectedBus;
+ document.getElementById("invVipSeats").textContent=counts.vip+" seat(s)";
+ document.getElementById("invRegularSeats").textContent=counts.regular+" seat(s)";
+ document.getElementById("invSeats").textContent=selectedSeats.join(", ");
+ document.getElementById("invVipFare").textContent=formatMoney(counts.vip*VIP_FARE*fare.legs);
+ document.getElementById("invRegularFare").textContent=formatMoney(counts.regular*REGULAR_FARE*fare.legs);
+ document.getElementById("invType").textContent=type;
+ document.getElementById("invLegs").textContent=fare.legs;
+ document.getElementById("invTotal").textContent=formatMoney(fare.total);
+ document.getElementById("invoiceMessage").textContent="Invoice saved securely. Use the invoice link to retrieve your stored invoice.";
 }
-
-function showStep() {
-  steps.forEach((step, index) => step.classList.toggle("hidden", index !== currentStep));
-  progress.forEach((bar, index) => bar.classList.toggle("active", index <= currentStep));
-  document.getElementById("stepLabel").textContent = "STEP " + (currentStep + 1) + " OF 6";
-  document.getElementById("previous").disabled = currentStep === 0;
-  document.getElementById("next").textContent = currentStep === 4 ? "Create Invoice" : "Next";
-  document.getElementById("navigation").classList.toggle("hidden", currentStep === 5);
+function shareInvoice(){
+ const message="ENA COACH BOOKING INVOICE\nInvoice: "+invoiceReference+"\nBooking reference: "+bookingReference+"\nPassenger: "+passengerName.value.trim()+"\nRoute: "+origin.value+" to "+destination.value+"\nTravel date: "+travelDate.value+"\nSeats: "+selectedSeats.join(", ")+"\nTotal: "+document.getElementById("invTotal").textContent+"\nStatus: PENDING — AWAITING PAYMENT\nInvoice link: "+invoiceLink;
+ window.open("https://wa.me/254786738701?text="+encodeURIComponent(message),"_blank");
 }
-
-function validateStep() {
-  if (currentStep === 0) {
-    const from = document.getElementById("origin").value;
-    const to = document.getElementById("destination").value;
-    const date = document.getElementById("travelDate").value;
-    if (!from || !to || !date) {
-      alert("Please select your departure, destination and travel date.");
-      return false;
-    }
-    if (from === to) {
-      alert("Departure and destination cannot be the same.");
-      return false;
-    }
-    if (date < localToday) {
-      alert("Travel date cannot be in the past.");
-      return false;
-    }
-    if (document.getElementById("tripType").value === "Return") {
-      const returnDate = document.getElementById("returnDate").value;
-      if (!returnDate) {
-        alert("Please select your return date.");
-        return false;
-      }
-      if (returnDate < date) {
-        alert("Return date cannot be before the travel date.");
-        return false;
-      }
-    }
-  }
-  if (currentStep === 2 && selectedSeats.length === 0) {
-    alert("Please select at least one seat.");
-    return false;
-  }
-  if (currentStep === 3) {
-    const name = document.getElementById("passengerName").value.trim();
-    const phone = document.getElementById("phone").value.trim();
-    if (!name || !phone) {
-      alert("Please enter the passenger's name and phone number.");
-      return false;
-    }
-  }
-  return true;
-}
-
-function nextStep() {
-  if (!validateStep()) return;
-  if (currentStep === 4) {
-    createInvoice();
-    currentStep = 5;
-    showStep();
-    return;
-  }
-  if (currentStep < 5) {
-    currentStep++;
-    if (currentStep === 4) buildReview();
-    showStep();
-  }
-}
-
-function previousStep() {
-  if (currentStep > 0 && currentStep < 5) {
-    currentStep--;
-    showStep();
-  }
-}
-
-function safe(value) {
-  return String(value).replace(/[&<>"']/g, character => ({
-    "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#039;"
-  }[character]));
-}
-
-function buildReview() {
-  const from = document.getElementById("origin").value;
-  const to = document.getElementById("destination").value;
-  const date = document.getElementById("travelDate").value;
-  const returnDate = document.getElementById("returnDate").value;
-  const type = document.getElementById("tripType").value;
-  const name = document.getElementById("passengerName").value.trim();
-  const phone = document.getElementById("phone").value.trim();
-  const counts = getSeatCounts();
-  const fare = getFareTotal();
-  const vipFare = counts.vip * VIP_FARE * fare.legs;
-  const regularFare = counts.regular * REGULAR_FARE * fare.legs;
-
-  document.getElementById("reviewSummary").innerHTML = `
-    <strong>Passenger:</strong> ${safe(name)}<br>
-    <strong>Phone:</strong> ${safe(phone)}<br>
-    <strong>Route:</strong> ${safe(from)} to ${safe(to)}<br>
-    <strong>Travel date:</strong> ${safe(date)}<br>
-    ${type === "Return" ? `<strong>Return date:</strong> ${safe(returnDate)}<br>` : ""}
-    <strong>Bus:</strong> ${safe(selectedBus)}<br>
-    <strong>Departure:</strong> ${safe(selectedDeparture)}<br>
-    <strong>Seats:</strong> ${selectedSeats.join(", ")}<br>
-    <strong>VIP seats:</strong> ${counts.vip} × ${formatMoney(VIP_FARE)} per leg<br>
-    <strong>Regular seats:</strong> ${counts.regular} × ${formatMoney(REGULAR_FARE)} per leg<br>
-    <strong>Journey legs:</strong> ${fare.legs}<br>
-    <strong>Total:</strong> ${formatMoney(fare.total)}
-  `;
-}
-
-function createInvoice() {
-  const ref = "ENA-" + Date.now().toString().slice(-8);
-  const counts = getSeatCounts();
-  const fare = getFareTotal();
-  const vipTotal = counts.vip * VIP_FARE * fare.legs;
-  const regularTotal = counts.regular * REGULAR_FARE * fare.legs;
-  const type = document.getElementById("tripType").value;
-
-  document.getElementById("invoiceRef").textContent = ref;
-  document.getElementById("createdDate").textContent = new Date().toLocaleDateString("en-KE");
-  document.getElementById("invName").textContent = document.getElementById("passengerName").value.trim();
-  document.getElementById("invPhone").textContent = document.getElementById("phone").value.trim();
-  document.getElementById("invRoute").textContent =
-    document.getElementById("origin").value + " → " + document.getElementById("destination").value;
-  document.getElementById("invDate").textContent = document.getElementById("travelDate").value;
-  document.getElementById("returnInvoiceRow").classList.toggle("hidden", type !== "Return");
-  document.getElementById("invReturnDate").textContent = document.getElementById("returnDate").value;
-  document.getElementById("invDeparture").textContent = selectedDeparture;
-  document.getElementById("invBus").textContent = selectedBus;
-  document.getElementById("invVipSeats").textContent = counts.vip + " seat(s)";
-  document.getElementById("invRegularSeats").textContent = counts.regular + " seat(s)";
-  document.getElementById("invSeats").textContent = selectedSeats.join(", ");
-  document.getElementById("invVipFare").textContent = formatMoney(vipTotal);
-  document.getElementById("invRegularFare").textContent = formatMoney(regularTotal);
-  document.getElementById("invType").textContent = type;
-  document.getElementById("invLegs").textContent = fare.legs;
-  document.getElementById("invTotal").textContent = formatMoney(fare.total);
-
-  const invoiceData = {
-    ref, passenger: document.getElementById("passengerName").value.trim(),
-    phone: document.getElementById("phone").value.trim(),
-    from: document.getElementById("origin").value,
-    to: document.getElementById("destination").value,
-    date: document.getElementById("travelDate").value,
-    returnDate: type === "Return" ? document.getElementById("returnDate").value : "",
-    seats: selectedSeats.slice(), seatCounts: counts, tripType: type,
-    legs: fare.legs, total: fare.total, status: "PENDING"
-  };
-  try { localStorage.setItem("enaInvoice", JSON.stringify(invoiceData)); } catch (error) {}
-}
-
-function shareInvoice() {
-  const ref = document.getElementById("invoiceRef").textContent;
-  const name = document.getElementById("passengerName").value.trim();
-  const amount = document.getElementById("invTotal").textContent;
-  const message = "Hello ENA COACH, it's " + name +
-    ". I have prepared a booking invoice. Kindly share payment details and confirm availability. " +
-    "Invoice reference: " + ref + ". Total: " + amount + ". Status: PENDING.";
-  window.open("https://wa.me/254786738701?text=" + encodeURIComponent(message), "_blank");
-}
-
-document.getElementById("tripType").addEventListener("change", function() {
-  const isReturn = this.value === "Return";
-  document.getElementById("returnArea").classList.toggle("hidden", !isReturn);
-  document.getElementById("returnDate").required = isReturn;
-});
-
-const today = new Date();
-const localToday = new Date(today.getTime() - today.getTimezoneOffset() * 60000)
-  .toISOString().split("T")[0];
-document.getElementById("travelDate").min = localToday;
-document.getElementById("returnDate").min = localToday;
-document.getElementById("travelDate").addEventListener("change", function() {
-  document.getElementById("returnDate").min = this.value || localToday;
-});
-
-buildSeatMap();
-showStep();
+document.getElementById("tripType").addEventListener("change",function(){const ret=this.value==="Return";document.getElementById("returnArea").classList.toggle("hidden",!ret);document.getElementById("returnDate").required=ret});
+const now=new Date(),localToday=new Date(now.getTime()-now.getTimezoneOffset()*60000).toISOString().split("T")[0];
+document.getElementById("travelDate").min=localToday;document.getElementById("returnDate").min=localToday;
+document.getElementById("travelDate").addEventListener("change",function(){document.getElementById("returnDate").min=this.value||localToday});
+buildSeatMap();showStep();
 </script>
 </body>
 </html>
