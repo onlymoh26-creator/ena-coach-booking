@@ -80,9 +80,7 @@ body{
  flex-shrink:0
 }
 
-.invoice-heading{
- min-width:0
-}
+.invoice-heading{min-width:0}
 
 h1{
  font-size:25px;
@@ -104,7 +102,6 @@ h1{
 }
 
 .ref{margin-top:15px;font-size:13px}
-
 .section{margin-top:22px}
 
 .section-title{
@@ -231,25 +228,10 @@ button:disabled{
  cursor:not-allowed
 }
 
-.view{
- background:#202329;
- color:#fff
-}
-
-.print{
- background:var(--orange);
- color:#fff
-}
-
-.home{
- background:#e5e6e8;
- color:#222
-}
-
-.whatsapp{
- background:#25d366;
- color:#fff
-}
+.view{background:#202329;color:#fff}
+.print{background:var(--orange);color:#fff}
+.home{background:#e5e6e8;color:#222}
+.whatsapp{background:#25d366;color:#fff}
 
 #message{
  padding:16px;
@@ -313,7 +295,6 @@ footer{
 
 @media print{
  body{background:#fff}
-
  .top,.actions,footer{display:none!important}
 
  .wrap{
@@ -527,6 +508,8 @@ const API_BASE="https://ena-coach-booking-api.onlymoh26.workers.dev";
 const message=document.getElementById("message");
 const invoice=document.getElementById("invoice");
 
+let securePdfUrl="";
+
 function textValue(obj,keys,fallback="—"){
  for(const key of keys){
   const value=obj?.[key];
@@ -711,6 +694,12 @@ async function loadInvoice(){
    "Not provided by booking record"
   );
 
+  // Build the secure PDF link using the same booking token.
+  securePdfUrl=
+   API_BASE+
+   "/api/invoice.pdf?token="+
+   encodeURIComponent(token);
+
   setText("invoiceRef","Invoice reference: "+ref);
 
   setText("name",name);
@@ -779,14 +768,14 @@ async function loadInvoice(){
 }
 
 
-/* OPEN THE ONLINE INVOICE */
+/* VIEW THE ACTUAL GENERATED PDF */
 
 function viewInvoiceOnline(){
 
- const invoiceUrl=location.href;
+ if(!securePdfUrl)return;
 
  window.open(
-  invoiceUrl,
+  securePdfUrl,
   "_blank",
   "noopener,noreferrer"
  );
@@ -794,17 +783,17 @@ function viewInvoiceOnline(){
 }
 
 
-/* SHARE THE SHORT WHATSAPP MESSAGE */
+/* SHARE THE SECURE PDF LINK VIA WHATSAPP */
 
 function sendInvoiceToAgent(){
 
- const agentNumber="254786738701";
+ if(!securePdfUrl)return;
 
- const invoiceUrl=location.href;
+ const agentNumber="254786738701";
 
  const messageText=
   "Hello ENA COACH, please confirm payment details for my booking.\n\n"+
-  "Invoice: "+invoiceUrl;
+  securePdfUrl;
 
  const whatsappUrl=
   "https://wa.me/"+
@@ -821,11 +810,17 @@ function sendInvoiceToAgent(){
 }
 
 
-/* PRINT OR SAVE THE INVOICE AS PDF */
+/* OPEN THE PDF FOR PRINTING OR SAVING */
 
 function printInvoice(){
 
- window.print();
+ if(!securePdfUrl)return;
+
+ window.open(
+  securePdfUrl,
+  "_blank",
+  "noopener,noreferrer"
+ );
 
 }
 
