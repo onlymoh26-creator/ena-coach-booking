@@ -35,7 +35,7 @@ td:last-child,th:last-child{text-align:right}
 .terms ol{padding-left:19px;margin:8px 0}
 .actions{display:flex;gap:10px;justify-content:flex-end;margin:16px 0}
 button{border:0;border-radius:7px;padding:12px 18px;font-weight:700;cursor:pointer}
-.print{background:var(--orange);color:#fff}.home{background:#e5e6e8;color:#222}
+.print{background:var(--orange);color:#fff}.home{background:#e5e6e8;color:#222}.whatsapp{background:#25d366;color:#fff}
 #message{padding:16px;border-radius:8px;background:#fff7e8;color:#744500;margin-top:18px;overflow-wrap:anywhere}
 #message.error{background:#fff0ef;color:#922e27}
 footer{text-align:center;color:var(--muted);font-size:12px;padding:20px}
@@ -89,7 +89,7 @@ footer{text-align:center;color:var(--muted);font-size:12px;padding:20px}
   <div class="muted" style="font-size:11px;margin-top:18px">Invoice issue date: <span id="issued">Not provided by booking record</span></div>
 </div>
 </article>
-<div class="actions"><button class="home" onclick="location.href='index.html'">Home</button><button class="print" onclick="window.print()">Print / Save PDF</button></div>
+<div class="actions"><button class="home" onclick="location.href='index.html'">Home</button><button class="whatsapp" id="sendWhatsApp" type="button" disabled>Send Invoice to Agent on WhatsApp</button><button class="print" onclick="window.print()">Print / Save PDF</button></div>
 </main>
 <footer>ENA COACH | Exemplary Service</footer>
 <script>
@@ -150,11 +150,38 @@ async function loadInvoice(){
   setText("fareDescription",`Passenger fare (${Array.isArray(data.seats)?data.seats.length:textValue(data,["passenger_count","passengers"],"")} seat(s))`);
   setText("fare",money(total));setText("total",money(total));
   setText("issued",issued==="Not provided by booking record"?issued:displayDate(issued));
-  message.hidden=true;invoice.hidden=false;
+  message.hidden=true;invoice.hidden=false;document.getElementById("sendWhatsApp").disabled=false;
  }catch(error){
   showError((error.message||"Unable to load invoice.")+" If this continues, the Worker invoice endpoint or its response fields may need to be checked.");
  }
 }
+
+function sendInvoiceToAgent(){
+ const agentNumber="254786738701";
+ const invoiceUrl=location.href;
+ const reference=document.getElementById("invoiceRef").textContent.replace("Invoice reference: ","");
+ const passenger=document.getElementById("name").textContent;
+ const phone=document.getElementById("phone").textContent;
+ const route=document.getElementById("from").textContent+" to "+document.getElementById("to").textContent;
+ const travel=document.getElementById("travel").textContent;
+ const seats=document.getElementById("seats").textContent;
+ const total=document.getElementById("total").textContent;
+ const messageText=
+  "Hello ENA COACH Agent, I would like to submit my booking invoice for payment confirmation.\\n\\n"+
+  "Invoice reference: "+reference+"\\n"+
+  "Passenger: "+passenger+"\\n"+
+  "Phone: "+phone+"\\n"+
+  "Route: "+route+"\\n"+
+  "Travel date: "+travel+"\\n"+
+  "Seat(s): "+seats+"\\n"+
+  "Total: "+total+"\\n\\n"+
+  "Invoice link: "+invoiceUrl+"\\n\\n"+
+  "Please confirm payment and update my booking.";
+ const whatsappUrl="https://wa.me/"+agentNumber+"?text="+encodeURIComponent(messageText);
+ window.open(whatsappUrl,"_blank","noopener,noreferrer");
+}
+document.getElementById("sendWhatsApp").addEventListener("click",sendInvoiceToAgent);
+
 loadInvoice();
 </script>
 </body>
