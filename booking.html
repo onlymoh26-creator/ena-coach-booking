@@ -10,12 +10,12 @@
 
 <style>
 :root{
- --orange:#f28c00;
- --dark:#17191c;
- --grey:#f2f3f5;
- --text:#292d32;
- --vip:#fff1df;
- --vip-border:#f28c00;
+  --orange:#f28c00;
+  --dark:#17191c;
+  --grey:#f2f3f5;
+  --text:#292d32;
+  --vip:#fff1df;
+  --vip-border:#f28c00;
 }
 *{box-sizing:border-box}
 body{margin:0;font-family:Arial,sans-serif;background:var(--grey);color:var(--text)}
@@ -41,76 +41,131 @@ button:disabled{opacity:.55;cursor:not-allowed}
 .buttons{display:flex;justify-content:space-between;gap:10px;margin-top:25px}
 .buttons button{flex:1}
 .hidden{display:none!important}
-
 .bus-option{border:1px solid #ddd;padding:15px;border-radius:10px;margin:12px 0;cursor:pointer}
 .bus-option.selected{border:2px solid var(--orange);background:#fff8ed}
 .bus-option input{width:auto;margin-right:7px}
-
 .bus-shell{
- background:#f8f9fa;
- border:2px solid #cbd0d6;
- border-radius:34px 34px 18px 18px;
- padding:18px 14px 16px;
- margin:20px auto;
- max-width:430px;
+  background:#f8f9fa;
+  border:2px solid #cbd0d6;
+  border-radius:34px 34px 18px 18px;
+  padding:18px 14px 16px;
+  margin:20px auto;
+  max-width:430px;
 }
 .bus-front{
- display:grid;
- grid-template-columns:1fr 1fr;
- align-items:center;
- gap:12px;
- padding:5px 8px 16px;
- border-bottom:1px dashed #c4c9cf;
- margin-bottom:14px;
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  align-items:center;
+  gap:12px;
+  padding:5px 8px 16px;
+  border-bottom:1px dashed #c4c9cf;
+  margin-bottom:14px;
 }
 .driver{
- grid-column:2;
- grid-row:1;
- justify-self:end;
- background:#343a40;
- color:#fff;
- border-radius:9px;
- padding:12px 8px;
- text-align:center;
- font-size:12px;
- min-width:72px;
+  grid-column:2;
+  grid-row:1;
+  justify-self:end;
+  background:#343a40;
+  color:#fff;
+  border-radius:9px;
+  padding:12px 8px;
+  text-align:center;
+  font-size:12px;
+  min-width:72px;
 }
 .front-reserved{
- grid-column:1;
- grid-row:1;
- justify-self:start;
- background:#b9bdc3;
- color:#333;
- border-radius:9px;
- padding:12px 8px;
- text-align:center;
- font-size:12px;
- min-width:72px;
+  grid-column:1;
+  grid-row:1;
+  justify-self:start;
+  background:#b9bdc3;
+  color:#333;
+  border-radius:9px;
+  padding:12px 8px;
+  text-align:center;
+  font-size:12px;
+  min-width:72px;
 }
 .seat-layout{display:flex;flex-direction:column;gap:8px}
 .bus-grid{
- display:grid;
- grid-template-columns:1fr 1fr 26px 1fr 1fr;
- gap:8px;
- align-items:center;
+  display:grid;
+  grid-template-columns:1fr 1fr 26px 1fr 1fr;
+  gap:8px;
+  align-items:center;
 }
-.bus-grid .aisle{min-height:42px}
+.bus-grid .aisle{min-height:55px}
 .seat{
- padding:10px 3px;
- border-radius:8px;
- border:1px solid #ccc;
- background:white;
- text-align:center;
- font-weight:bold;
- cursor:pointer;
- min-height:44px;
- font-size:14px;
- width:100%;
+  padding:6px 2px;
+  border-radius:8px;
+  border:1px solid #ccc;
+  background:white;
+  text-align:center;
+  font-weight:bold;
+  cursor:pointer;
+  min-height:72px;
+  font-size:13px;
+  width:100%;
+  display:flex;
+  flex-direction:column;
+  justify-content:center;
+  align-items:center;
+  gap:4px;
+  color:#333;
 }
 .seat.vip{background:var(--vip);border:2px solid var(--vip-border);color:#8a4b00}
-.seat.booked{background:#b9bdc3;color:#444;border:none;cursor:not-allowed}
+.seat.booked{background:#b9bdc3;color:#444;border:1px solid #a4a9af;cursor:not-allowed}
 .seat.selected{background:var(--orange);color:white;border-color:var(--orange)}
 .seat.selected.vip{background:#c86b00;border-color:#c86b00;color:white}
+
+/* CHAIR ILLUSTRATION */
+.seat-chair{
+  position:relative;
+  width:30px;
+  height:34px;
+  display:block;
+  color:currentColor;
+}
+.chair-back{
+  position:absolute;
+  top:1px;
+  left:7px;
+  width:16px;
+  height:15px;
+  border:3px solid currentColor;
+  border-bottom:0;
+  border-radius:5px 5px 1px 1px;
+}
+.chair-cushion{
+  position:absolute;
+  top:15px;
+  left:4px;
+  width:22px;
+  height:8px;
+  background:currentColor;
+  border-radius:3px;
+}
+.chair-cushion:before,
+.chair-cushion:after{
+  content:"";
+  position:absolute;
+  top:-2px;
+  width:4px;
+  height:10px;
+  background:currentColor;
+  border-radius:3px;
+}
+.chair-cushion:before{left:-3px}
+.chair-cushion:after{right:-3px}
+.chair-leg{
+  position:absolute;
+  top:23px;
+  width:3px;
+  height:9px;
+  background:currentColor;
+  border-radius:2px;
+}
+.chair-leg.left{left:8px}
+.chair-leg.right{right:8px}
+.seat-number{font-size:12px;line-height:14px;font-weight:bold}
 .rear-label{text-align:center;font-size:12px;font-weight:bold;color:#777;margin:12px 0 7px}
 .rear-bench{display:grid;grid-template-columns:repeat(5,1fr);gap:7px}
 .legend{display:flex;gap:12px;flex-wrap:wrap;font-size:12px}
@@ -121,20 +176,21 @@ button:disabled{opacity:.55;cursor:not-allowed}
 footer{text-align:center;padding:25px;color:#777;font-size:13px}
 
 @media(max-width:500px){
- .row{grid-template-columns:1fr}
- .card{padding:17px}
- .bus-shell{padding:12px 8px}
- .bus-grid{gap:5px;grid-template-columns:1fr 1fr 16px 1fr 1fr}
- .seat{padding:9px 1px;font-size:12px;min-height:40px}
- .rear-bench{gap:4px}
- .rear-bench .seat{font-size:11px}
+  .row{grid-template-columns:1fr}
+  .card{padding:17px}
+  .bus-shell{padding:12px 8px}
+  .bus-grid{gap:5px;grid-template-columns:1fr 1fr 16px 1fr 1fr}
+  .seat{padding:5px 1px;font-size:11px;min-height:65px}
+  .seat-chair{transform:scale(.9)}
+  .rear-bench{gap:4px}
+  .rear-bench .seat{font-size:11px}
 }
 @media print{
- header,footer,.progress,.step-label,.buttons,.no-print,#navigation{display:none!important}
- body{background:white}
- .container{margin:0;max-width:100%}
- .card{box-shadow:none}
- #invoiceSection{display:block!important}
+  header,footer,.progress,.step-label,.buttons,.no-print,#navigation{display:none!important}
+  body{background:white}
+  .container{margin:0;max-width:100%}
+  .card{box-shadow:none}
+  #invoiceSection{display:block!important}
 }
 </style>
 </head>
@@ -142,8 +198,8 @@ footer{text-align:center;padding:25px;color:#777;font-size:13px}
 <body>
 
 <header>
- <a class="brand" href="index.html">ENA <span>COACH</span></a>
- <a href="index.html">Home</a>
+  <a class="brand" href="index.html">ENA <span>COACH</span></a>
+  <a href="index.html">Home</a>
 </header>
 
 <div class="container">
@@ -153,8 +209,8 @@ footer{text-align:center;padding:25px;color:#777;font-size:13px}
 <p class="note">Complete the steps below to prepare your booking invoice.</p>
 
 <div class="progress" id="progress">
- <div class="active"></div><div></div><div></div>
- <div></div><div></div><div></div>
+  <div class="active"></div><div></div><div></div>
+  <div></div><div></div><div></div>
 </div>
 
 <div class="step-label" id="stepLabel">STEP 1 OF 6</div>
@@ -165,45 +221,45 @@ footer{text-align:center;padding:25px;color:#777;font-size:13px}
 
 <label for="origin">From</label>
 <select id="origin" required>
- <option value="">Select departure town</option>
- <option>Nairobi</option>
- <option>Mombasa</option>
- <option>Nakuru</option>
- <option>Kisumu</option>
- <option>Eldoret</option>
- <option>Kericho</option>
- <option>Kakamega</option>
+  <option value="">Select departure town</option>
+  <option>Nairobi</option>
+  <option>Mombasa</option>
+  <option>Nakuru</option>
+  <option>Kisumu</option>
+  <option>Eldoret</option>
+  <option>Kericho</option>
+  <option>Kakamega</option>
 </select>
 
 <label for="destination">To</label>
 <select id="destination" required>
- <option value="">Select destination</option>
- <option>Nairobi</option>
- <option>Mombasa</option>
- <option>Nakuru</option>
- <option>Kisumu</option>
- <option>Eldoret</option>
- <option>Kericho</option>
- <option>Kakamega</option>
+  <option value="">Select destination</option>
+  <option>Nairobi</option>
+  <option>Mombasa</option>
+  <option>Nakuru</option>
+  <option>Kisumu</option>
+  <option>Eldoret</option>
+  <option>Kericho</option>
+  <option>Kakamega</option>
 </select>
 
 <div class="row">
- <div>
-  <label for="travelDate">Travel Date</label>
-  <input type="date" id="travelDate" required>
- </div>
- <div>
-  <label for="tripType">Trip Type</label>
-  <select id="tripType">
-   <option value="One Way">One Way</option>
-   <option value="Return">Return</option>
-  </select>
- </div>
+  <div>
+    <label for="travelDate">Travel Date</label>
+    <input type="date" id="travelDate" required>
+  </div>
+  <div>
+    <label for="tripType">Trip Type</label>
+    <select id="tripType">
+      <option value="One Way">One Way</option>
+      <option value="Return">Return</option>
+    </select>
+  </div>
 </div>
 
 <div id="returnArea" class="hidden">
- <label for="returnDate">Return Date</label>
- <input type="date" id="returnDate">
+  <label for="returnDate">Return Date</label>
+  <input type="date" id="returnDate">
 </div>
 </section>
 
@@ -213,24 +269,22 @@ footer{text-align:center;padding:25px;color:#777;font-size:13px}
 <p class="note">Select your preferred departure.</p>
 
 <div class="bus-option selected" onclick="selectBus(this,'ENA Coach - Morning','08:00 AM')">
- <input type="radio" name="bus" checked>
- <strong>ENA Coach</strong><br>
- <span>Morning Departure — 08:00 AM</span>
+  <input type="radio" name="bus" checked>
+  <strong>ENA Coach</strong><br>
+  <span>Morning Departure — 08:00 AM</span>
 </div>
 
 <div class="bus-option" onclick="selectBus(this,'ENA Coach - Afternoon','02:00 PM')">
- <input type="radio" name="bus">
- <strong>ENA Coach</strong><br>
- <span>Afternoon Departure — 02:00 PM</span>
+  <input type="radio" name="bus">
+  <strong>ENA Coach</strong><br>
+  <span>Afternoon Departure — 02:00 PM</span>
 </div>
 
 <div class="bus-option" onclick="selectBus(this,'ENA Coach - Evening','08:00 PM')">
- <input type="radio" name="bus">
- <strong>ENA Coach</strong><br>
- <span>Evening Departure — 08:00 PM</span>
+  <input type="radio" name="bus">
+  <strong>ENA Coach</strong><br>
+  <span>Evening Departure — 08:00 PM</span>
 </div>
-
-<p class="note">Sample departures for testing.</p>
 </section>
 
 <!-- STEP 3: SEAT SELECTION -->
@@ -239,35 +293,28 @@ footer{text-align:center;padding:25px;color:#777;font-size:13px}
 <p>Choose your seats from the bus layout below.</p>
 
 <div class="legend">
- <span><i style="background:white;border:1px solid #ccc"></i> Available</span>
- <span><i style="background:#fff1df;border:2px solid #f28c00"></i> VIP</span>
- <span><i style="background:#b9bdc3"></i> Reserved</span>
- <span><i style="background:#f28c00"></i> Selected</span>
+  <span><i style="background:white;border:1px solid #ccc"></i> Available</span>
+  <span><i style="background:#fff1df;border:2px solid #f28c00"></i> VIP</span>
+  <span><i style="background:#b9bdc3"></i> Reserved</span>
+  <span><i style="background:#f28c00"></i> Selected</span>
 </div>
 
 <div class="bus-shell">
+  <div class="bus-front">
+    <div class="front-reserved">FRONT SEAT<br>Reserved</div>
+    <div class="driver">DRIVER<br>Not for booking</div>
+  </div>
 
- <div class="bus-front">
-  <div class="front-reserved">FRONT SEAT<br>Reserved</div>
-  <div class="driver">DRIVER<br>Not for booking</div>
- </div>
-
- <div class="seat-layout">
-  <div class="bus-grid" id="seatMap"></div>
-  <div class="rear-label">REAR BENCH</div>
-  <div class="rear-bench" id="rearBench"></div>
- </div>
-
+  <div class="seat-layout">
+    <div class="bus-grid" id="seatMap"></div>
+    <div class="rear-label">REAR BENCH</div>
+    <div class="rear-bench" id="rearBench"></div>
+  </div>
 </div>
 
 <p><strong>Selected seats:</strong> <span id="selectedSeats">None</span></p>
 <p><strong>Number of seats:</strong> <span id="seatCount">0</span></p>
-
-<p class="note">
- Seats 1–12 are VIP seats. Seats 13–45 are regular seats.
- Grey seats are demonstration reservations saved on this browser.
- Seat selection is not live seat locking.
-</p>
+<p class="note">Seats 1–12 are VIP seats. Seats 13–45 are regular seats.</p>
 </section>
 
 <!-- STEP 4: PASSENGER DETAILS -->
@@ -296,13 +343,13 @@ footer{text-align:center;padding:25px;color:#777;font-size:13px}
 <h2>Your Booking Invoice</h2>
 <p class="note">Your invoice is being retrieved from ENA COACH secure booking storage.</p>
 <div class="summary" id="invoiceMessage" aria-live="polite">
- Booking saved. Opening your invoice…
+  Booking saved. Opening your invoice…
 </div>
 </section>
 
 <div class="buttons" id="navigation">
- <button type="button" class="secondary" id="previous" disabled>Previous</button>
- <button type="button" class="primary" id="next">Next</button>
+  <button type="button" class="secondary" id="previous" disabled>Previous</button>
+  <button type="button" class="primary" id="next">Next</button>
 </div>
 
 </div>
@@ -329,7 +376,6 @@ const returnDateEl = document.getElementById("returnDate");
 const passengerNameEl = document.getElementById("passengerName");
 const phoneEl = document.getElementById("phone");
 const emailEl = document.getElementById("email");
-
 const nextButton = document.getElementById("next");
 const previousButton = document.getElementById("previous");
 
@@ -344,629 +390,605 @@ const seatMap = document.getElementById("seatMap");
 const rearBench = document.getElementById("rearBench");
 
 function formatMoney(n){
- return "KSh " + Number(n).toLocaleString("en-KE");
+  return "KSh " + Number(n).toLocaleString("en-KE");
 }
 
 function getSeatFare(seat){
- return VIP_SEATS.includes(seat) ? VIP_FARE : REGULAR_FARE;
+  return VIP_SEATS.includes(seat) ? VIP_FARE : REGULAR_FARE;
 }
 
 function getSeatCounts(){
- const vip = selectedSeats.filter(s => VIP_SEATS.includes(s)).length;
-
- return {
-  vip,
-  regular:selectedSeats.length-vip
- };
+  const vip = selectedSeats.filter(s => VIP_SEATS.includes(s)).length;
+  return {
+    vip,
+    regular:selectedSeats.length-vip
+  };
 }
 
 function getFareTotal(){
- const oneLeg = selectedSeats.reduce(
-  (sum,s) => sum + getSeatFare(s),
-  0
- );
+  const oneLeg = selectedSeats.reduce(
+    (sum,s) => sum + getSeatFare(s),
+    0
+  );
+  const legs = tripTypeEl.value === "Return" ? 2 : 1;
 
- const legs = tripTypeEl.value === "Return" ? 2 : 1;
-
- return {
-  oneLeg,
-  legs,
-  total:oneLeg*legs
- };
+  return {
+    oneLeg,
+    legs,
+    total:oneLeg*legs
+  };
 }
 
-/* DEMONSTRATION RESERVED SEATS */
+/* CHOOSE 12 RANDOM RESERVED SEATS FROM ALL 45 SEATS */
 function getReservedSeats(){
- const key = "enaDemoReservedSeatsV1";
+  const seats = Array.from(
+    {length:TOTAL_SEATS},
+    (_,index)=>index+1
+  );
 
- try{
-  const saved = localStorage.getItem(key);
-
-  if(saved){
-   const parsed = JSON.parse(saved);
-
-   if(Array.isArray(parsed) && parsed.length === 15){
-    return parsed;
-   }
+  /* Fisher-Yates shuffle */
+  for(let i=seats.length-1;i>0;i--){
+    const j=Math.floor(Math.random()*(i+1));
+    [seats[i],seats[j]]=[seats[j],seats[i]];
   }
 
-  const available = Array.from(
-   {length:TOTAL_SEATS},
-   (_,i)=>i+1
-  ).filter(n=>!VIP_SEATS.includes(n));
-
-  const shuffled = [...available].sort(()=>Math.random()-0.5);
-  const reserved = shuffled.slice(0,15);
-
-  localStorage.setItem(key,JSON.stringify(reserved));
-
-  return reserved;
-
- }catch(e){
-  return [14,17,20,23,26,29,32,35,38,41,42,43,44,45,16];
- }
+  return seats.slice(0,12);
 }
 
+/* A NEW RANDOM SET IS CREATED WHEN THE PAGE LOADS */
 const RESERVED_SEATS = getReservedSeats();
 
 function createSeat(seatNumber){
- const btn = document.createElement("button");
+  const btn = document.createElement("button");
 
- btn.type = "button";
- btn.className = "seat";
- btn.textContent = seatNumber;
- btn.setAttribute("aria-label","Seat "+seatNumber);
+  btn.type = "button";
+  btn.className = "seat";
 
- if(VIP_SEATS.includes(seatNumber)){
-  btn.classList.add("vip");
-  btn.title = "VIP seat - KSh 2,000";
- }else{
-  btn.title = "Regular seat - KSh 1,500";
- }
+  btn.innerHTML = `
+    <span class="seat-chair" aria-hidden="true">
+      <span class="chair-back"></span>
+      <span class="chair-cushion"></span>
+      <span class="chair-leg left"></span>
+      <span class="chair-leg right"></span>
+    </span>
+    <span class="seat-number">${seatNumber}</span>
+  `;
 
- if(RESERVED_SEATS.includes(seatNumber)){
-  btn.classList.add("booked");
-  btn.disabled = true;
-  btn.title = "Reserved seat";
- }else{
-  btn.addEventListener("click",()=>toggleSeat(seatNumber,btn));
- }
+  btn.setAttribute("aria-label","Seat "+seatNumber);
 
- return btn;
+  if(VIP_SEATS.includes(seatNumber)){
+    btn.classList.add("vip");
+    btn.title = "VIP seat - KSh 2,000";
+  }else{
+    btn.title = "Regular seat - KSh 1,500";
+  }
+
+  if(RESERVED_SEATS.includes(seatNumber)){
+    btn.classList.add("booked");
+    btn.disabled = true;
+    btn.title = "Reserved seat";
+    btn.setAttribute("aria-label","Seat "+seatNumber+" reserved");
+  }else{
+    btn.addEventListener("click",()=>toggleSeat(seatNumber,btn));
+  }
+
+  return btn;
 }
 
 /* 40 PASSENGER SEATS IN 10 ROWS, PLUS 5 REAR SEATS */
 function buildSeatMap(){
- seatMap.innerHTML = "";
- rearBench.innerHTML = "";
+  seatMap.innerHTML = "";
+  rearBench.innerHTML = "";
 
- for(let row=0;row<10;row++){
-  for(let col=0;col<5;col++){
+  let seatNumber = 1;
 
-   if(col===2){
-    const aisle = document.createElement("div");
-    aisle.className = "aisle";
-    aisle.setAttribute("aria-hidden","true");
-    seatMap.appendChild(aisle);
-    continue;
-   }
+  for(let row=0;row<10;row++){
+    for(let col=0;col<5;col++){
 
-   const seatNumber = col<2
-    ? row*4 + col + 1
-    : row*4 + col - 1;
+      if(col===2){
+        const aisle = document.createElement("div");
+        aisle.className = "aisle";
+        aisle.setAttribute("aria-hidden","true");
+        seatMap.appendChild(aisle);
+        continue;
+      }
 
-   seatMap.appendChild(createSeat(seatNumber));
+      seatMap.appendChild(createSeat(seatNumber));
+      seatNumber++;
+    }
   }
- }
 
- for(let seatNumber=41;seatNumber<=45;seatNumber++){
-  rearBench.appendChild(createSeat(seatNumber));
- }
+  for(let number=41;number<=45;number++){
+    rearBench.appendChild(createSeat(number));
+  }
 }
 
 function updateSeatDisplay(){
- selectedSeats.sort((a,b)=>a-b);
+  selectedSeats.sort((a,b)=>a-b);
 
- document.getElementById("selectedSeats").textContent =
-  selectedSeats.length ? selectedSeats.join(", ") : "None";
+  document.getElementById("selectedSeats").textContent =
+    selectedSeats.length ? selectedSeats.join(", ") : "None";
 
- document.getElementById("seatCount").textContent =
-  selectedSeats.length;
+  document.getElementById("seatCount").textContent =
+    selectedSeats.length;
 }
 
 function toggleSeat(seat,button){
- if(selectedSeats.includes(seat)){
-  selectedSeats = selectedSeats.filter(s=>s!==seat);
-  button.classList.remove("selected");
- }else{
-  if(selectedSeats.length>=MAX_PASSENGERS){
-   alert("You can select up to "+MAX_PASSENGERS+" seats per booking.");
-   return;
+  if(selectedSeats.includes(seat)){
+    selectedSeats = selectedSeats.filter(s=>s!==seat);
+    button.classList.remove("selected");
+  }else{
+    if(selectedSeats.length>=MAX_PASSENGERS){
+      alert("You can select up to "+MAX_PASSENGERS+" seats per booking.");
+      return;
+    }
+
+    selectedSeats.push(seat);
+    button.classList.add("selected");
   }
 
-  selectedSeats.push(seat);
-  button.classList.add("selected");
- }
-
- updateSeatDisplay();
+  updateSeatDisplay();
 }
 
 function selectBus(el,bus,departure){
- document.querySelectorAll(".bus-option").forEach(o=>{
-  o.classList.remove("selected");
-  o.querySelector("input").checked = false;
- });
+  document.querySelectorAll(".bus-option").forEach(o=>{
+    o.classList.remove("selected");
+    o.querySelector("input").checked = false;
+  });
 
- el.classList.add("selected");
- el.querySelector("input").checked = true;
+  el.classList.add("selected");
+  el.querySelector("input").checked = true;
 
- selectedBus = bus;
- selectedDeparture = departure;
+  selectedBus = bus;
+  selectedDeparture = departure;
 }
 
 /* KENYA DATE HANDLING */
 function getKenyaToday(){
- const parts = new Intl.DateTimeFormat("en-CA",{
-  timeZone:"Africa/Nairobi",
-  year:"numeric",
-  month:"2-digit",
-  day:"2-digit"
- }).formatToParts(new Date());
+  const parts = new Intl.DateTimeFormat("en-CA",{
+    timeZone:"Africa/Nairobi",
+    year:"numeric",
+    month:"2-digit",
+    day:"2-digit"
+  }).formatToParts(new Date());
 
- const year = parts.find(p=>p.type==="year").value;
- const month = parts.find(p=>p.type==="month").value;
- const day = parts.find(p=>p.type==="day").value;
+  const year = parts.find(p=>p.type==="year").value;
+  const month = parts.find(p=>p.type==="month").value;
+  const day = parts.find(p=>p.type==="day").value;
 
- return `${year}-${month}-${day}`;
+  return `${year}-${month}-${day}`;
 }
 
 function updateDateLimits(){
- const today = getKenyaToday();
+  const today = getKenyaToday();
 
- travelDateEl.min = today;
+  travelDateEl.min = today;
 
- if(travelDateEl.value && travelDateEl.value < today){
-  travelDateEl.value = "";
- }
+  if(travelDateEl.value && travelDateEl.value < today){
+    travelDateEl.value = "";
+  }
 
- const earliestReturn = travelDateEl.value || today;
+  const earliestReturn = travelDateEl.value || today;
+  returnDateEl.min = earliestReturn;
 
- returnDateEl.min = earliestReturn;
+  if(returnDateEl.value && returnDateEl.value < earliestReturn){
+    returnDateEl.value = "";
+  }
 
- if(returnDateEl.value && returnDateEl.value < earliestReturn){
-  returnDateEl.value = "";
- }
-
- travelDateEl.setCustomValidity("");
- returnDateEl.setCustomValidity("");
+  travelDateEl.setCustomValidity("");
+  returnDateEl.setCustomValidity("");
 }
 
 function updateReturnVisibility(){
- const isReturn = tripTypeEl.value === "Return";
+  const isReturn = tripTypeEl.value === "Return";
 
- document.getElementById("returnArea").classList.toggle(
-  "hidden",
-  !isReturn
- );
+  document.getElementById("returnArea").classList.toggle(
+    "hidden",
+    !isReturn
+  );
 
- returnDateEl.required = isReturn;
+  returnDateEl.required = isReturn;
 }
 
 /* HOMEPAGE PREFILL HELPERS */
 function getFirstParameter(params,names){
- for(const name of names){
-  const value = params.get(name);
+  for(const name of names){
+    const value = params.get(name);
 
-  if(value && value.trim()){
-   return value.trim();
+    if(value && value.trim()){
+      return value.trim();
+    }
   }
- }
 
- return "";
+  return "";
 }
 
 function selectTown(selectElement,town){
- if(!town) return false;
+  if(!town) return false;
 
- const normalized = town.trim().toLowerCase();
+  const normalized = town.trim().toLowerCase();
 
- const matchingOption = [...selectElement.options].find(option=>{
-  return option.value.trim().toLowerCase() === normalized ||
-         option.text.trim().toLowerCase() === normalized;
- });
+  const matchingOption = [...selectElement.options].find(option=>{
+    return option.value.trim().toLowerCase() === normalized ||
+           option.text.trim().toLowerCase() === normalized;
+  });
 
- if(!matchingOption) return false;
+  if(!matchingOption) return false;
 
- selectElement.value = matchingOption.value;
- return true;
+  selectElement.value = matchingOption.value;
+  return true;
 }
 
 /* PREFILL FROM HOMEPAGE */
 function prefillFromHomepage(){
- const params = new URLSearchParams(window.location.search);
+  const params = new URLSearchParams(window.location.search);
 
- const from = getFirstParameter(params,[
-  "from",
-  "origin",
-  "departure"
- ]);
+  const from = getFirstParameter(params,[
+    "from","origin","departure"
+  ]);
 
- const to = getFirstParameter(params,[
-  "to",
-  "destination"
- ]);
+  const to = getFirstParameter(params,[
+    "to","destination"
+  ]);
 
- const date = getFirstParameter(params,[
-  "travelDate",
-  "travel_date",
-  "date"
- ]);
+  const date = getFirstParameter(params,[
+    "travelDate","travel_date","date"
+  ]);
 
- const returnDate = getFirstParameter(params,[
-  "returnDate",
-  "return_date"
- ]);
+  const returnDate = getFirstParameter(params,[
+    "returnDate","return_date"
+  ]);
 
- const tripType = getFirstParameter(params,[
-  "tripType",
-  "trip_type",
-  "journeyType"
- ]);
+  const tripType = getFirstParameter(params,[
+    "tripType","trip_type","journeyType"
+  ]);
 
- /* Apply the selected route */
- selectTown(originEl,from);
- selectTown(destinationEl,to);
+  selectTown(originEl,from);
+  selectTown(destinationEl,to);
 
- /* Apply the journey type */
- if(tripType){
-  const normalized = tripType.toLowerCase().replace(/[\s_]/g,"-");
+  if(tripType){
+    const normalized = tripType.toLowerCase().replace(/[\s_]/g,"-");
+
+    if(
+      normalized==="return" ||
+      normalized==="round-trip" ||
+      normalized==="roundtrip"
+    ){
+      tripTypeEl.value = "Return";
+    }else{
+      tripTypeEl.value = "One Way";
+    }
+  }
+
+  updateReturnVisibility();
+
+  if(date){
+    travelDateEl.value = date;
+  }
+
+  if(returnDate){
+    returnDateEl.value = returnDate;
+  }
+
+  updateDateLimits();
+
+  const today = getKenyaToday();
+
+  if(travelDateEl.value && travelDateEl.value < today){
+    travelDateEl.value = "";
+    returnDateEl.value = "";
+    updateDateLimits();
+  }
 
   if(
-   normalized==="return" ||
-   normalized==="round-trip" ||
-   normalized==="roundtrip"
+    tripTypeEl.value==="Return" &&
+    returnDateEl.value &&
+    travelDateEl.value &&
+    returnDateEl.value<travelDateEl.value
   ){
-   tripTypeEl.value = "Return";
-  }else{
-   tripTypeEl.value = "One Way";
+    returnDateEl.value = "";
+    updateDateLimits();
   }
- }
-
- updateReturnVisibility();
-
- /* Apply the selected travel date */
- if(date){
-  travelDateEl.value = date;
- }
-
- /* Apply the selected return date */
- if(returnDate){
-  returnDateEl.value = returnDate;
- }
-
- /* Set date restrictions after applying homepage values */
- updateDateLimits();
-
- /* If the homepage supplied an invalid past date, clear it */
- const today = getKenyaToday();
-
- if(travelDateEl.value && travelDateEl.value < today){
-  travelDateEl.value = "";
-  returnDateEl.value = "";
-  updateDateLimits();
- }
-
- /* Ensure return date is not before travel date */
- if(
-  tripTypeEl.value==="Return" &&
-  returnDateEl.value &&
-  travelDateEl.value &&
-  returnDateEl.value<travelDateEl.value
- ){
-  returnDateEl.value = "";
-  updateDateLimits();
- }
 }
 
 /* STEP DISPLAY */
 function showStep(){
- steps.forEach((section,index)=>{
-  section.classList.toggle("hidden",index!==currentStep);
- });
+  steps.forEach((section,index)=>{
+    section.classList.toggle("hidden",index!==currentStep);
+  });
 
- progress.forEach((bar,index)=>{
-  bar.classList.toggle("active",index<=currentStep);
- });
+  progress.forEach((bar,index)=>{
+    bar.classList.toggle("active",index<=currentStep);
+  });
 
- document.getElementById("stepLabel").textContent =
-  "STEP "+(currentStep+1)+" OF 6";
+  document.getElementById("stepLabel").textContent =
+    "STEP "+(currentStep+1)+" OF 6";
 
- previousButton.disabled = currentStep===0;
+  previousButton.disabled = currentStep===0;
 
- nextButton.textContent =
-  currentStep===4 ? "Create Booking Invoice" : "Next";
+  nextButton.textContent =
+    currentStep===4 ? "Create Booking Invoice" : "Next";
 
- document.getElementById("navigation").classList.toggle(
-  "hidden",
-  currentStep===5
- );
+  document.getElementById("navigation").classList.toggle(
+    "hidden",
+    currentStep===5
+  );
 
- window.scrollTo({
-  top:0,
-  behavior:"smooth"
- });
+  window.scrollTo({
+    top:0,
+    behavior:"smooth"
+  });
 }
 
 /* VALIDATE EACH BOOKING STEP */
 function validateStep(){
 
- if(currentStep===0){
-  updateDateLimits();
-
-  const from = originEl.value.trim();
-  const to = destinationEl.value.trim();
-  const date = travelDateEl.value;
-  const today = getKenyaToday();
-
-  if(!from || !to){
-   alert("Please select your departure and destination.");
-   return false;
-  }
-
-  if(from===to){
-   alert("Departure and destination cannot be the same.");
-   return false;
-  }
-
-  if(!date){
-   alert("Please select your travel date.");
-   travelDateEl.focus();
-   return false;
-  }
-
-  if(date<today){
-   alert("Travel date cannot be in the past. Please select today or a future date.");
-   travelDateEl.value = "";
-   updateDateLimits();
-   travelDateEl.focus();
-   return false;
-  }
-
-  if(tripTypeEl.value==="Return"){
-   if(!returnDateEl.value){
-    alert("Please select your return date.");
-    returnDateEl.focus();
-    return false;
-   }
-
-   if(returnDateEl.value<date){
-    alert("Return date cannot be before your travel date.");
-    returnDateEl.value = "";
+  if(currentStep===0){
     updateDateLimits();
-    returnDateEl.focus();
-    return false;
-   }
-  }
- }
 
- if(currentStep===2){
-  if(selectedSeats.length===0 || selectedSeats.length>MAX_PASSENGERS){
-   alert("Please select between 1 and "+MAX_PASSENGERS+" seats.");
-   return false;
-  }
- }
+    const from = originEl.value.trim();
+    const to = destinationEl.value.trim();
+    const date = travelDateEl.value;
+    const today = getKenyaToday();
 
- if(currentStep===3){
-  if(!passengerNameEl.value.trim()){
-   alert("Please enter the passenger's full name.");
-   passengerNameEl.focus();
-   return false;
+    if(!from || !to){
+      alert("Please select your departure and destination.");
+      return false;
+    }
+
+    if(from===to){
+      alert("Departure and destination cannot be the same.");
+      return false;
+    }
+
+    if(!date){
+      alert("Please select your travel date.");
+      travelDateEl.focus();
+      return false;
+    }
+
+    if(date<today){
+      alert("Travel date cannot be in the past. Please select today or a future date.");
+      travelDateEl.value = "";
+      updateDateLimits();
+      travelDateEl.focus();
+      return false;
+    }
+
+    if(tripTypeEl.value==="Return"){
+      if(!returnDateEl.value){
+        alert("Please select your return date.");
+        returnDateEl.focus();
+        return false;
+      }
+
+      if(returnDateEl.value<date){
+        alert("Return date cannot be before your travel date.");
+        returnDateEl.value = "";
+        updateDateLimits();
+        returnDateEl.focus();
+        return false;
+      }
+    }
   }
 
-  if(!phoneEl.value.trim()){
-   alert("Please enter the passenger's phone number.");
-   phoneEl.focus();
-   return false;
+  if(currentStep===2){
+    if(selectedSeats.length===0 || selectedSeats.length>MAX_PASSENGERS){
+      alert("Please select between 1 and "+MAX_PASSENGERS+" seats.");
+      return false;
+    }
   }
 
-  if(emailEl.value.trim() && !emailEl.checkValidity()){
-   alert("Please enter a valid email address.");
-   emailEl.focus();
-   return false;
-  }
- }
+  if(currentStep===3){
+    if(!passengerNameEl.value.trim()){
+      alert("Please enter the passenger's full name.");
+      passengerNameEl.focus();
+      return false;
+    }
 
- return true;
+    if(!phoneEl.value.trim()){
+      alert("Please enter the passenger's phone number.");
+      phoneEl.focus();
+      return false;
+    }
+
+    if(emailEl.value.trim() && !emailEl.checkValidity()){
+      alert("Please enter a valid email address.");
+      emailEl.focus();
+      return false;
+    }
+  }
+
+  return true;
 }
 
 /* NEXT STEP */
 async function nextStep(){
- if(!validateStep()) return;
-
- if(currentStep===4){
-  nextButton.disabled = true;
-  nextButton.textContent = "Creating invoice…";
-
-  try{
-   await createInvoice();
-  }catch(e){
-   alert(
-    (e.message||"Unable to create invoice.")+
-    " Please try again."
-   );
-  }finally{
-   nextButton.disabled = false;
-   nextButton.textContent = "Create Booking Invoice";
-  }
-
-  return;
- }
-
- if(currentStep<5){
-  currentStep++;
+  if(!validateStep()) return;
 
   if(currentStep===4){
-   buildReview();
+    nextButton.disabled = true;
+    nextButton.textContent = "Creating invoice…";
+
+    try{
+      await createInvoice();
+    }catch(e){
+      alert(
+        (e.message||"Unable to create invoice.")+
+        " Please try again."
+      );
+    }finally{
+      nextButton.disabled = false;
+      nextButton.textContent = "Create Booking Invoice";
+    }
+
+    return;
   }
 
-  showStep();
- }
+  if(currentStep<5){
+    currentStep++;
+
+    if(currentStep===4){
+      buildReview();
+    }
+
+    showStep();
+  }
 }
 
 /* PREVIOUS STEP */
 function previousStep(){
- if(currentStep>0 && currentStep<5){
-  currentStep--;
-  showStep();
- }
+  if(currentStep>0 && currentStep<5){
+    currentStep--;
+    showStep();
+  }
 }
 
 function safe(v){
- return String(v).replace(/[&<>"']/g,c=>({
-  "&":"&amp;",
-  "<":"&lt;",
-  ">":"&gt;",
-  '"':"&quot;",
-  "'":"&#039;"
- }[c]));
+  return String(v).replace(/[&<>"']/g,c=>({
+    "&":"&amp;",
+    "<":"&lt;",
+    ">":"&gt;",
+    '"':"&quot;",
+    "'":"&#039;"
+  }[c]));
 }
 
 /* REVIEW */
 function buildReview(){
- const counts = getSeatCounts();
- const fare = getFareTotal();
- const type = tripTypeEl.value;
+  const counts = getSeatCounts();
+  const fare = getFareTotal();
+  const type = tripTypeEl.value;
 
- document.getElementById("reviewSummary").innerHTML =
-  `<strong>Passenger:</strong> ${safe(passengerNameEl.value.trim())}<br>
-  <strong>Phone:</strong> ${safe(phoneEl.value.trim())}<br>
-  <strong>Route:</strong> ${safe(originEl.value)} to ${safe(destinationEl.value)}<br>
-  <strong>Travel date:</strong> ${safe(travelDateEl.value)}<br>
-  ${type==="Return" ? `<strong>Return date:</strong> ${safe(returnDateEl.value)}<br>` : ""}
-  <strong>Bus:</strong> ${safe(selectedBus)}<br>
-  <strong>Departure:</strong> ${safe(selectedDeparture)}<br>
-  <strong>Seats:</strong> ${selectedSeats.join(", ")}<br>
-  <strong>VIP:</strong> ${counts.vip} × ${formatMoney(VIP_FARE)} per leg<br>
-  <strong>Regular:</strong> ${counts.regular} × ${formatMoney(REGULAR_FARE)} per leg<br>
-  <strong>Journey legs:</strong> ${fare.legs}<br>
-  <strong>Total:</strong> ${formatMoney(fare.total)}`;
+  document.getElementById("reviewSummary").innerHTML =
+    `<strong>Passenger:</strong> ${safe(passengerNameEl.value.trim())}<br>
+    <strong>Phone:</strong> ${safe(phoneEl.value.trim())}<br>
+    <strong>Route:</strong> ${safe(originEl.value)} to ${safe(destinationEl.value)}<br>
+    <strong>Travel date:</strong> ${safe(travelDateEl.value)}<br>
+    ${type==="Return" ? `<strong>Return date:</strong> ${safe(returnDateEl.value)}<br>` : ""}
+    <strong>Bus:</strong> ${safe(selectedBus)}<br>
+    <strong>Departure:</strong> ${safe(selectedDeparture)}<br>
+    <strong>Seats:</strong> ${selectedSeats.join(", ")}<br>
+    <strong>VIP:</strong> ${counts.vip} × ${formatMoney(VIP_FARE)} per leg<br>
+    <strong>Regular:</strong> ${counts.regular} × ${formatMoney(REGULAR_FARE)} per leg<br>
+    <strong>Journey legs:</strong> ${fare.legs}<br>
+    <strong>Total:</strong> ${formatMoney(fare.total)}`;
 }
 
 /* CREATE BOOKING AND REQUEST INVOICE */
 async function createInvoice(){
 
- const today = getKenyaToday();
+  const today = getKenyaToday();
 
- updateDateLimits();
+  updateDateLimits();
 
- if(!travelDateEl.value || travelDateEl.value<today){
-  throw new Error(
-   "The travel date is invalid or in the past. Please go back and select a valid date."
-  );
- }
+  if(!travelDateEl.value || travelDateEl.value<today){
+    throw new Error(
+      "The travel date is invalid or in the past. Please go back and select a valid date."
+    );
+  }
 
- if(
-  tripTypeEl.value==="Return" &&
-  (!returnDateEl.value || returnDateEl.value<travelDateEl.value)
- ){
-  throw new Error("Please select a valid return date.");
- }
+  if(
+    tripTypeEl.value==="Return" &&
+    (!returnDateEl.value || returnDateEl.value<travelDateEl.value)
+  ){
+    throw new Error("Please select a valid return date.");
+  }
 
- const fare = getFareTotal();
- const type = tripTypeEl.value;
+  const fare = getFareTotal();
+  const type = tripTypeEl.value;
 
- const payload = {
-  passenger_name:passengerNameEl.value.trim(),
-  passenger_phone:phoneEl.value.trim(),
-  passenger_email:emailEl.value.trim()||null,
-  departure:originEl.value,
-  destination:destinationEl.value,
-  travel_date:travelDateEl.value,
-  departure_time:selectedDeparture,
-  return_date:type==="Return" ? returnDateEl.value : null,
-  return_time:null,
-  journey_type:type==="Return" ? "return" : "one_way",
-  seats:selectedSeats.map(Number),
-  passenger_count:selectedSeats.length,
-  total_amount:fare.total
- };
+  const payload = {
+    passenger_name:passengerNameEl.value.trim(),
+    passenger_phone:phoneEl.value.trim(),
+    passenger_email:emailEl.value.trim()||null,
+    departure:originEl.value,
+    destination:destinationEl.value,
+    travel_date:travelDateEl.value,
+    departure_time:selectedDeparture,
+    return_date:type==="Return" ? returnDateEl.value : null,
+    return_time:null,
+    journey_type:type==="Return" ? "return" : "one_way",
+    seats:selectedSeats.map(Number),
+    passenger_count:selectedSeats.length,
+    total_amount:fare.total
+  };
 
- let response;
+  let response;
 
- try{
-  response = await fetch(API_BASE+"/api/bookings",{
-   method:"POST",
-   headers:{"Content-Type":"application/json"},
-   body:JSON.stringify(payload)
-  });
- }catch(error){
-  throw new Error(
-   "Could not connect to ENA COACH booking storage. Please check your internet connection. "+
-   (error.message||"")
-  );
- }
+  try{
+    response = await fetch(API_BASE+"/api/bookings",{
+      method:"POST",
+      headers:{"Content-Type":"application/json"},
+      body:JSON.stringify(payload)
+    });
+  }catch(error){
+    throw new Error(
+      "Could not connect to ENA COACH booking storage. Please check your internet connection. "+
+      (error.message||"")
+    );
+  }
 
- let result;
+  let result;
 
- try{
-  result = await response.json();
- }catch(e){
-  throw new Error(
-   "The booking server returned an unreadable response. Please check the Cloudflare Worker logs."
-  );
- }
+  try{
+    result = await response.json();
+  }catch(e){
+    throw new Error(
+      "The booking server returned an unreadable response. Please check the Cloudflare Worker logs."
+    );
+  }
 
- if(!response.ok || !result.success){
-  throw new Error(
-   result.message||
-   "Booking could not be saved. Please check the Worker and database."
-  );
- }
+  if(!response.ok || !result.success){
+    throw new Error(
+      result.message||
+      "Booking could not be saved. Please check the Worker and database."
+    );
+  }
 
- if(!result.invoice_url){
-  throw new Error(
-   "Booking was saved, but the server did not return an invoice link. Please check the Worker response."
-  );
- }
+  if(!result.invoice_url){
+    throw new Error(
+      "Booking was saved, but the server did not return an invoice link. Please check the Worker response."
+    );
+  }
 
- document.getElementById("invoiceMessage").textContent =
-  "Booking saved. Opening your ENA COACH invoice…";
+  document.getElementById("invoiceMessage").textContent =
+    "Booking saved. Opening your ENA COACH invoice…";
 
- window.location.href = result.invoice_url;
+  window.location.href = result.invoice_url;
 }
 
 /* DATE AND TRIP TYPE EVENTS */
 tripTypeEl.addEventListener("change",()=>{
- updateReturnVisibility();
- updateDateLimits();
+  updateReturnVisibility();
+  updateDateLimits();
 });
 
 travelDateEl.addEventListener("change",()=>{
- updateDateLimits();
+  updateDateLimits();
 
- if(
-  tripTypeEl.value==="Return" &&
-  returnDateEl.value &&
-  returnDateEl.value<travelDateEl.value
- ){
-  returnDateEl.value = "";
-
-  alert(
-   "Your return date must be on or after your travel date. Please select it again."
-  );
- }
+  if(
+    tripTypeEl.value==="Return" &&
+    returnDateEl.value &&
+    returnDateEl.value<travelDateEl.value
+  ){
+    returnDateEl.value = "";
+    alert(
+      "Your return date must be on or after your travel date. Please select it again."
+    );
+  }
 });
 
 returnDateEl.addEventListener("change",()=>{
- const today = getKenyaToday();
- const earliest = travelDateEl.value || today;
+  const today = getKenyaToday();
+  const earliest = travelDateEl.value || today;
 
- if(returnDateEl.value && returnDateEl.value<earliest){
-  alert("Return date cannot be before your travel date.");
-  returnDateEl.value = "";
- }
+  if(returnDateEl.value && returnDateEl.value<earliest){
+    alert("Return date cannot be before your travel date.");
+    returnDateEl.value = "";
+  }
 
- updateDateLimits();
+  updateDateLimits();
 });
 
 /* BUTTON EVENTS */
@@ -975,12 +997,12 @@ previousButton.addEventListener("click",previousStep);
 
 /* INITIALISE BOOKING PAGE */
 function initialiseBookingPage(){
- prefillFromHomepage();
- buildSeatMap();
- updateSeatDisplay();
- updateReturnVisibility();
- updateDateLimits();
- showStep();
+  prefillFromHomepage();
+  buildSeatMap();
+  updateSeatDisplay();
+  updateReturnVisibility();
+  updateDateLimits();
+  showStep();
 }
 
 initialiseBookingPage();
