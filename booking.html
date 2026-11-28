@@ -125,7 +125,7 @@ function showStep(){
  progress.forEach((b,i)=>b.classList.toggle("active",i<=currentStep));
  document.getElementById("stepLabel").textContent="STEP "+(currentStep+1)+" OF 6";
  document.getElementById("previous").disabled=currentStep===0;
- document.getElementById("next").textContent=currentStep===4?"Create Invoice":"Next";
+ document.getElementById("next").textContent=currentStep===4?"Continue to Booking Your Seats":"Next";
  document.getElementById("navigation").classList.toggle("hidden",currentStep===5);
 }
 function validateStep(){
@@ -150,8 +150,8 @@ async function nextStep(){
  if(!validateStep())return;
  if(currentStep===4){
   const btn=document.getElementById("next");btn.disabled=true;btn.textContent="Creating invoice…";
-  try{await createInvoice();}catch(e){alert(e.message||"Unable to create invoice. Please try again.");}
-  finally{btn.disabled=false;btn.textContent="Create Invoice"}
+  try{await createInvoice();}catch(e){alert(e.message||"Unable to create invoice". Please try again.");}
+  finally{btn.disabled=false;btn.textContent="Preparing your booking…"}
   return;
  }
  if(currentStep<5){currentStep++;if(currentStep===4)buildReview();showStep()}
