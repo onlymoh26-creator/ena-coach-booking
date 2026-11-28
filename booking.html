@@ -111,18 +111,8 @@ button:disabled{opacity:.55;cursor:not-allowed}
 .seat.booked{background:#b9bdc3;color:#444;border:none;cursor:not-allowed}
 .seat.selected{background:var(--orange);color:white;border-color:var(--orange)}
 .seat.selected.vip{background:#c86b00;border-color:#c86b00;color:white}
-.rear-label{
- text-align:center;
- font-size:12px;
- font-weight:bold;
- color:#777;
- margin:12px 0 7px;
-}
-.rear-bench{
- display:grid;
- grid-template-columns:repeat(5,1fr);
- gap:7px;
-}
+.rear-label{text-align:center;font-size:12px;font-weight:bold;color:#777;margin:12px 0 7px}
+.rear-bench{display:grid;grid-template-columns:repeat(5,1fr);gap:7px}
 .legend{display:flex;gap:12px;flex-wrap:wrap;font-size:12px}
 .legend span{display:flex;align-items:center;gap:5px}
 .legend i{width:13px;height:13px;display:inline-block;border-radius:3px}
@@ -264,7 +254,6 @@ footer{text-align:center;padding:25px;color:#777;font-size:13px}
 
  <div class="seat-layout">
   <div class="bus-grid" id="seatMap"></div>
-
   <div class="rear-label">REAR BENCH</div>
   <div class="rear-bench" id="rearBench"></div>
  </div>
@@ -345,10 +334,6 @@ let currentStep = 0;
 let selectedSeats = [];
 let selectedBus = "ENA Coach - Morning";
 let selectedDeparture = "08:00 AM";
-
-let invoiceLink = "";
-let invoiceReference = "";
-let bookingReference = "";
 
 const steps = document.querySelectorAll(".step");
 const progress = document.querySelectorAll(".progress div");
@@ -441,8 +426,7 @@ function createSeat(seatNumber){
  return btn;
 }
 
-/* 40 SEATS: TEN ROWS OF FOUR, WITH CENTRAL AISLE.
-   FIVE ADDITIONAL SEATS ARE PLACED ON THE REAR BENCH. */
+/* 40 PASSENGER SEATS IN 10 ROWS, PLUS 5 REAR SEATS */
 function buildSeatMap(){
  seatMap.innerHTML = "";
  rearBench.innerHTML = "";
@@ -458,7 +442,10 @@ function buildSeatMap(){
     continue;
    }
 
-   const seatNumber = row*4 + (col<2 ? col+1 : col-1) + 1;
+   const seatNumber = col<2
+    ? row*4 + col + 1
+    : row*4 + col - 1;
+
    seatMap.appendChild(createSeat(seatNumber));
   }
  }
@@ -508,6 +495,95 @@ function selectBus(el,bus,departure){
  selectedDeparture = departure;
 }
 
+/* KENYA DATE HANDLING */
+function getKenyaToday(){
+ const parts = new Intl.DateTimeFormat("en-CA",{
+  timeZone:"Africa/Nairobi",
+  year:"numeric",
+  month:"2-digit",
+  day:"2-digit"
+ }).formatToParts(new Date());
+
+ const year = parts.find(p=>p.type==="year").value;
+ const month = parts.find(p=>p.type==="month").value;
+ const day = parts.find(p=>p.type==="day").value;
+
+ return `${year}-${month}-${day}`;
+}
+
+function updateDateLimits(){
+ const today = getKenyaToday();
+
+ travelDateEl.min = today;
+
+ if(travelDateEl.value && travelDateEl.value < today){
+  travelDateEl.value = "";
+ }
+
+ const earliestReturn = travelDateEl.value || today;
+ returnDateEl.min = earliestReturn;
+
+ if(returnDateEl.value && returnDateEl.value < earliestReturn){
+  returnDateEl.value = "";
+ }
+
+ travelDateEl.setCustomValidity("");
+ returnDateEl.setCustomValidity("");
+}
+
+function updateReturnVisibility(){
+ const isReturn = tripTypeEl.value === "Return";
+
+ document.getElementById("returnArea").classList.toggle(
+  "hidden",
+  !isReturn
+ );
+
+ returnDateEl.required = isReturn;
+}
+
+/* PREFILL FROM HOMEPAGE */
+function prefillFromHomepage(){
+ const params = new URLSearchParams(window.location.search);
+
+ const from = params.get("from") || params.get("origin");
+ const to = params.get("to") || params.get("destination");
+ const date = params.get("travelDate");
+ const returnDate = params.get("returnDate");
+ const tripType = params.get("tripType");
+
+ if(from && [...originEl.options].some(o=>o.value===from || o.text===from)){
+  originEl.value = from;
+ }
+
+ if(to && [...destinationEl.options].some(o=>o.value===to || o.text===to)){
+  destinationEl.value = to;
+ }
+
+ if(tripType){
+  const normalized = tripType.toLowerCase();
+
+  tripTypeEl.value =
+   normalized==="return" || normalized==="round-trip"
+    ? "Return"
+    : "One Way";
+ }
+
+ updateReturnVisibility();
+ updateDateLimits();
+
+ if(date){
+  travelDateEl.value = date;
+ }
+
+ if(returnDate){
+  returnDateEl.value = returnDate;
+ }
+
+ updateDateLimits();
+}
+
+/* STEP DISPLAY */
 function showStep(){
  steps.forEach((s,i)=>{
   s.classList.toggle("hidden",i!==currentStep);
@@ -524,94 +600,29 @@ function showStep(){
   currentStep===0;
 
  document.getElementById("next").textContent =
-  currentStep===4 ? "Continue to Booking Your Seats" : "Next";
+  currentStep===4 ? "Create Booking Invoice" : "Next";
 
  document.getElementById("navigation").classList.toggle(
   "hidden",
   currentStep===5
  );
+
+ window.scrollTo({top:0,behavior:"smooth"});
 }
 
-function getKenyaToday(){
- const parts = new Intl.DateTimeFormat("en-CA",{
-  timeZone:"Africa/Nairobi",
-  year:"numeric",
-  month:"2-digit",
-  day:"2-digit"
- }).formatToParts(new Date());
-
- const year = parts.find(p=>p.type==="year").value;
- const month = parts.find(p=>p.type==="month").value;
- const day = parts.find(p=>p.type==="day").value;
-
- return `${year}-${month}-${day}`;
-}
-
-let localToday = getKenyaToday();
-
-function updateDateLimits(){
- localToday = getKenyaToday();
-
- travelDateEl.min = localToday;
- returnDateEl.min = travelDateEl.value || localToday;
-
- if(travelDateEl.value && travelDateEl.value<localToday){
-  travelDateEl.value = "";
- }
-
- if(returnDateEl.value &&
-    returnDateEl.value<(travelDateEl.value||localToday)){
-  returnDateEl.value = "";
-}
-
-/* HOMEPAGE SEARCH PREFILL */
-function prefillFromHomepage(){
- const params = new URLSearchParams(window.location.search);
-
- const from = params.get("from") || params.get("origin");
- const to = params.get("to") || params.get("destination");
- const date = params.get("travelDate");
- const returnDate = params.get("returnDate");
- const tripType = params.get("tripType");
-
- if(from) originEl.value = from;
- if(to) destinationEl.value = to;
- if(date) travelDateEl.value = date;
-
- if(tripType){
-  const normalized = tripType.toLowerCase();
-
-  tripTypeEl.value =
-   normalized==="return" || normalized==="round-trip"
-    ? "Return"
-    : "One Way";
- }
-
- if(returnDate) returnDateEl.value = returnDate;
-
- const isReturn = tripTypeEl.value==="Return";
-
- document.getElementById("returnArea").classList.toggle(
-  "hidden",
-  !isReturn
- );
-
- returnDateEl.required = isReturn;
-
- updateDateLimits();
-}
-
+/* VALIDATE EACH BOOKING STEP */
 function validateStep(){
+
  if(currentStep===0){
+  updateDateLimits();
+
   const from = originEl.value.trim();
   const to = destinationEl.value.trim();
   const date = travelDateEl.value;
+  const today = getKenyaToday();
 
-  localToday = getKenyaToday();
-  updateDateLimits();
-
-  if(!from || !to || !date){
-   alert("Please select departure, destination and travel date.");
+  if(!from || !to){
+   alert("Please select your departure and destination.");
    return false;
   }
 
@@ -620,40 +631,60 @@ function validateStep(){
    return false;
   }
 
-  if(date<localToday){
-   alert("Travel date cannot be in the past.");
+  if(!date){
+   alert("Please select your travel date.");
+   travelDateEl.focus();
+   return false;
+  }
+
+  if(date<today){
+   alert("Travel date cannot be in the past. Please select today or a future date.");
    travelDateEl.value = "";
    updateDateLimits();
+   travelDateEl.focus();
    return false;
   }
 
   if(tripTypeEl.value==="Return"){
    if(!returnDateEl.value){
     alert("Please select your return date.");
+    returnDateEl.focus();
     return false;
    }
 
    if(returnDateEl.value<date){
-    alert("Return date cannot be before travel date.");
+    alert("Return date cannot be before your travel date.");
+    returnDateEl.value = "";
+    updateDateLimits();
+    returnDateEl.focus();
     return false;
    }
   }
  }
 
- if(currentStep===2 &&
-    (selectedSeats.length===0 || selectedSeats.length>MAX_PASSENGERS)){
-  alert("Please select between 1 and "+MAX_PASSENGERS+" seats.");
-  return false;
+ if(currentStep===2){
+  if(selectedSeats.length===0 || selectedSeats.length>MAX_PASSENGERS){
+   alert("Please select between 1 and "+MAX_PASSENGERS+" seats.");
+   return false;
+  }
  }
 
  if(currentStep===3){
-  if(!passengerNameEl.value.trim() || !phoneEl.value.trim()){
-   alert("Please enter passenger name and phone number.");
+  if(!passengerNameEl.value.trim()){
+   alert("Please enter the passenger's full name.");
+   passengerNameEl.focus();
+   return false;
+  }
+
+  if(!phoneEl.value.trim()){
+   alert("Please enter the passenger's phone number.");
+   phoneEl.focus();
    return false;
   }
 
   if(emailEl.value.trim() && !emailEl.checkValidity()){
    alert("Please enter a valid email address.");
+   emailEl.focus();
    return false;
   }
  }
@@ -661,6 +692,7 @@ function validateStep(){
  return true;
 }
 
+/* NAVIGATION */
 async function nextStep(){
  if(!validateStep()) return;
 
@@ -676,7 +708,7 @@ async function nextStep(){
    alert((e.message||"Unable to create invoice.")+" Please try again.");
   }finally{
    btn.disabled = false;
-   btn.textContent = "Continue to Booking Your Seats";
+   btn.textContent = "Create Booking Invoice";
   }
 
   return;
@@ -710,6 +742,7 @@ function safe(v){
  }[c]));
 }
 
+/* REVIEW */
 function buildReview(){
  const counts = getSeatCounts();
  const fare = getFareTotal();
@@ -730,7 +763,23 @@ function buildReview(){
   <strong>Total:</strong> ${formatMoney(fare.total)}`;
 }
 
+/* CREATE BOOKING AND REQUEST INVOICE */
 async function createInvoice(){
+
+ /* Final date check immediately before sending to the server */
+ const today = getKenyaToday();
+
+ updateDateLimits();
+
+ if(!travelDateEl.value || travelDateEl.value<today){
+  throw new Error("The travel date is invalid or in the past. Please go back and select a valid date.");
+ }
+
+ if(tripTypeEl.value==="Return" &&
+    (!returnDateEl.value || returnDateEl.value<travelDateEl.value)){
+  throw new Error("Please select a valid return date.");
+ }
+
  const fare = getFareTotal();
  const type = tripTypeEl.value;
 
@@ -787,37 +836,35 @@ async function createInvoice(){
   );
  }
 
- invoiceLink = result.invoice_url;
- invoiceReference = result.invoice_number||"";
- bookingReference = result.booking_reference||"";
-
  document.getElementById("invoiceMessage").textContent =
   "Booking saved. Opening your ENA COACH invoice…";
 
- window.location.href = invoiceLink;
+ window.location.href = result.invoice_url;
 }
 
-tripTypeEl.addEventListener("change",function(){
- const isReturn = this.value==="Return";
-
- document.getElementById("returnArea").classList.toggle(
-  "hidden",
-  !isReturn
- );
-
- returnDateEl.required = isReturn;
+/* DATE AND TRIP TYPE EVENTS */
+tripTypeEl.addEventListener("change",()=>{
+ updateReturnVisibility();
+ updateDateLimits();
 });
 
-travelDateEl.addEventListener("change",updateDateLimits);
+travelDateEl.addEventListener("change",()=>{
+ updateDateLimits();
 
-returnDateEl.addEventListener("change",function(){
- localToday = getKenyaToday();
+ if(tripTypeEl.value==="Return" && returnDateEl.value &&
+    returnDateEl.value<travelDateEl.value){
+  returnDateEl.value = "";
+  alert("Your return date must be on or after your travel date. Please select it again.");
+ }
+});
 
- const earliest = travelDateEl.value||localToday;
+returnDateEl.addEventListener("change",()=>{
+ const today = getKenyaToday();
+ const earliest = travelDateEl.value || today;
 
- if(this.value && this.value<earliest){
-  alert("Return date cannot be before the travel date.");
-  this.value = "";
+ if(returnDateEl.value && returnDateEl.value<earliest){
+  alert("Return date cannot be before your travel date.");
+  returnDateEl.value = "";
  }
 
  updateDateLimits();
