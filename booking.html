@@ -301,8 +301,8 @@ footer{text-align:center;padding:25px;color:#777;font-size:13px}
 </section>
 
 <div class="buttons" id="navigation">
- <button class="secondary" id="previous" onclick="previousStep()" disabled>Previous</button>
- <button class="primary" id="next" onclick="nextStep()">Next</button>
+ <button type="button" class="secondary" id="previous" disabled>Previous</button>
+ <button type="button" class="primary" id="next">Next</button>
 </div>
 
 </div>
@@ -330,6 +330,9 @@ const passengerNameEl = document.getElementById("passengerName");
 const phoneEl = document.getElementById("phone");
 const emailEl = document.getElementById("email");
 
+const nextButton = document.getElementById("next");
+const previousButton = document.getElementById("previous");
+
 let currentStep = 0;
 let selectedSeats = [];
 let selectedBus = "ENA Coach - Morning";
@@ -350,6 +353,7 @@ function getSeatFare(seat){
 
 function getSeatCounts(){
  const vip = selectedSeats.filter(s => VIP_SEATS.includes(s)).length;
+
  return {
   vip,
   regular:selectedSeats.length-vip
@@ -357,7 +361,11 @@ function getSeatCounts(){
 }
 
 function getFareTotal(){
- const oneLeg = selectedSeats.reduce((sum,s) => sum + getSeatFare(s),0);
+ const oneLeg = selectedSeats.reduce(
+  (sum,s) => sum + getSeatFare(s),
+  0
+ );
+
  const legs = tripTypeEl.value === "Return" ? 2 : 1;
 
  return {
@@ -391,6 +399,7 @@ function getReservedSeats(){
   const reserved = shuffled.slice(0,15);
 
   localStorage.setItem(key,JSON.stringify(reserved));
+
   return reserved;
 
  }catch(e){
@@ -521,6 +530,7 @@ function updateDateLimits(){
  }
 
  const earliestReturn = travelDateEl.value || today;
+
  returnDateEl.min = earliestReturn;
 
  if(returnDateEl.value && returnDateEl.value < earliestReturn){
@@ -542,64 +552,138 @@ function updateReturnVisibility(){
  returnDateEl.required = isReturn;
 }
 
+/* HOMEPAGE PREFILL HELPERS */
+function getFirstParameter(params,names){
+ for(const name of names){
+  const value = params.get(name);
+
+  if(value && value.trim()){
+   return value.trim();
+  }
+ }
+
+ return "";
+}
+
+function selectTown(selectElement,town){
+ if(!town) return false;
+
+ const normalized = town.trim().toLowerCase();
+
+ const matchingOption = [...selectElement.options].find(option=>{
+  return option.value.trim().toLowerCase() === normalized ||
+         option.text.trim().toLowerCase() === normalized;
+ });
+
+ if(!matchingOption) return false;
+
+ selectElement.value = matchingOption.value;
+ return true;
+}
+
 /* PREFILL FROM HOMEPAGE */
 function prefillFromHomepage(){
  const params = new URLSearchParams(window.location.search);
 
- const from = params.get("from") || params.get("origin");
- const to = params.get("to") || params.get("destination");
- const date = params.get("travelDate");
- const returnDate = params.get("returnDate");
- const tripType = params.get("tripType");
+ const from = getFirstParameter(params,[
+  "from",
+  "origin",
+  "departure"
+ ]);
 
- if(from && [...originEl.options].some(o=>o.value===from || o.text===from)){
-  originEl.value = from;
- }
+ const to = getFirstParameter(params,[
+  "to",
+  "destination"
+ ]);
 
- if(to && [...destinationEl.options].some(o=>o.value===to || o.text===to)){
-  destinationEl.value = to;
- }
+ const date = getFirstParameter(params,[
+  "travelDate",
+  "travel_date",
+  "date"
+ ]);
 
+ const returnDate = getFirstParameter(params,[
+  "returnDate",
+  "return_date"
+ ]);
+
+ const tripType = getFirstParameter(params,[
+  "tripType",
+  "trip_type",
+  "journeyType"
+ ]);
+
+ /* Apply the selected route */
+ selectTown(originEl,from);
+ selectTown(destinationEl,to);
+
+ /* Apply the journey type */
  if(tripType){
-  const normalized = tripType.toLowerCase();
+  const normalized = tripType.toLowerCase().replace(/[\s_]/g,"-");
 
-  tripTypeEl.value =
-   normalized==="return" || normalized==="round-trip"
-    ? "Return"
-    : "One Way";
+  if(
+   normalized==="return" ||
+   normalized==="round-trip" ||
+   normalized==="roundtrip"
+  ){
+   tripTypeEl.value = "Return";
+  }else{
+   tripTypeEl.value = "One Way";
+  }
  }
 
  updateReturnVisibility();
- updateDateLimits();
 
+ /* Apply the selected travel date */
  if(date){
   travelDateEl.value = date;
  }
 
+ /* Apply the selected return date */
  if(returnDate){
   returnDateEl.value = returnDate;
  }
 
+ /* Set date restrictions after applying homepage values */
  updateDateLimits();
+
+ /* If the homepage supplied an invalid past date, clear it */
+ const today = getKenyaToday();
+
+ if(travelDateEl.value && travelDateEl.value < today){
+  travelDateEl.value = "";
+  returnDateEl.value = "";
+  updateDateLimits();
+ }
+
+ /* Ensure return date is not before travel date */
+ if(
+  tripTypeEl.value==="Return" &&
+  returnDateEl.value &&
+  travelDateEl.value &&
+  returnDateEl.value<travelDateEl.value
+ ){
+  returnDateEl.value = "";
+  updateDateLimits();
+ }
 }
 
 /* STEP DISPLAY */
 function showStep(){
- steps.forEach((s,i)=>{
-  s.classList.toggle("hidden",i!==currentStep);
+ steps.forEach((section,index)=>{
+  section.classList.toggle("hidden",index!==currentStep);
  });
 
- progress.forEach((b,i)=>{
-  b.classList.toggle("active",i<=currentStep);
+ progress.forEach((bar,index)=>{
+  bar.classList.toggle("active",index<=currentStep);
  });
 
  document.getElementById("stepLabel").textContent =
   "STEP "+(currentStep+1)+" OF 6";
 
- document.getElementById("previous").disabled =
-  currentStep===0;
+ previousButton.disabled = currentStep===0;
 
- document.getElementById("next").textContent =
+ nextButton.textContent =
   currentStep===4 ? "Create Booking Invoice" : "Next";
 
  document.getElementById("navigation").classList.toggle(
@@ -607,7 +691,10 @@ function showStep(){
   currentStep===5
  );
 
- window.scrollTo({top:0,behavior:"smooth"});
+ window.scrollTo({
+  top:0,
+  behavior:"smooth"
+ });
 }
 
 /* VALIDATE EACH BOOKING STEP */
@@ -692,23 +779,24 @@ function validateStep(){
  return true;
 }
 
-/* NAVIGATION */
+/* NEXT STEP */
 async function nextStep(){
  if(!validateStep()) return;
 
  if(currentStep===4){
-  const btn = document.getElementById("next");
-
-  btn.disabled = true;
-  btn.textContent = "Creating invoice…";
+  nextButton.disabled = true;
+  nextButton.textContent = "Creating invoice…";
 
   try{
    await createInvoice();
   }catch(e){
-   alert((e.message||"Unable to create invoice.")+" Please try again.");
+   alert(
+    (e.message||"Unable to create invoice.")+
+    " Please try again."
+   );
   }finally{
-   btn.disabled = false;
-   btn.textContent = "Create Booking Invoice";
+   nextButton.disabled = false;
+   nextButton.textContent = "Create Booking Invoice";
   }
 
   return;
@@ -725,6 +813,7 @@ async function nextStep(){
  }
 }
 
+/* PREVIOUS STEP */
 function previousStep(){
  if(currentStep>0 && currentStep<5){
   currentStep--;
@@ -766,17 +855,20 @@ function buildReview(){
 /* CREATE BOOKING AND REQUEST INVOICE */
 async function createInvoice(){
 
- /* Final date check immediately before sending to the server */
  const today = getKenyaToday();
 
  updateDateLimits();
 
  if(!travelDateEl.value || travelDateEl.value<today){
-  throw new Error("The travel date is invalid or in the past. Please go back and select a valid date.");
+  throw new Error(
+   "The travel date is invalid or in the past. Please go back and select a valid date."
+  );
  }
 
- if(tripTypeEl.value==="Return" &&
-    (!returnDateEl.value || returnDateEl.value<travelDateEl.value)){
+ if(
+  tripTypeEl.value==="Return" &&
+  (!returnDateEl.value || returnDateEl.value<travelDateEl.value)
+ ){
   throw new Error("Please select a valid return date.");
  }
 
@@ -826,7 +918,8 @@ async function createInvoice(){
 
  if(!response.ok || !result.success){
   throw new Error(
-   result.message||"Booking could not be saved. Please check the Worker and database."
+   result.message||
+   "Booking could not be saved. Please check the Worker and database."
   );
  }
 
@@ -851,10 +944,16 @@ tripTypeEl.addEventListener("change",()=>{
 travelDateEl.addEventListener("change",()=>{
  updateDateLimits();
 
- if(tripTypeEl.value==="Return" && returnDateEl.value &&
-    returnDateEl.value<travelDateEl.value){
+ if(
+  tripTypeEl.value==="Return" &&
+  returnDateEl.value &&
+  returnDateEl.value<travelDateEl.value
+ ){
   returnDateEl.value = "";
-  alert("Your return date must be on or after your travel date. Please select it again.");
+
+  alert(
+   "Your return date must be on or after your travel date. Please select it again."
+  );
  }
 });
 
@@ -870,11 +969,21 @@ returnDateEl.addEventListener("change",()=>{
  updateDateLimits();
 });
 
+/* BUTTON EVENTS */
+nextButton.addEventListener("click",nextStep);
+previousButton.addEventListener("click",previousStep);
+
 /* INITIALISE BOOKING PAGE */
-prefillFromHomepage();
-buildSeatMap();
-updateSeatDisplay();
-showStep();
+function initialiseBookingPage(){
+ prefillFromHomepage();
+ buildSeatMap();
+ updateSeatDisplay();
+ updateReturnVisibility();
+ updateDateLimits();
+ showStep();
+}
+
+initialiseBookingPage();
 
 </script>
 </body>
