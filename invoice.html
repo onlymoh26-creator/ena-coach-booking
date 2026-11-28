@@ -218,7 +218,7 @@ button:disabled{
  color:#fff
 }
 
-.print{
+.download{
  background:var(--orange);
  color:#fff
 }
@@ -261,7 +261,10 @@ footer{
  .route{padding:12px;gap:7px}
  .city{font-size:16px}
  .total{justify-content:space-between}
- .actions{display:grid;grid-template-columns:1fr 1fr}
+ .actions{
+  display:grid;
+  grid-template-columns:1fr 1fr
+ }
  .actions button{width:100%}
  .actions .whatsapp{grid-column:1/-1}
 }
@@ -438,12 +441,12 @@ footer{
   View Invoice Online
  </button>
 
- <button class="whatsapp" id="sendWhatsApp" type="button" disabled>
-  Share via WhatsApp
+ <button class="download" id="downloadPDF" type="button" disabled>
+  Download PDF
  </button>
 
- <button class="print" id="printInvoice" type="button" disabled>
-  Print / Save PDF
+ <button class="whatsapp" id="sendWhatsApp" type="button" disabled>
+  Share via WhatsApp
  </button>
 
 </div>
@@ -455,20 +458,24 @@ footer{
 <script>
 "use strict";
 
-const API_BASE="https://ena-coach-booking-api.onlymoh26.workers.dev";
+const API_BASE =
+ "https://ena-coach-booking-api.onlymoh26.workers.dev";
 
-const message=document.getElementById("message");
-const invoice=document.getElementById("invoice");
+const message = document.getElementById("message");
+const invoice = document.getElementById("invoice");
 
-function textValue(obj,keys,fallback="—"){
- for(const key of keys){
-  const value=obj?.[key];
+let invoicePdfUrl = "";
+let invoiceDownloadUrl = "";
 
-  if(
-   value!==undefined &&
-   value!==null &&
-   String(value).trim()!==""
-  ){
+function textValue(obj, keys, fallback = "—") {
+ for (const key of keys) {
+  const value = obj?.[key];
+
+  if (
+   value !== undefined &&
+   value !== null &&
+   String(value).trim() !== ""
+  ) {
    return value;
   }
  }
@@ -476,71 +483,71 @@ function textValue(obj,keys,fallback="—"){
  return fallback;
 }
 
-function money(value){
- const n=Number(value);
+function money(value) {
+ const n = Number(value);
 
  return Number.isFinite(n)
-  ?"KSh "+n.toLocaleString("en-KE")
-  :"KSh —";
+  ? "KSh " + n.toLocaleString("en-KE")
+  : "KSh —";
 }
 
-function displayDate(value){
- if(!value || value==="—")return "—";
+function displayDate(value) {
+ if (!value || value === "—") return "—";
 
- const s=String(value);
- const match=s.match(/^(\d{4})-(\d{2})-(\d{2})/);
+ const s = String(value);
+ const match = s.match(/^(\d{4})-(\d{2})-(\d{2})/);
 
  return match
-  ?`${match[3]}/${match[2]}/${match[1]}`
-  :s;
+  ? `${match[3]}/${match[2]}/${match[1]}`
+  : s;
 }
 
-function setText(id,value){
- document.getElementById(id).textContent=
-  value==null || value===""
-   ?"—"
-   :String(value);
+function setText(id, value) {
+ document.getElementById(id).textContent =
+  value == null || value === ""
+   ? "—"
+   : String(value);
 }
 
-function showError(messageText){
- message.textContent=messageText;
+function showError(messageText) {
+ message.textContent = messageText;
  message.classList.add("error");
 }
 
-async function loadInvoice(){
+async function loadInvoice() {
 
- const params=new URLSearchParams(location.search);
- const token=params.get("token");
+ const params = new URLSearchParams(location.search);
+ const token = params.get("token");
 
- if(!token){
+ if (!token) {
   showError(
    "Invoice link is missing its secure token. Please reopen the invoice link from your booking confirmation."
   );
   return;
  }
 
- try{
+ try {
 
-  const response=await fetch(
-   API_BASE+"/api/invoice?token="+encodeURIComponent(token),
+  const response = await fetch(
+   API_BASE + "/api/invoice?token=" + encodeURIComponent(token),
    {
-    method:"GET",
-    headers:{"Accept":"application/json"},
-    cache:"no-store"
+    method: "GET",
+    headers: {"Accept": "application/json"},
+    cache: "no-store"
    }
   );
 
   let result;
 
-  try{
-   result=await response.json();
-  }catch(e){
+  try {
+   result = await response.json();
+  } catch (e) {
    throw new Error(
     "The booking server returned an unreadable response."
    );
   }
 
-  if(!response.ok || result.success===false){
+  if (!response.ok || result.success === false) {
    throw new Error(
     result.message ||
     result.error ||
@@ -548,86 +555,97 @@ async function loadInvoice(){
    );
   }
 
-  const data=
+  const data =
    result.booking ||
    result.invoice ||
    result.data ||
    result;
 
-  const name=textValue(
+  // Build the direct PDF addresses using the secure token.
+  // Both addresses retrieve the same saved booking record.
+
+  invoicePdfUrl =
+   API_BASE +
+   "/api/invoice.pdf?token=" +
+   encodeURIComponent(token);
+
+  invoiceDownloadUrl =
+   invoicePdfUrl + "&download=1";
+
+  const name = textValue(
    data,
-   ["passenger_name","name","passengerName"]
+   ["passenger_name", "name", "passengerName"]
   );
 
-  const phone=textValue(
+  const phone = textValue(
    data,
-   ["passenger_phone","phone","passengerPhone"]
+   ["passenger_phone", "phone", "passengerPhone"]
   );
 
-  const email=textValue(
+  const email = textValue(
    data,
-   ["passenger_email","email","passengerEmail"]
+   ["passenger_email", "email", "passengerEmail"]
   );
 
-  const from=textValue(
+  const from = textValue(
    data,
-   ["departure","origin","from","from_town"]
+   ["departure", "origin", "from", "from_town"]
   );
 
-  const to=textValue(
+  const to = textValue(
    data,
-   ["destination","to","to_town"]
+   ["destination", "to", "to_town"]
   );
 
-  const travel=textValue(
+  const travel = textValue(
    data,
-   ["travel_date","travelDate","date"]
+   ["travel_date", "travelDate", "date"]
   );
 
-  const ret=textValue(
+  const ret = textValue(
    data,
-   ["return_date","returnDate"],
+   ["return_date", "returnDate"],
    "—"
   );
 
-  const dep=textValue(
+  const dep = textValue(
    data,
-   ["departure_time","departureTime","time"]
+   ["departure_time", "departureTime", "time"]
   );
 
-  const type=textValue(
+  const type = textValue(
    data,
-   ["journey_type","trip_type","tripType"],
-   ret!=="—"?"Return":"One Way"
+   ["journey_type", "trip_type", "tripType"],
+   ret !== "—" ? "Return" : "One Way"
   );
 
-  const bus=textValue(
+  const bus = textValue(
    data,
-   ["bus_name","bus","service","selected_bus"],
+   ["bus_name", "bus", "service", "selected_bus"],
    "ENA COACH"
   );
 
-  const seatsValue=textValue(
+  const seatsValue = textValue(
    data,
-   ["seats","seat_numbers","seatNumbers"],
+   ["seats", "seat_numbers", "seatNumbers"],
    ""
   );
 
-  const seats=Array.isArray(seatsValue)
-   ?seatsValue.join(", ")
-   :String(seatsValue||"—");
+  const seats = Array.isArray(seatsValue)
+   ? seatsValue.join(", ")
+   : String(seatsValue || "—");
 
-  const totalValue=textValue(
+  const totalValue = textValue(
    data,
-   ["total_amount","total","amount","fare_total"],
+   ["total_amount", "total", "amount", "fare_total"],
    null
   );
 
-  const total=totalValue===null
-   ?NaN
-   :Number(totalValue);
+  const total = totalValue === null
+   ? NaN
+   : Number(totalValue);
 
-  const ref=textValue(
+  const ref = textValue(
    data,
    [
     "invoice_number",
@@ -638,88 +656,88 @@ async function loadInvoice(){
    ]
   );
 
-  const issued=textValue(
+  const issued = textValue(
    data,
-   ["issued_at","invoice_date","created_at","createdAt"],
+   ["issued_at", "invoice_date", "created_at", "createdAt"],
    "Not provided by booking record"
   );
 
-  setText("invoiceRef","Invoice reference: "+ref);
+  setText("invoiceRef", "Invoice reference: " + ref);
 
-  setText("name",name);
-  setText("phone",phone);
-  setText("email",email);
+  setText("name", name);
+  setText("phone", phone);
+  setText("email", email);
 
-  setText("from",from);
-  setText("to",to);
+  setText("from", from);
+  setText("to", to);
 
-  setText("travel",displayDate(travel));
-  setText("departure",dep);
+  setText("travel", displayDate(travel));
+  setText("departure", dep);
 
   setText(
    "journeyType",
    String(type).toLowerCase().includes("return")
-    ?"Return"
-    :"One Way"
+    ? "Return"
+    : "One Way"
   );
 
   setText(
    "returnDate",
-   ret==="—"?"—":displayDate(ret)
+   ret === "—" ? "—" : displayDate(ret)
   );
 
-  setText("bus",bus);
-  setText("seats",seats);
+  setText("bus", bus);
+  setText("seats", seats);
 
-  const passengerCount=Array.isArray(data.seats)
-   ?data.seats.length
-   :textValue(
-     data,
-     ["passenger_count","passengers"],
-     ""
-    );
+  const passengerCount = Array.isArray(data.seats)
+   ? data.seats.length
+   : textValue(
+      data,
+      ["passenger_count", "passengers"],
+      ""
+     );
 
   setText(
    "fareDescription",
    `Passenger fare (${passengerCount} seat(s))`
   );
 
-  setText("fare",money(total));
-  setText("total",money(total));
+  setText("fare", money(total));
+  setText("total", money(total));
 
   setText(
    "issued",
-   issued==="Not provided by booking record"
-    ?issued
-    :displayDate(issued)
+   issued === "Not provided by booking record"
+    ? issued
+    : displayDate(issued)
   );
 
-  message.hidden=true;
-  invoice.hidden=false;
+  message.hidden = true;
+  invoice.hidden = false;
 
-  document.getElementById("sendWhatsApp").disabled=false;
-  document.getElementById("viewOnline").disabled=false;
-  document.getElementById("printInvoice").disabled=false;
+  document.getElementById("sendWhatsApp").disabled = false;
+  document.getElementById("viewOnline").disabled = false;
+  document.getElementById("downloadPDF").disabled = false;
 
- }catch(error){
+ } catch (error) {
 
   showError(
-   (error.message||"Unable to load invoice.")+
-   " If this continues, the Worker invoice endpoint or its response fields may need to be checked."
+   (error.message || "Unable to load invoice.") +
+   " Please check the booking server and invoice endpoint."
   );
 
  }
 }
 
 
-/* OPEN THE ACTUAL ONLINE INVOICE */
+/* VIEW THE ACTUAL PDF IN THE BROWSER */
 
-function viewInvoiceOnline(){
+function viewInvoiceOnline() {
 
- const invoiceUrl=location.href;
+ if (!invoicePdfUrl) return;
 
  window.open(
-  invoiceUrl,
+  invoicePdfUrl,
   "_blank",
   "noopener,noreferrer"
  );
@@ -727,22 +745,41 @@ function viewInvoiceOnline(){
 }
 
 
-/* SHARE THE SHORT WHATSAPP MESSAGE */
+/* DOWNLOAD THE ACTUAL PDF FILE */
 
-function sendInvoiceToAgent(){
+function downloadInvoicePDF() {
 
- const agentNumber="254786738701";
+ if (!invoiceDownloadUrl) return;
 
- const invoiceUrl=location.href;
+ const link = document.createElement("a");
 
- const messageText=
-  "Hello ENA COACH, please confirm payment details for my booking.\n\n"+
-  "Invoice: "+invoiceUrl;
+ link.href = invoiceDownloadUrl;
+ link.target = "_blank";
+ link.rel = "noopener";
 
- const whatsappUrl=
-  "https://wa.me/"+
-  agentNumber+
-  "?text="+
+ document.body.appendChild(link);
+ link.click();
+ link.remove();
+
+}
+
+
+/* SHARE THE DIRECT PDF LINK THROUGH WHATSAPP */
+
+function sendInvoiceToAgent() {
+
+ if (!invoicePdfUrl) return;
+
+ const agentNumber = "254786738701";
+
+ const messageText =
+  "Hello ENA COACH, please confirm payment details for my booking.\n\n" +
+  "Invoice: " + invoicePdfUrl;
+
+ const whatsappUrl =
+  "https://wa.me/" +
+  agentNumber +
+  "?text=" +
   encodeURIComponent(messageText);
 
  window.open(
@@ -754,28 +791,19 @@ function sendInvoiceToAgent(){
 }
 
 
-/* PRINT OR SAVE THE FINAL INVOICE AS PDF */
-
-function printInvoice(){
-
- window.print();
-
-}
-
-
 /* BUTTON EVENTS */
 
 document
  .getElementById("viewOnline")
- .addEventListener("click",viewInvoiceOnline);
+ .addEventListener("click", viewInvoiceOnline);
+
+document
+ .getElementById("downloadPDF")
+ .addEventListener("click", downloadInvoicePDF);
 
 document
  .getElementById("sendWhatsApp")
- .addEventListener("click",sendInvoiceToAgent);
-
-document
- .getElementById("printInvoice")
- .addEventListener("click",printInvoice);
+ .addEventListener("click", sendInvoiceToAgent);
 
 
 /* LOAD THE BOOKING INVOICE */
