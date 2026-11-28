@@ -360,7 +360,8 @@ footer{text-align:center;padding:25px;color:#777;font-size:13px}
 <script>
 "use strict";
 
-const API_BASE = "https://ena-coach-booking-api.onlymoh26.workers.dev";
+/* UPDATED ENA COACH API CUSTOM DOMAIN */
+const API_BASE = "https://api.enacoachonline.com";
 
 const VIP_SEATS = [1,2,3,4,5,6,7,8,9,10,11,12];
 const TOTAL_SEATS = 45;
@@ -419,24 +420,10 @@ function getFareTotal(){
   };
 }
 
-/* CHOOSE 12 RANDOM RESERVED SEATS FROM ALL 45 SEATS */
-function getReservedSeats(){
-  const seats = Array.from(
-    {length:TOTAL_SEATS},
-    (_,index)=>index+1
-  );
-
-  /* Fisher-Yates shuffle */
-  for(let i=seats.length-1;i>0;i--){
-    const j=Math.floor(Math.random()*(i+1));
-    [seats[i],seats[j]]=[seats[j],seats[i]];
-  }
-
-  return seats.slice(0,12);
-}
-
-/* A NEW RANDOM SET IS CREATED WHEN THE PAGE LOADS */
-const RESERVED_SEATS = getReservedSeats();
+/* FIXED RESERVED SEATS - SAME FOR EVERY VISITOR */
+const RESERVED_SEATS = [
+  2,5,8,11,14,17,20,23,26,29,32,35,38,41,44
+];
 
 function createSeat(seatNumber){
   const btn = document.createElement("button");
@@ -766,7 +753,6 @@ function validateStep(){
         alert("Return date cannot be before your travel date.");
         returnDateEl.value = "";
         updateDateLimits();
-        returnDateEl.focus();
         return false;
       }
     }
