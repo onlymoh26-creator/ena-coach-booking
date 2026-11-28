@@ -2,1537 +2,1456 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="theme-color" content="#c71920">
-  <meta name="description" content="Book your ENA COACH journey online. Choose your route, travel date and preferred seats with our easy online coach booking experience.">
-  <title>ENA COACH | Online Bus Booking</title>
-
-  <style>
-    :root {
-      --orange: #f47721;
-      --red: #c71920;
-      --red-dark: #a90e17;
-      --black: #171717;
-      --grey-900: #282828;
-      --grey-700: #555b63;
-      --grey-500: #8b929b;
-      --grey-200: #e7e9ec;
-      --grey-100: #f5f6f7;
-      --white: #fff;
-      --radius: 20px;
-      --shadow: 0 16px 45px rgba(22,27,34,.12);
-    }
-
-    * {
-      box-sizing: border-box;
-    }
-
-    html {
-      scroll-behavior: smooth;
-    }
-
-    body {
-      margin: 0;
-      font-family: Arial, Helvetica, sans-serif;
-      color: var(--black);
-      background: #fff;
-      line-height: 1.5;
-    }
-
-    a {
-      color: inherit;
-      text-decoration: none;
-    }
-
-    button, input, select {
-      font: inherit;
-    }
-
-    button, a {
-      -webkit-tap-highlight-color: transparent;
-    }
-
-    .container {
-      width: min(1160px, calc(100% - 36px));
-      margin: 0 auto;
-    }
-
-    /* TOP BAR */
-
-    .topline {
-      background: var(--black);
-      color: #f2f2f2;
-      font-size: 12px;
-    }
-
-    .topline-inner {
-      min-height: 34px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 14px;
-    }
-
-    .topline strong {
-      color: var(--orange);
-    }
-
-    /* HEADER */
-
-    header {
-      background: #fff;
-      border-bottom: 1px solid #eee;
-      position: sticky;
-      top: 0;
-      z-index: 20;
-    }
-
-    .header-inner {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      min-height: 82px;
-      gap: 20px;
-    }
-
-    .brand {
-      display: flex;
-      align-items: center;
-      gap: 11px;
-      min-width: 0;
-    }
-
-    .brand img {
-      width: 68px;
-      height: 58px;
-      object-fit: contain;
-    }
-
-    .brand-name {
-      font-size: 23px;
-      font-weight: 900;
-      letter-spacing: .5px;
-      line-height: 1.05;
-    }
-
-    .brand-slogan {
-      font-size: 10px;
-      color: var(--orange-dark, #d85e0d);
-      letter-spacing: 1.7px;
-      text-transform: uppercase;
-      margin-top: 5px;
-      font-weight: 700;
-    }
-
-    nav {
-      display: flex;
-      align-items: center;
-      gap: 27px;
-      font-size: 14px;
-      font-weight: 700;
-    }
-
-    nav a:hover {
-      color: var(--red);
-    }
-
-    .nav-cta {
-      background: var(--red);
-      color: #fff;
-      padding: 12px 18px;
-      border-radius: 8px;
-    }
-
-    .nav-cta:hover {
-      background: var(--red-dark);
-      color: #fff;
-    }
-
-    .menu-toggle {
-      display: none;
-      border: 1px solid var(--grey-200);
-      background: #fff;
-      border-radius: 8px;
-      padding: 9px 12px;
-      font-size: 22px;
-    }
-
-    /* HERO SECTION */
-
-    .hero {
-      position: relative;
-      color: #fff;
-      background-image:
-        linear-gradient(
-          90deg,
-          rgba(0,0,0,.67) 0%,
-          rgba(0,0,0,.39) 55%,
-          rgba(0,0,0,.23) 100%
-        ),
-        linear-gradient(
-          0deg,
-          rgba(0,0,0,.35),
-          transparent 55%
-        ),
-        url("images/main/main-coach.jpg");
-
-      background-size: cover;
-      background-position: center center;
-      background-repeat: no-repeat;
-      min-height: 610px;
-      display: flex;
-      align-items: flex-start;
-    }
-
-    .hero-inner {
-      width: 100%;
-      padding-top: 48px;
-      padding-bottom: 125px;
-    }
-
-    .eyebrow {
-      color: #f7b64c;
-      font-size: 15px;
-      letter-spacing: 2.5px;
-      font-weight: 800;
-      text-transform: uppercase;
-    }
-
-    .hero h1 {
-      font-size: clamp(38px, 5.5vw, 65px);
-      line-height: 1.13;
-      margin: 20px 0 14px;
-      max-width: 690px;
-      letter-spacing: -1.5px;
-      font-weight: 900;
-    }
-
-    .hero h1 span {
-      color: #fff;
-    }
-
-    .hero-copy {
-      max-width: 540px;
-      color: rgba(255,255,255,.92);
-      font-size: 16px;
-      margin: 0;
-      line-height: 1.7;
-    }
-
-    /* BOOKING SEARCH CARD */
-
-    .booking-wrap {
-      position: relative;
-      z-index: 5;
-      margin-top: -95px;
-    }
-
-    .booking-card {
-      background: #fff;
-      box-shadow: var(--shadow);
-      border-radius: 28px;
-      padding: 30px;
-      max-width: 900px;
-      margin: 0 auto;
-    }
-
-    .trip-tabs {
-      display: inline-flex;
-      align-items: center;
-      gap: 5px;
-      padding: 6px;
-      background: #f5f0eb;
-      border-radius: 50px;
-      margin-bottom: 25px;
-    }
-
-    .trip-tab {
-      border: none;
-      background: transparent;
-      color: #555;
-      padding: 11px 23px;
-      border-radius: 50px;
-      font-weight: 700;
-      cursor: pointer;
-      transition: .2s;
-    }
-
-    .trip-tab.active {
-      background: var(--red);
-      color: #fff;
-    }
-
-    .booking-grid {
-      display: grid;
-      grid-template-columns: repeat(2, 1fr);
-      gap: 19px;
-    }
-
-    .booking-field {
-      display: flex;
-      flex-direction: column;
-      gap: 7px;
-      min-width: 0;
-    }
-
-    .booking-field label {
-      color: #555;
-      font-size: 14px;
-      font-weight: 700;
-    }
-
-    .booking-field select,
-    .booking-field input {
-      width: 100%;
-      height: 63px;
-      border: 1.5px solid #dedbd6;
-      border-radius: 15px;
-      padding: 0 17px;
-      background: #fdfbf7;
-      color: #444;
-      font-size: 16px;
-      outline: none;
-    }
-
-    .booking-field select:focus,
-    .booking-field input:focus {
-      border-color: var(--red);
-      box-shadow: 0 0 0 3px rgba(199,25,32,.08);
-    }
-
-    .return-field[hidden] {
-      display: none;
-    }
-
-    .search-button {
-      width: 100%;
-      min-height: 65px;
-      margin-top: 25px;
-      background: var(--red);
-      color: #fff;
-      border: none;
-      border-radius: 15px;
-      font-size: 18px;
-      font-weight: 800;
-      cursor: pointer;
-      transition: .2s;
-    }
-
-    .search-button:hover {
-      background: var(--red-dark);
-      transform: translateY(-2px);
-    }
-
-    .search-button span {
-      margin-left: 8px;
-      font-size: 22px;
-    }
-
-    /* TRUST STRIP */
-
-    .trust-strip {
-      padding: 43px 0 15px;
-    }
-
-    .trust-grid {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 16px;
-    }
-
-    .trust-item {
-      display: flex;
-      align-items: center;
-      gap: 12px;
-      padding: 16px 18px;
-      border: 1px solid #eceef0;
-      border-radius: 12px;
-    }
-
-    .trust-icon {
-      width: 40px;
-      height: 40px;
-      flex: 0 0 40px;
-      display: grid;
-      place-items: center;
-      border-radius: 11px;
-      background: #fff1e7;
-      color: var(--red);
-      font-size: 19px;
-      font-weight: 900;
-    }
-
-    .trust-item strong {
-      display: block;
-      font-size: 13px;
-    }
-
-    .trust-item small {
-      display: block;
-      color: var(--grey-700);
-      font-size: 11px;
-      margin-top: 3px;
-    }
-
-    /* GENERAL SECTIONS */
-
-    section.content-section {
-      padding: 58px 0;
-    }
-
-    .section-head {
-      text-align: center;
-      max-width: 650px;
-      margin: 0 auto 30px;
-    }
-
-    .section-head h2 {
-      margin: 9px 0 10px;
-      font-size: clamp(26px, 3vw, 36px);
-      letter-spacing: -.7px;
-    }
-
-    .section-head p {
-      color: var(--grey-700);
-      font-size: 14px;
-      margin: 0;
-    }
-
-    /* ROUTES */
-
-    .routes {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 17px;
-    }
-
-    .route-card {
-      border: 1px solid var(--grey-200);
-      border-radius: 14px;
-      padding: 21px;
-      transition: .2s;
-      background: #fff;
-    }
-
-    .route-card:hover {
-      border-color: #f6b17f;
-      box-shadow: 0 10px 28px rgba(0,0,0,.06);
-      transform: translateY(-2px);
-    }
-
-    .route-top {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 12px;
-    }
-
-    .route-top strong {
-      font-size: 16px;
-    }
-
-    .route-tag {
-      font-size: 10px;
-      color: var(--red);
-      background: #fff1e7;
-      padding: 6px 8px;
-      border-radius: 100px;
-      font-weight: 800;
-    }
-
-    .route-line {
-      display: flex;
-      align-items: center;
-      gap: 9px;
-      margin: 16px 0;
-      color: var(--grey-700);
-      font-size: 12px;
-    }
-
-    .route-line .dash {
-      flex: 1;
-      border-top: 1px dashed #c5c9ce;
-      position: relative;
-    }
-
-    .route-line .dash:after {
-      content: "➜";
-      position: absolute;
-      right: -2px;
-      top: -10px;
-      color: var(--red);
-      font-size: 16px;
-    }
-
-    .route-bottom {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 10px;
-    }
-
-    .route-bottom small {
-      color: var(--grey-500);
-      font-size: 11px;
-    }
-
-    .route-bottom a {
-      color: var(--red);
-      font-size: 12px;
-      font-weight: 800;
-    }
-
-    /* HOW IT WORKS */
-
-    .how-section {
-      background: var(--grey-100);
-    }
-
-    .steps {
-      display: grid;
-      grid-template-columns: repeat(4, 1fr);
-      gap: 18px;
-    }
-
-    .step {
-      background: #fff;
-      border-radius: 14px;
-      padding: 22px;
-      border: 1px solid #eceef0;
-    }
-
-    .step-number {
-      width: 36px;
-      height: 36px;
-      display: grid;
-      place-items: center;
-      background: var(--red);
-      color: #fff;
-      border-radius: 10px;
-      font-weight: 900;
-      margin-bottom: 16px;
-    }
-
-    .step h3 {
-      font-size: 16px;
-      margin: 0 0 8px;
-    }
-
-    .step p {
-      font-size: 12px;
-      color: var(--grey-700);
-      margin: 0;
-    }
-
-    /* PHOTO SLIDESHOW */
-
-    .homepage-photo-section {
-      padding: 18px 0;
-    }
-
-    .homepage-photo-section a {
-      display: block;
-      border-radius: 16px;
-      overflow: hidden;
-    }
-
-    .homepage-slideshow-photo {
-      display: block;
-      width: 100%;
-      height: clamp(220px, 48vw, 560px);
-      object-fit: cover;
-      border-radius: 16px;
-    }
-
-    .homepage-photo-section a:focus-visible {
-      outline: 3px solid var(--red);
-      outline-offset: 4px;
-    }
-
-    /* CTA */
-
-    .cta-section {
-      padding: 0 0 60px;
-    }
-
-    .cta-box {
-      background: var(--red);
-      color: #fff;
-      border-radius: 18px;
-      padding: 34px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 20px;
-    }
-
-    .cta-box h2 {
-      margin: 0 0 8px;
-      font-size: 26px;
-    }
-
-    .cta-box p {
-      margin: 0;
-      font-size: 13px;
-      color: rgba(255,255,255,.9);
-    }
-
-    .cta-box a {
-      background: var(--black);
-      color: #fff;
-      padding: 13px 18px;
-      border-radius: 9px;
-      font-size: 13px;
-      font-weight: 800;
-      white-space: nowrap;
-    }
-
-    /* FOOTER */
-
-    footer {
-      background: var(--black);
-      color: #fff;
-      padding: 38px 0 20px;
-    }
-
-    .footer-grid {
-      display: grid;
-      grid-template-columns: 1.5fr 1fr 1fr;
-      gap: 28px;
-    }
-
-    .footer-brand {
-      font-size: 22px;
-      font-weight: 900;
-    }
-
-    .footer-brand span {
-      color: var(--orange);
-    }
-
-    footer p,
-    footer a {
-      color: #bfc2c6;
-      font-size: 12px;
-    }
-
-    footer h3 {
-      font-size: 13px;
-      margin: 0 0 13px;
-    }
-
-    .footer-links {
-      display: grid;
-      gap: 9px;
-    }
-
-    .footer-links a:hover {
-      color: var(--orange);
-    }
-
-    .copyright {
-      border-top: 1px solid #383838;
-      margin-top: 28px;
-      padding-top: 17px;
-      font-size: 11px;
-      color: #8f9296;
-      display: flex;
-      justify-content: space-between;
-      gap: 12px;
-      flex-wrap: wrap;
-    }
-
-    /* WHATSAPP */
-
-    .whatsapp-float {
-      position: fixed;
-      right: 18px;
-      bottom: 18px;
-      z-index: 30;
-      width: 58px;
-      height: 58px;
-      display: grid;
-      place-items: center;
-      background: #20b95a;
-      color: #fff;
-      border-radius: 50%;
-      box-shadow: 0 8px 25px rgba(0,0,0,.2);
-      animation: waBounce 7s infinite;
-    }
-
-    .whatsapp-float:hover {
-      background: #159447;
-    }
-
-    .whatsapp-float svg {
-      width: 31px;
-      height: 31px;
-      fill: currentColor;
-    }
-
-    .whatsapp-float svg .bubble {
-      fill: none;
-      stroke: currentColor;
-      stroke-width: 2.5;
-    }
-
-    .whatsapp-float svg .phone {
-      fill: currentColor;
-    }
-
-    @keyframes waBounce {
-      0%,90%,100% { transform: translateY(0); }
-      92% { transform: translateY(-8px); }
-      94% { transform: translateY(0); }
-      96% { transform: translateY(-4px); }
-      98% { transform: translateY(0); }
-    }
-
-    /* TABLET */
-
-    @media(max-width:850px) {
-      nav {
-        gap: 15px;
-      }
-
-      .routes {
-        grid-template-columns: repeat(2, 1fr);
-      }
-
-      .steps {
-        grid-template-columns: repeat(2, 1fr);
-      }
-
-      .trust-grid {
-        grid-template-columns: 1fr;
-      }
-    }
-
-    /* MOBILE */
-
-    @media(max-width:620px) {
-
-      .topline-inner {
-        justify-content: center;
-        text-align: center;
-      }
-
-      .topline-inner span:last-child {
-        display: none;
-      }
-
-      .header-inner {
-        min-height: 70px;
-      }
-
-      .brand img {
-        width: 48px;
-        height: 45px;
-      }
-
-      .brand-name {
-        font-size: 19px;
-      }
-
-      .brand-slogan {
-        font-size: 8px;
-        letter-spacing: 1.2px;
-      }
-
-      .menu-toggle {
-        display: block;
-      }
-
-      nav {
-        display: none;
-        position: absolute;
-        top: 70px;
-        left: 0;
-        right: 0;
-        background: #fff;
-        padding: 18px;
-        border-bottom: 1px solid #eee;
-        flex-direction: column;
-        align-items: stretch;
-        gap: 16px;
-      }
-
-      nav.open {
-        display: flex;
-      }
-
-      nav a {
-        padding: 5px 0;
-      }
-
-      nav .nav-cta {
-        text-align: center;
-        padding: 12px;
-      }
-
-      /* MOBILE HERO PHOTO */
-
-      .hero {
-        min-height: 680px;
-        background-position: center center;
-        background-image:
-          linear-gradient(
-            90deg,
-            rgba(0,0,0,.57),
-            rgba(0,0,0,.30)
-          ),
-          linear-gradient(
-            0deg,
-            rgba(0,0,0,.32),
-            transparent 65%
-          ),
-          url("images/main/main-coach.jpg");
-      }
-
-      .hero-inner {
-        padding-top: 43px;
-        padding-bottom: 145px;
-      }
-
-      .eyebrow {
-        font-size: 14px;
-        letter-spacing: 2px;
-      }
-
-      .hero h1 {
-        font-size: 37px;
-        line-height: 1.19;
-        margin: 20px 0 13px;
-        max-width: 100%;
-        letter-spacing: -.8px;
-      }
-
-      .hero-copy {
-        font-size: 14px;
-        max-width: 100%;
-      }
-
-      /* MOBILE BOOKING CARD */
-
-      .booking-wrap {
-        margin-top: -125px;
-      }
-
-      .booking-card {
-        padding: 24px 20px 28px;
-        border-radius: 28px;
-      }
-
-      .trip-tabs {
-        margin-bottom: 24px;
-      }
-
-      .trip-tab {
-        padding: 10px 19px;
-        font-size: 14px;
-      }
-
-      .booking-grid {
-        grid-template-columns: 1fr;
-        gap: 19px;
-      }
-
-      .booking-field label {
-        font-size: 14px;
-      }
-
-      .booking-field select,
-      .booking-field input {
-        height: 61px;
-        font-size: 16px;
-      }
-
-      .search-button {
-        min-height: 64px;
-        margin-top: 25px;
-        font-size: 18px;
-      }
-
-      .trust-strip {
-        padding-top: 35px;
-      }
-
-      .routes {
-        grid-template-columns: 1fr;
-      }
-
-      section.content-section {
-        padding: 43px 0;
-      }
-
-      .steps {
-        grid-template-columns: 1fr;
-      }
-
-      .cta-box {
-        flex-direction: column;
-        align-items: flex-start;
-        padding: 25px;
-      }
-
-      .cta-box h2 {
-        font-size: 23px;
-      }
-
-      .cta-box a {
-        width: 100%;
-        text-align: center;
-      }
-
-      .footer-grid {
-        grid-template-columns: 1fr;
-        gap: 22px;
-      }
-
-      .whatsapp-float {
-        right: 12px;
-        bottom: 12px;
-        width: 54px;
-        height: 54px;
-      }
-
-      .homepage-photo-section {
-        padding: 12px 0;
-      }
-
-      .homepage-slideshow-photo {
-        height: 230px;
-        border-radius: 12px;
-      }
-    }
-
-    @media(max-width:360px) {
-      .hero h1 {
-        font-size: 33px;
-      }
-
-      .booking-card {
-        padding: 21px 16px;
-      }
-
-      .trip-tab {
-        padding: 10px 14px;
-      }
-    }
-
-  </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#c71920">
+<meta name="description" content="Book your ENA COACH journey online. Choose your route, travel date and preferred seats with our easy online coach booking experience.">
+<title>ENA COACH | Online Bus Booking</title>
+
+<style>
+:root {
+ --orange:#f47721;
+ --red:#c71920;
+ --red-dark:#a90e17;
+ --black:#171717;
+ --grey-900:#282828;
+ --grey-700:#555b63;
+ --grey-500:#8b929b;
+ --grey-200:#e7e9ec;
+ --grey-100:#f5f6f7;
+ --white:#fff;
+ --radius:20px;
+ --shadow:0 16px 45px rgba(22,27,34,.12);
+}
+
+*{box-sizing:border-box}
+
+html{scroll-behavior:smooth}
+
+body{
+ margin:0;
+ font-family:Arial,Helvetica,sans-serif;
+ color:var(--black);
+ background:#fff;
+ line-height:1.5;
+}
+
+a{color:inherit;text-decoration:none}
+
+button,input,select{font:inherit}
+
+button,a{-webkit-tap-highlight-color:transparent}
+
+.container{
+ width:min(1160px,calc(100% - 36px));
+ margin:0 auto;
+}
+
+/* TOP BAR */
+
+.topline{
+ background:var(--black);
+ color:#f2f2f2;
+ font-size:12px;
+}
+
+.topline-inner{
+ min-height:34px;
+ display:flex;
+ align-items:center;
+ justify-content:space-between;
+ gap:14px;
+}
+
+.topline strong{color:var(--orange)}
+
+/* HEADER */
+
+header{
+ background:#fff;
+ border-bottom:1px solid #eee;
+ position:sticky;
+ top:0;
+ z-index:20;
+}
+
+.header-inner{
+ display:flex;
+ align-items:center;
+ justify-content:space-between;
+ min-height:82px;
+ gap:20px;
+}
+
+.brand{
+ display:flex;
+ align-items:center;
+ gap:11px;
+ min-width:0;
+}
+
+.brand img{
+ width:68px;
+ height:58px;
+ object-fit:contain;
+}
+
+.brand-name{
+ font-size:23px;
+ font-weight:900;
+ letter-spacing:.5px;
+ line-height:1.05;
+}
+
+.brand-slogan{
+ font-size:10px;
+ color:#d85e0d;
+ letter-spacing:1.7px;
+ text-transform:uppercase;
+ margin-top:5px;
+ font-weight:700;
+}
+
+nav{
+ display:flex;
+ align-items:center;
+ gap:27px;
+ font-size:14px;
+ font-weight:700;
+}
+
+nav a:hover{color:var(--red)}
+
+.nav-cta{
+ background:var(--red);
+ color:#fff;
+ padding:12px 18px;
+ border-radius:8px;
+}
+
+.nav-cta:hover{
+ background:var(--red-dark);
+ color:#fff;
+}
+
+.menu-toggle{
+ display:none;
+ border:1px solid var(--grey-200);
+ background:#fff;
+ border-radius:8px;
+ padding:9px 12px;
+ font-size:22px;
+ cursor:pointer;
+}
+
+/* HERO */
+
+.hero{
+ position:relative;
+ color:#fff;
+ background-image:
+  linear-gradient(
+   90deg,
+   rgba(0,0,0,.67) 0%,
+   rgba(0,0,0,.39) 55%,
+   rgba(0,0,0,.23) 100%
+  ),
+  linear-gradient(
+   0deg,
+   rgba(0,0,0,.35),
+   transparent 55%
+  ),
+  url("images/main/main-coach.jpg");
+ background-size:cover;
+ background-position:center center;
+ background-repeat:no-repeat;
+ min-height:610px;
+ display:flex;
+ align-items:flex-start;
+}
+
+.hero-inner{
+ width:100%;
+ padding-top:48px;
+ padding-bottom:125px;
+}
+
+.eyebrow{
+ color:#f7b64c;
+ font-size:15px;
+ letter-spacing:2.5px;
+ font-weight:800;
+ text-transform:uppercase;
+}
+
+.hero h1{
+ font-size:clamp(38px,5.5vw,65px);
+ line-height:1.13;
+ margin:20px 0 14px;
+ max-width:690px;
+ letter-spacing:-1.5px;
+ font-weight:900;
+}
+
+.hero h1 span{color:#fff}
+
+.hero-copy{
+ max-width:540px;
+ color:rgba(255,255,255,.92);
+ font-size:16px;
+ margin:0;
+ line-height:1.7;
+}
+
+/* BOOKING SEARCH CARD */
+
+.booking-wrap{
+ position:relative;
+ z-index:5;
+ margin-top:-95px;
+}
+
+.booking-card{
+ background:#fff;
+ box-shadow:var(--shadow);
+ border-radius:28px;
+ padding:30px;
+ max-width:900px;
+ margin:0 auto;
+}
+
+.trip-tabs{
+ display:inline-flex;
+ align-items:center;
+ gap:5px;
+ padding:6px;
+ background:#f5f0eb;
+ border-radius:50px;
+ margin-bottom:25px;
+}
+
+.trip-tab{
+ border:none;
+ background:transparent;
+ color:#555;
+ padding:11px 23px;
+ border-radius:50px;
+ font-weight:700;
+ cursor:pointer;
+ transition:.2s;
+}
+
+.trip-tab.active{
+ background:var(--red);
+ color:#fff;
+}
+
+.booking-grid{
+ display:grid;
+ grid-template-columns:repeat(2,1fr);
+ gap:19px;
+}
+
+.booking-field{
+ display:flex;
+ flex-direction:column;
+ gap:7px;
+ min-width:0;
+}
+
+.booking-field label{
+ color:#555;
+ font-size:14px;
+ font-weight:700;
+}
+
+.booking-field select,
+.booking-field input{
+ width:100%;
+ height:63px;
+ border:1.5px solid #dedbd6;
+ border-radius:15px;
+ padding:0 17px;
+ background:#fdfbf7;
+ color:#444;
+ font-size:16px;
+ outline:none;
+}
+
+.booking-field select:focus,
+.booking-field input:focus{
+ border-color:var(--red);
+ box-shadow:0 0 0 3px rgba(199,25,32,.08);
+}
+
+.return-field[hidden]{display:none}
+
+.search-button{
+ width:100%;
+ min-height:65px;
+ margin-top:25px;
+ background:var(--red);
+ color:#fff;
+ border:none;
+ border-radius:15px;
+ font-size:18px;
+ font-weight:800;
+ cursor:pointer;
+ transition:.2s;
+}
+
+.search-button:hover{
+ background:var(--red-dark);
+ transform:translateY(-2px);
+}
+
+.search-button span{
+ margin-left:8px;
+ font-size:22px;
+}
+
+/* TRUST STRIP */
+
+.trust-strip{padding:43px 0 15px}
+
+.trust-grid{
+ display:grid;
+ grid-template-columns:repeat(3,1fr);
+ gap:16px;
+}
+
+.trust-item{
+ display:flex;
+ align-items:center;
+ gap:12px;
+ padding:16px 18px;
+ border:1px solid #eceef0;
+ border-radius:12px;
+}
+
+.trust-icon{
+ width:40px;
+ height:40px;
+ flex:0 0 40px;
+ display:grid;
+ place-items:center;
+ border-radius:11px;
+ background:#fff1e7;
+ color:var(--red);
+ font-size:19px;
+ font-weight:900;
+}
+
+.trust-item strong{
+ display:block;
+ font-size:13px;
+}
+
+.trust-item small{
+ display:block;
+ color:var(--grey-700);
+ font-size:11px;
+ margin-top:3px;
+}
+
+/* GENERAL SECTIONS */
+
+section.content-section{padding:58px 0}
+
+.section-head{
+ text-align:center;
+ max-width:650px;
+ margin:0 auto 30px;
+}
+
+.section-head h2{
+ margin:9px 0 10px;
+ font-size:clamp(26px,3vw,36px);
+ letter-spacing:-.7px;
+}
+
+.section-head p{
+ color:var(--grey-700);
+ font-size:14px;
+ margin:0;
+}
+
+/* ROUTES */
+
+.routes{
+ display:grid;
+ grid-template-columns:repeat(3,1fr);
+ gap:17px;
+}
+
+.route-card{
+ border:1px solid var(--grey-200);
+ border-radius:14px;
+ padding:21px;
+ transition:.2s;
+ background:#fff;
+}
+
+.route-card:hover{
+ border-color:#f6b17f;
+ box-shadow:0 10px 28px rgba(0,0,0,.06);
+ transform:translateY(-2px);
+}
+
+.route-top{
+ display:flex;
+ justify-content:space-between;
+ align-items:center;
+ gap:12px;
+}
+
+.route-top strong{font-size:16px}
+
+.route-tag{
+ font-size:10px;
+ color:var(--red);
+ background:#fff1e7;
+ padding:6px 8px;
+ border-radius:100px;
+ font-weight:800;
+}
+
+.route-line{
+ display:flex;
+ align-items:center;
+ gap:9px;
+ margin:16px 0;
+ color:var(--grey-700);
+ font-size:12px;
+}
+
+.route-line .dash{
+ flex:1;
+ border-top:1px dashed #c5c9ce;
+ position:relative;
+}
+
+.route-line .dash:after{
+ content:"➜";
+ position:absolute;
+ right:-2px;
+ top:-10px;
+ color:var(--red);
+ font-size:16px;
+}
+
+.route-bottom{
+ display:flex;
+ justify-content:space-between;
+ align-items:center;
+ gap:10px;
+}
+
+.route-bottom small{
+ color:var(--grey-500);
+ font-size:11px;
+}
+
+.route-bottom a{
+ color:var(--red);
+ font-size:12px;
+ font-weight:800;
+}
+
+/* HOW IT WORKS */
+
+.how-section{background:var(--grey-100)}
+
+.steps{
+ display:grid;
+ grid-template-columns:repeat(4,1fr);
+ gap:18px;
+}
+
+.step{
+ background:#fff;
+ border-radius:14px;
+ padding:22px;
+ border:1px solid #eceef0;
+}
+
+.step-number{
+ width:36px;
+ height:36px;
+ display:grid;
+ place-items:center;
+ background:var(--red);
+ color:#fff;
+ border-radius:10px;
+ font-weight:900;
+ margin-bottom:16px;
+}
+
+.step h3{
+ font-size:16px;
+ margin:0 0 8px;
+}
+
+.step p{
+ font-size:12px;
+ color:var(--grey-700);
+ margin:0;
+}
+
+/* PHOTO SLIDESHOW */
+
+.homepage-photo-section{padding:18px 0}
+
+.homepage-photo-section a{
+ display:block;
+ border-radius:16px;
+ overflow:hidden;
+}
+
+.homepage-slideshow-photo{
+ display:block;
+ width:100%;
+ height:clamp(220px,48vw,560px);
+ object-fit:cover;
+ border-radius:16px;
+}
+
+.homepage-photo-section a:focus-visible{
+ outline:3px solid var(--red);
+ outline-offset:4px;
+}
+
+/* CTA */
+
+.cta-section{padding:0 0 60px}
+
+.cta-box{
+ background:var(--red);
+ color:#fff;
+ border-radius:18px;
+ padding:34px;
+ display:flex;
+ align-items:center;
+ justify-content:space-between;
+ gap:20px;
+}
+
+.cta-box h2{
+ margin:0 0 8px;
+ font-size:26px;
+}
+
+.cta-box p{
+ margin:0;
+ font-size:13px;
+ color:rgba(255,255,255,.9);
+}
+
+.cta-box a{
+ background:var(--black);
+ color:#fff;
+ padding:13px 18px;
+ border-radius:9px;
+ font-size:13px;
+ font-weight:800;
+ white-space:nowrap;
+}
+
+/* FOOTER */
+
+footer{
+ background:var(--black);
+ color:#fff;
+ padding:38px 0 20px;
+}
+
+.footer-grid{
+ display:grid;
+ grid-template-columns:1.5fr 1fr 1fr;
+ gap:28px;
+}
+
+.footer-brand{
+ font-size:22px;
+ font-weight:900;
+}
+
+.footer-brand span{color:var(--orange)}
+
+footer p,
+footer a{
+ color:#bfc2c6;
+ font-size:12px;
+}
+
+footer h3{
+ font-size:13px;
+ margin:0 0 13px;
+}
+
+.footer-links{
+ display:grid;
+ gap:9px;
+}
+
+.footer-links a:hover{color:var(--orange)}
+
+.copyright{
+ border-top:1px solid #383838;
+ margin-top:28px;
+ padding-top:17px;
+ font-size:11px;
+ color:#8f9296;
+ display:flex;
+ justify-content:space-between;
+ gap:12px;
+ flex-wrap:wrap;
+}
+
+/* WHATSAPP FLOATING BUTTON */
+
+.whatsapp-float{
+ position:fixed;
+ right:18px;
+ bottom:18px;
+ z-index:30;
+ width:58px;
+ height:58px;
+ display:grid;
+ place-items:center;
+ background:#25D366;
+ color:#fff;
+ border-radius:50%;
+ box-shadow:0 8px 25px rgba(0,0,0,.2);
+ animation:waBounce 7s infinite;
+ transition:background .2s,transform .2s;
+}
+
+.whatsapp-float:hover{
+ background:#1ebe5d;
+}
+
+.whatsapp-float svg{
+ display:block;
+ width:36px;
+ height:36px;
+}
+
+@keyframes waBounce{
+ 0%,90%,100%{transform:translateY(0)}
+ 92%{transform:translateY(-8px)}
+ 94%{transform:translateY(0)}
+ 96%{transform:translateY(-4px)}
+ 98%{transform:translateY(0)}
+}
+
+/* TABLET */
+
+@media(max-width:850px){
+ nav{gap:15px}
+ .routes{grid-template-columns:repeat(2,1fr)}
+ .steps{grid-template-columns:repeat(2,1fr)}
+ .trust-grid{grid-template-columns:1fr}
+}
+
+/* MOBILE */
+
+@media(max-width:620px){
+
+ .topline-inner{
+  justify-content:center;
+  text-align:center;
+ }
+
+ .topline-inner span:last-child{display:none}
+
+ .header-inner{min-height:70px}
+
+ .brand img{
+  width:48px;
+  height:45px;
+ }
+
+ .brand-name{font-size:19px}
+
+ .brand-slogan{
+  font-size:8px;
+  letter-spacing:1.2px;
+ }
+
+ .menu-toggle{display:block}
+
+ nav{
+  display:none;
+  position:absolute;
+  top:70px;
+  left:0;
+  right:0;
+  background:#fff;
+  padding:18px;
+  border-bottom:1px solid #eee;
+  flex-direction:column;
+  align-items:stretch;
+  gap:16px;
+ }
+
+ nav.open{display:flex}
+
+ nav a{padding:5px 0}
+
+ nav .nav-cta{
+  text-align:center;
+  padding:12px;
+ }
+
+ /* MOBILE HERO */
+
+ .hero{
+  min-height:680px;
+  background-position:center center;
+  background-image:
+   linear-gradient(
+    90deg,
+    rgba(0,0,0,.57),
+    rgba(0,0,0,.30)
+   ),
+   linear-gradient(
+    0deg,
+    rgba(0,0,0,.32),
+    transparent 65%
+   ),
+   url("images/main/main-coach.jpg");
+ }
+
+ .hero-inner{
+  padding-top:43px;
+  padding-bottom:145px;
+ }
+
+ .eyebrow{
+  font-size:14px;
+  letter-spacing:2px;
+ }
+
+ .hero h1{
+  font-size:37px;
+  line-height:1.19;
+  margin:20px 0 13px;
+  max-width:100%;
+  letter-spacing:-.8px;
+ }
+
+ .hero-copy{
+  font-size:14px;
+  max-width:100%;
+ }
+
+ /* MOBILE BOOKING CARD */
+
+ .booking-wrap{margin-top:-125px}
+
+ .booking-card{
+  padding:24px 20px 28px;
+  border-radius:28px;
+ }
+
+ .trip-tabs{margin-bottom:24px}
+
+ .trip-tab{
+  padding:10px 19px;
+  font-size:14px;
+ }
+
+ .booking-grid{
+  grid-template-columns:1fr;
+  gap:19px;
+ }
+
+ .booking-field label{font-size:14px}
+
+ .booking-field select,
+ .booking-field input{
+  height:61px;
+  font-size:16px;
+ }
+
+ .search-button{
+  min-height:64px;
+  margin-top:25px;
+  font-size:18px;
+ }
+
+ .trust-strip{padding-top:35px}
+
+ .routes{grid-template-columns:1fr}
+
+ section.content-section{padding:43px 0}
+
+ .steps{grid-template-columns:1fr}
+
+ .cta-box{
+  flex-direction:column;
+  align-items:flex-start;
+  padding:25px;
+ }
+
+ .cta-box h2{font-size:23px}
+
+ .cta-box a{
+  width:100%;
+  text-align:center;
+ }
+
+ .footer-grid{
+  grid-template-columns:1fr;
+  gap:22px;
+ }
+
+ .whatsapp-float{
+  right:12px;
+  bottom:12px;
+  width:54px;
+  height:54px;
+ }
+
+ .whatsapp-float svg{
+  width:34px;
+  height:34px;
+ }
+
+ .homepage-photo-section{padding:12px 0}
+
+ .homepage-slideshow-photo{
+  height:230px;
+  border-radius:12px;
+ }
+}
+
+@media(max-width:360px){
+
+ .hero h1{font-size:33px}
+
+ .booking-card{padding:21px 16px}
+
+ .trip-tab{padding:10px 14px}
+}
+</style>
 </head>
 
 <body>
 
-  <div class="topline">
-    <div class="container topline-inner">
-      <span><strong>ENA COACH</strong> — Exemplary Service</span>
-      <span>Travel comfortably. Arrive safely.</span>
-    </div>
+<div class="topline">
+ <div class="container topline-inner">
+  <span><strong>ENA COACH</strong> — Exemplary Service</span>
+  <span>Travel comfortably. Arrive safely.</span>
+ </div>
+</div>
+
+<!-- HEADER -->
+
+<header>
+ <div class="container header-inner">
+
+  <a class="brand" href="index.html" aria-label="ENA Coach homepage">
+   <img src="images/ena-coach-logo.png" alt="ENA Coach logo" onerror="this.style.display='none'">
+   <div>
+    <div class="brand-name">ENA COACH</div>
+    <div class="brand-slogan">Exemplary Service</div>
+   </div>
+  </a>
+
+  <button class="menu-toggle" id="menuToggle"
+   aria-label="Open navigation" aria-expanded="false">☰</button>
+
+  <nav id="mainNav">
+   <a href="booking.html">Book a Bus</a>
+   <a href="gallery.html">Gallery</a>
+   <a href="#routes">Our Routes</a>
+   <a href="#how">How It Works</a>
+   <a href="#contact">Contact</a>
+   <a class="nav-cta" href="booking.html">Book Now</a>
+  </nav>
+
+ </div>
+</header>
+
+<main>
+
+<!-- HERO -->
+
+<section class="hero">
+ <div class="container hero-inner">
+
+  <div class="eyebrow">TRAVEL IN COMFORT</div>
+
+  <h1>
+   Your journey<br>
+   across Kenya<br>
+   starts here.
+  </h1>
+
+  <p class="hero-copy">
+   Travel comfortably with ENA COACH.
+   Discover convenient journeys across Kenya
+   with our easy online booking experience.
+  </p>
+
+ </div>
+</section>
+
+<!-- BOOKING SEARCH FORM -->
+
+<section class="container booking-wrap">
+
+ <div class="booking-card">
+
+  <div class="trip-tabs">
+
+   <button type="button"
+    class="trip-tab active"
+    id="oneWayTab"
+    aria-pressed="true">
+    One Way
+   </button>
+
+   <button type="button"
+    class="trip-tab"
+    id="roundTripTab"
+    aria-pressed="false">
+    Round Trip
+   </button>
+
   </div>
 
-  <!-- HEADER -->
-
-  <header>
-    <div class="container header-inner">
-
-      <a class="brand" href="index.html" aria-label="ENA Coach homepage">
-        <img src="images/ena-coach-logo.png" alt="ENA Coach logo" onerror="this.style.display='none'">
-        <div>
-          <div class="brand-name">ENA COACH</div>
-          <div class="brand-slogan">Exemplary Service</div>
-        </div>
-      </a>
-
-      <button class="menu-toggle" id="menuToggle"
-        aria-label="Open navigation" aria-expanded="false">☰</button>
-
-      <nav id="mainNav">
-        <a href="booking.html">Book a Bus</a>
-        <a href="gallery.html">Gallery</a>
-        <a href="#routes">Our Routes</a>
-        <a href="#how">How It Works</a>
-        <a href="#contact">Contact</a>
-        <a class="nav-cta" href="booking.html">Book Now</a>
-      </nav>
-
-    </div>
-  </header>
-
-  <main>
-
-    <!-- HERO WITH EXISTING MAIN PHOTO -->
-
-    <section class="hero">
-
-      <div class="container hero-inner">
-
-        <div class="eyebrow">TRAVEL IN COMFORT</div>
-
-        <h1>
-          Your journey<br>
-          across Kenya<br>
-          starts here.
-        </h1>
-
-        <p class="hero-copy">
-          Travel comfortably with ENA COACH.
-          Discover convenient journeys across Kenya
-          with our easy online booking experience.
-        </p>
-
-      </div>
-
-    </section>
-
-    <!-- BOOKING SEARCH FORM -->
-
-    <section class="container booking-wrap">
-
-      <div class="booking-card">
-
-        <div class="trip-tabs">
-
-          <button type="button"
-            class="trip-tab active"
-            id="oneWayTab"
-            aria-pressed="true">
-            One Way
-          </button>
-
-          <button type="button"
-            class="trip-tab"
-            id="roundTripTab"
-            aria-pressed="false">
-            Round Trip
-          </button>
-
-        </div>
-
-        <form id="homeBookingForm" action="booking.html" method="GET">
-
-          <input type="hidden" name="tripType"
-            id="tripType" value="one-way">
-
-          <div class="booking-grid">
-
-            <div class="booking-field">
-
-              <label for="from">◎ From</label>
-
-              <select id="from" name="from" required>
-                <option value="Nairobi" selected>Nairobi</option>
-                <option value="Mombasa">Mombasa</option>
-                <option value="Kisumu">Kisumu</option>
-                <option value="Eldoret">Eldoret</option>
-                <option value="Nakuru">Nakuru</option>
-                <option value="Kericho">Kericho</option>
-                <option value="Kakamega">Kakamega</option>
-              </select>
-
-            </div>
-
-            <div class="booking-field">
-
-              <label for="to">◎ To</label>
-
-              <select id="to" name="to" required>
-                <option value="Mombasa" selected>Mombasa</option>
-                <option value="Nairobi">Nairobi</option>
-                <option value="Kisumu">Kisumu</option>
-                <option value="Eldoret">Eldoret</option>
-                <option value="Nakuru">Nakuru</option>
-                <option value="Kericho">Kericho</option>
-                <option value="Kakamega">Kakamega</option>
-              </select>
-
-            </div>
-
-            <div class="booking-field">
-
-              <label for="travelDate">▣ Travel date</label>
-
-              <input type="date"
-                id="travelDate"
-                name="travelDate"
-                required>
-
-            </div>
-
-            <div class="booking-field return-field" id="returnField" hidden>
-
-              <label for="returnDate">▣ Return date</label>
-
-              <input type="date"
-                id="returnDate"
-                name="returnDate">
-
-            </div>
-
-          </div>
-
-          <button type="submit" class="search-button">
-            Search Bus <span>→</span>
-          </button>
-
-        </form>
-
-      </div>
-
-    </section>
-
-    <!-- BOOKING BENEFITS -->
-
-    <section class="container trust-strip" aria-label="Booking benefits">
-
-      <div class="trust-grid">
-
-        <div class="trust-item">
-          <div class="trust-icon">✓</div>
-          <div>
-            <strong>Simple Booking</strong>
-            <small>Book your trip in a few steps</small>
-          </div>
-        </div>
-
-        <div class="trust-item">
-          <div class="trust-icon">▦</div>
-          <div>
-            <strong>Choose Your Seat</strong>
-            <small>Select your preferred seat</small>
-          </div>
-        </div>
-
-        <div class="trust-item">
-          <div class="trust-icon">↗</div>
-          <div>
-            <strong>Booking Invoice</strong>
-            <small>Receive your reservation details</small>
-          </div>
-        </div>
-
-      </div>
-
-    </section>
-
-    <!-- HOMEPAGE SLIDESHOW -->
-
-    <section class="homepage-photo-section slideshow-section"
-      id="coachSlideshow">
-
-      <div class="container">
-
-        <a href="gallery.html" aria-label="Open the ENA Coach photo gallery">
-
-          <img id="homepageSlideshowImage"
-            src="images/slideshow/slide-01.jpg"
-            alt="ENA Coach photo"
-            class="homepage-slideshow-photo">
-
-        </a>
-
-      </div>
-
-    </section>
-
-    <!-- POPULAR ROUTES -->
-
-    <section class="content-section" id="routes">
-
-      <div class="container">
-
-        <div class="section-head">
-          <div class="eyebrow">Explore our destinations</div>
-          <h2>Popular Routes</h2>
-          <p>
-            Choose a destination and begin planning your next journey
-            with ENA COACH.
-          </p>
-        </div>
-
-        <div class="routes">
-
-          <article class="route-card">
-            <div class="route-top">
-              <strong>Nairobi to Mombasa</strong>
-              <span class="route-tag">Popular</span>
-            </div>
-            <div class="route-line">
-              <span>Nairobi</span><span class="dash"></span><span>Mombasa</span>
-            </div>
-            <div class="route-bottom">
-              <small>View journey options</small>
-              <a href="booking.html">Book route →</a>
-            </div>
-          </article>
-
-          <article class="route-card">
-            <div class="route-top">
-              <strong>Nairobi to Kisumu</strong>
-              <span class="route-tag">Popular</span>
-            </div>
-            <div class="route-line">
-              <span>Nairobi</span><span class="dash"></span><span>Kisumu</span>
-            </div>
-            <div class="route-bottom">
-              <small>View journey options</small>
-              <a href="booking.html">Book route →</a>
-            </div>
-          </article>
-
-          <article class="route-card">
-            <div class="route-top">
-              <strong>Nairobi to Eldoret</strong>
-              <span class="route-tag">Popular</span>
-            </div>
-            <div class="route-line">
-              <span>Nairobi</span><span class="dash"></span><span>Eldoret</span>
-            </div>
-            <div class="route-bottom">
-              <small>View journey options</small>
-              <a href="booking.html">Book route →</a>
-            </div>
-          </article>
-
-          <article class="route-card">
-            <div class="route-top">
-              <strong>Nairobi to Nakuru</strong>
-              <span class="route-tag">Popular</span>
-            </div>
-            <div class="route-line">
-              <span>Nairobi</span><span class="dash"></span><span>Nakuru</span>
-            </div>
-            <div class="route-bottom">
-              <small>View journey options</small>
-              <a href="booking.html">Book route →</a>
-            </div>
-          </article>
-
-          <article class="route-card">
-            <div class="route-top">
-              <strong>Nairobi to Kericho</strong>
-              <span class="route-tag">Popular</span>
-            </div>
-            <div class="route-line">
-              <span>Nairobi</span><span class="dash"></span><span>Kericho</span>
-            </div>
-            <div class="route-bottom">
-              <small>View journey options</small>
-              <a href="booking.html">Book route →</a>
-            </div>
-          </article>
-
-          <article class="route-card">
-            <div class="route-top">
-              <strong>Nairobi to Kakamega</strong>
-              <span class="route-tag">Popular</span>
-            </div>
-            <div class="route-line">
-              <span>Nairobi</span><span class="dash"></span><span>Kakamega</span>
-            </div>
-            <div class="route-bottom">
-              <small>View journey options</small>
-              <a href="booking.html">Book route →</a>
-            </div>
-          </article>
-
-        </div>
-
-      </div>
-
-    </section>
-
-    <!-- HOW IT WORKS -->
-
-    <section class="content-section how-section" id="how">
-
-      <div class="container">
-
-        <div class="section-head">
-          <div class="eyebrow">Your booking, made easy</div>
-          <h2>How It Works</h2>
-          <p>
-            Follow the booking steps from choosing your trip
-            to receiving your reservation invoice.
-          </p>
-        </div>
-
-        <div class="steps">
-
-          <article class="step">
-            <div class="step-number">01</div>
-            <h3>Search your trip</h3>
-            <p>Choose your departure, destination and travel date.</p>
-          </article>
-
-          <article class="step">
-            <div class="step-number">02</div>
-            <h3>Select your bus</h3>
-            <p>Choose a suitable departure time.</p>
-          </article>
-
-          <article class="step">
-            <div class="step-number">03</div>
-            <h3>Choose your seat</h3>
-            <p>View the coach seat layout and select your preferred seats.</p>
-          </article>
-
-          <article class="step">
-            <div class="step-number">04</div>
-            <h3>Confirm booking</h3>
-            <p>Submit passenger details and receive your booking invoice.</p>
-          </article>
-
-        </div>
-
-      </div>
-
-    </section>
-
-    <!-- FINAL CTA -->
-
-    <section class="container cta-section">
-
-      <div class="cta-box">
-
-        <div>
-          <h2>Ready for your next journey?</h2>
-          <p>Book with ENA COACH — Exemplary Service.</p>
-        </div>
-
-        <a href="booking.html">Start Booking →</a>
-
-      </div>
-
-    </section>
-
-  </main>
-
-  <!-- FOOTER -->
-
-  <footer id="contact">
-
-    <div class="container">
-
-      <div class="footer-grid">
-
-        <div>
-          <div class="footer-brand">ENA <span>COACH</span></div>
-          <p>
-            Exemplary Service<br>
-            Making your journey simple, comfortable and convenient.
-          </p>
-        </div>
-
-        <div>
-          <h3>Quick Links</h3>
-          <div class="footer-links">
-            <a href="booking.html">Book a Bus</a>
-            <a href="gallery.html">Gallery</a>
-            <a href="#routes">Our Routes</a>
-            <a href="#how">How It Works</a>
-          </div>
-        </div>
-
-        <div>
-          <h3>Contact Us</h3>
-          <div class="footer-links">
-            <a href="https://wa.me/254786738701" target="_blank" rel="noopener">
-              WhatsApp: 0786738701
-            </a>
-            <a href="booking.html">Online Booking</a>
-          </div>
-        </div>
-
-      </div>
-
-      <div class="copyright">
-        <span>© <span id="year"></span> ENA COACH. All rights reserved.</span>
-        <span>Exemplary Service</span>
-      </div>
-
+  <form id="homeBookingForm" action="booking.html" method="GET">
+
+   <input type="hidden" name="tripType" id="tripType" value="one-way">
+
+   <div class="booking-grid">
+
+    <div class="booking-field">
+     <label for="from">◎ From</label>
+     <select id="from" name="from" required>
+      <option value="Nairobi" selected>Nairobi</option>
+      <option value="Mombasa">Mombasa</option>
+      <option value="Kisumu">Kisumu</option>
+      <option value="Eldoret">Eldoret</option>
+      <option value="Nakuru">Nakuru</option>
+      <option value="Kericho">Kericho</option>
+      <option value="Kakamega">Kakamega</option>
+     </select>
     </div>
 
-  </footer>
+    <div class="booking-field">
+     <label for="to">◎ To</label>
+     <select id="to" name="to" required>
+      <option value="Mombasa" selected>Mombasa</option>
+      <option value="Nairobi">Nairobi</option>
+      <option value="Kisumu">Kisumu</option>
+      <option value="Eldoret">Eldoret</option>
+      <option value="Nakuru">Nakuru</option>
+      <option value="Kericho">Kericho</option>
+      <option value="Kakamega">Kakamega</option>
+     </select>
+    </div>
 
-  <!-- FLOATING WHATSAPP -->
+    <div class="booking-field">
+     <label for="travelDate">▣ Travel date</label>
+     <input type="date" id="travelDate" name="travelDate" required>
+    </div>
 
-  <a class="whatsapp-float"
-    href="https://wa.me/254786738701"
-    target="_blank"
-    rel="noopener"
-    aria-label="Contact ENA Coach on WhatsApp">
+    <div class="booking-field return-field" id="returnField" hidden>
+     <label for="returnDate">▣ Return date</label>
+     <input type="date" id="returnDate" name="returnDate">
+    </div>
 
-    <svg viewBox="0 0 32 32" aria-hidden="true">
-      <path class="bubble"
-        d="M16 3.2A12.1 12.1 0 0 0 5.6 22L4 28l6.2-1.6A12.2 12.2 0 1 0 16 3.2Z"/>
+   </div>
 
-      <path class="phone"
-        d="M12.1 9.2c-.4-.9-.8-.9-1.2-.9h-1c-.4 0-.9.2-1.3.7-.4.5-1.7 1.6-1.7 4s1.7 4.7 1.9 5c.2.3 3.3 5.2 8.1 7.1 4 1.6 4.8 1.3 5.7 1.2.9-.1 2.9-1.2 3.3-2.4.4-1.2.4-2.2.3-2.4-.1-.2-.4-.3-.9-.6l-3.1-1.5c-.4-.2-.7-.2-1 .3-.3.4-1.2 1.5-1.5 1.8-.3.3-.5.3-.9.1-.4-.2-1.8-.7-3.4-2.1-1.3-1.1-2.2-2.5-2.5-2.9-.3-.4 0-.6.2-.8.2-.2.4-.5.6-.7.2-.3.3-.5.4-.8.1-.3 0-.6-.1-.8l-1.4-3.4Z"/>
-    </svg>
+   <button type="submit" class="search-button">
+    Search Bus <span>→</span>
+   </button>
+
+  </form>
+
+ </div>
+
+</section>
+
+<!-- BOOKING BENEFITS -->
+
+<section class="container trust-strip" aria-label="Booking benefits">
+
+ <div class="trust-grid">
+
+  <div class="trust-item">
+   <div class="trust-icon">✓</div>
+   <div>
+    <strong>Simple Booking</strong>
+    <small>Book your trip in a few steps</small>
+   </div>
+  </div>
+
+  <div class="trust-item">
+   <div class="trust-icon">▦</div>
+   <div>
+    <strong>Choose Your Seat</strong>
+    <small>Select your preferred seat</small>
+   </div>
+  </div>
+
+  <div class="trust-item">
+   <div class="trust-icon">↗</div>
+   <div>
+    <strong>Booking Invoice</strong>
+    <small>Receive your reservation details</small>
+   </div>
+  </div>
+
+ </div>
+
+</section>
+
+<!-- HOMEPAGE SLIDESHOW -->
+
+<section class="homepage-photo-section slideshow-section" id="coachSlideshow">
+
+ <div class="container">
+
+  <a href="gallery.html" aria-label="Open the ENA Coach photo gallery">
+
+   <img id="homepageSlideshowImage"
+    src="images/slideshow/slide-01.jpg"
+    alt="ENA Coach photo"
+    class="homepage-slideshow-photo">
 
   </a>
 
-  <script>
+ </div>
 
-    // MOBILE NAVIGATION
+</section>
 
-    const menuToggle = document.getElementById('menuToggle');
-    const mainNav = document.getElementById('mainNav');
+<!-- POPULAR ROUTES -->
 
-    menuToggle.addEventListener('click', () => {
+<section class="content-section" id="routes">
 
-      const isOpen = mainNav.classList.toggle('open');
+ <div class="container">
 
-      menuToggle.setAttribute('aria-expanded', String(isOpen));
-      menuToggle.textContent = isOpen ? '×' : '☰';
+  <div class="section-head">
+   <div class="eyebrow">Explore our destinations</div>
+   <h2>Popular Routes</h2>
+   <p>
+    Choose a destination and begin planning your next journey
+    with ENA COACH.
+   </p>
+  </div>
 
-    });
+  <div class="routes">
 
-    mainNav.querySelectorAll('a').forEach(link => {
+   <article class="route-card">
+    <div class="route-top">
+     <strong>Nairobi to Mombasa</strong>
+     <span class="route-tag">Popular</span>
+    </div>
+    <div class="route-line">
+     <span>Nairobi</span><span class="dash"></span><span>Mombasa</span>
+    </div>
+    <div class="route-bottom">
+     <small>View journey options</small>
+     <a href="booking.html?from=Nairobi&to=Mombasa">Book route →</a>
+    </div>
+   </article>
 
-      link.addEventListener('click', () => {
+   <article class="route-card">
+    <div class="route-top">
+     <strong>Nairobi to Kisumu</strong>
+     <span class="route-tag">Popular</span>
+    </div>
+    <div class="route-line">
+     <span>Nairobi</span><span class="dash"></span><span>Kisumu</span>
+    </div>
+    <div class="route-bottom">
+     <small>View journey options</small>
+     <a href="booking.html?from=Nairobi&to=Kisumu">Book route →</a>
+    </div>
+   </article>
 
-        mainNav.classList.remove('open');
+   <article class="route-card">
+    <div class="route-top">
+     <strong>Nairobi to Eldoret</strong>
+     <span class="route-tag">Popular</span>
+    </div>
+    <div class="route-line">
+     <span>Nairobi</span><span class="dash"></span><span>Eldoret</span>
+    </div>
+    <div class="route-bottom">
+     <small>View journey options</small>
+     <a href="booking.html?from=Nairobi&to=Eldoret">Book route →</a>
+    </div>
+   </article>
 
-        menuToggle.setAttribute('aria-expanded', 'false');
-        menuToggle.textContent = '☰';
+   <article class="route-card">
+    <div class="route-top">
+     <strong>Nairobi to Nakuru</strong>
+     <span class="route-tag">Popular</span>
+    </div>
+    <div class="route-line">
+     <span>Nairobi</span><span class="dash"></span><span>Nakuru</span>
+    </div>
+    <div class="route-bottom">
+     <small>View journey options</small>
+     <a href="booking.html?from=Nairobi&to=Nakuru">Book route →</a>
+    </div>
+   </article>
 
-      });
+   <article class="route-card">
+    <div class="route-top">
+     <strong>Nairobi to Kericho</strong>
+     <span class="route-tag">Popular</span>
+    </div>
+    <div class="route-line">
+     <span>Nairobi</span><span class="dash"></span><span>Kericho</span>
+    </div>
+    <div class="route-bottom">
+     <small>View journey options</small>
+     <a href="booking.html?from=Nairobi&to=Kericho">Book route →</a>
+    </div>
+   </article>
 
-    });
+   <article class="route-card">
+    <div class="route-top">
+     <strong>Nairobi to Kakamega</strong>
+     <span class="route-tag">Popular</span>
+    </div>
+    <div class="route-line">
+     <span>Nairobi</span><span class="dash"></span><span>Kakamega</span>
+    </div>
+    <div class="route-bottom">
+     <small>View journey options</small>
+     <a href="booking.html?from=Nairobi&to=Kakamega">Book route →</a>
+    </div>
+   </article>
 
-    // CURRENT YEAR
+  </div>
 
-    document.getElementById('year').textContent =
-      new Date().getFullYear();
+ </div>
 
-    // ONE WAY AND ROUND TRIP
+</section>
 
-    const oneWayTab = document.getElementById('oneWayTab');
-    const roundTripTab = document.getElementById('roundTripTab');
+<!-- HOW IT WORKS -->
 
-    const tripTypeInput = document.getElementById('tripType');
-    const returnField = document.getElementById('returnField');
-    const returnDate = document.getElementById('returnDate');
-    const travelDate = document.getElementById('travelDate');
+<section class="content-section how-section" id="how">
 
-    function setTripType(type) {
+ <div class="container">
 
-      const isRoundTrip = type === 'round-trip';
+  <div class="section-head">
+   <div class="eyebrow">Your booking, made easy</div>
+   <h2>How It Works</h2>
+   <p>
+    Follow the booking steps from choosing your trip
+    to receiving your reservation invoice.
+   </p>
+  </div>
 
-      tripTypeInput.value = type;
+  <div class="steps">
 
-      oneWayTab.classList.toggle('active', !isRoundTrip);
-      roundTripTab.classList.toggle('active', isRoundTrip);
+   <article class="step">
+    <div class="step-number">01</div>
+    <h3>Search your trip</h3>
+    <p>Choose your departure, destination and travel date.</p>
+   </article>
 
-      oneWayTab.setAttribute('aria-pressed', String(!isRoundTrip));
-      roundTripTab.setAttribute('aria-pressed', String(isRoundTrip));
+   <article class="step">
+    <div class="step-number">02</div>
+    <h3>Select your bus</h3>
+    <p>Choose a suitable departure time.</p>
+   </article>
 
-      returnField.hidden = !isRoundTrip;
-      returnDate.required = isRoundTrip;
+   <article class="step">
+    <div class="step-number">03</div>
+    <h3>Choose your seat</h3>
+    <p>View the coach seat layout and select your preferred seats.</p>
+   </article>
 
-    }
+   <article class="step">
+    <div class="step-number">04</div>
+    <h3>Confirm booking</h3>
+    <p>Submit passenger details and receive your booking invoice.</p>
+   </article>
 
-    oneWayTab.addEventListener('click', () => {
-      setTripType('one-way');
-    });
+  </div>
 
-    roundTripTab.addEventListener('click', () => {
-      setTripType('round-trip');
-    });
+ </div>
 
-    // DATE VALIDATION
+</section>
 
-    const today = new Date();
-    const localToday = new Date(
-      today.getTime() - today.getTimezoneOffset() * 60000
-    ).toISOString().split('T')[0];
+<!-- FINAL CTA -->
 
-    travelDate.min = localToday;
-    returnDate.min = localToday;
+<section class="container cta-section">
 
-    travelDate.value = localToday;
+ <div class="cta-box">
 
-    travelDate.addEventListener('change', () => {
+  <div>
+   <h2>Ready for your next journey?</h2>
+   <p>Book with ENA COACH — Exemplary Service.</p>
+  </div>
 
-      returnDate.min = travelDate.value;
+  <a href="booking.html">Start Booking →</a>
 
-      if (returnDate.value && returnDate.value < travelDate.value) {
-        returnDate.value = '';
-      }
+ </div>
 
-    });
+</section>
 
-    // PREVENT SAME DEPARTURE AND DESTINATION
+</main>
 
-    const fromSelect = document.getElementById('from');
-    const toSelect = document.getElementById('to');
+<!-- FOOTER -->
 
-    function validateRoute() {
+<footer id="contact">
 
-      toSelect.setCustomValidity(
-        fromSelect.value === toSelect.value
-          ? 'Departure and destination cannot be the same.'
-          : ''
-      );
+ <div class="container">
 
-    }
+  <div class="footer-grid">
 
-    fromSelect.addEventListener('change', validateRoute);
-    toSelect.addEventListener('change', validateRoute);
+   <div>
+    <div class="footer-brand">ENA <span>COACH</span></div>
+    <p>
+     Exemplary Service<br>
+     Making your journey simple, comfortable and convenient.
+    </p>
+   </div>
 
-    // HOMEPAGE BOOKING FORM
+   <div>
+    <h3>Quick Links</h3>
+    <div class="footer-links">
+     <a href="booking.html">Book a Bus</a>
+     <a href="gallery.html">Gallery</a>
+     <a href="#routes">Our Routes</a>
+     <a href="#how">How It Works</a>
+    </div>
+   </div>
 
-    document.getElementById('homeBookingForm')
-      .addEventListener('submit', function(event) {
+   <div>
+    <h3>Contact Us</h3>
+    <div class="footer-links">
+     <a href="https://wa.me/254786738701" target="_blank" rel="noopener">
+      WhatsApp: 0786738701
+     </a>
+     <a href="booking.html">Online Booking</a>
+    </div>
+   </div>
 
-        validateRoute();
+  </div>
 
-        if (!this.checkValidity()) {
-          event.preventDefault();
-          this.reportValidity();
-          return;
-        }
+  <div class="copyright">
+   <span>© <span id="year"></span> ENA COACH. All rights reserved.</span>
+   <span>Exemplary Service</span>
+  </div>
 
-      });
+ </div>
 
-    // HOMEPAGE SLIDESHOW: 12 IMAGES, 7-SECOND INTERVAL
+</footer>
 
-    const slideshowImage =
-      document.getElementById('homepageSlideshowImage');
+<!-- FLOATING WHATSAPP BUTTON -->
 
-    const slideshowPhotos = [
+<a class="whatsapp-float"
+ href="https://wa.me/254786738701"
+ target="_blank"
+ rel="noopener"
+ aria-label="Contact ENA Coach on WhatsApp">
 
-      'images/slideshow/slide-01.jpg',
-      'images/slideshow/slide-02.jpg',
-      'images/slideshow/slide-03.jpg',
-      'images/slideshow/slide-04.jpg',
-      'images/slideshow/slide-05.jpg',
-      'images/slideshow/slide-06.jpg',
-      'images/slideshow/slide-07.jpg',
-      'images/slideshow/slide-08.jpg',
-      'images/slideshow/slide-09.jpg',
-      'images/slideshow/slide-10.jpg',
-      'images/slideshow/slide-11.jpg',
-      'images/slideshow/slide-12.jpg'
+ <svg viewBox="0 0 32 32" aria-hidden="true">
+  <path fill="currentColor"
+   d="M16.04 2.67A13.28 13.28 0 0 0 4.61 22.7L2.67 29.33l6.8-1.78a13.27 13.27 0 1 0 6.57-24.88zm0 24.2c-2.02 0-4-.54-5.73-1.57l-.41-.24-4.03 1.05 1.08-3.93-.27-.43a10.92 10.92 0 1 1 9.36 5.12zm5.99-8.18c-.33-.17-1.96-.97-2.26-1.08-.3-.11-.52-.17-.74.17-.22.33-.85 1.08-1.04 1.3-.19.22-.39.25-.72.08-.33-.17-1.4-.52-2.67-1.65-.99-.88-1.66-1.96-1.85-2.29-.19-.33-.02-.51.14-.68.15-.15.33-.39.5-.58.17-.19.22-.33.33-.55.11-.22.06-.41-.03-.58-.08-.17-.74-1.79-1.02-2.45-.27-.64-.54-.55-.74-.56l-.63-.01c-.22 0-.58.08-.88.41-.3.33-1.15 1.13-1.15 2.75s1.18 3.19 1.35 3.41c.17.22 2.32 3.54 5.62 4.96.79.34 1.4.54 1.88.69.79.25 1.51.22 2.08.13.63-.09 1.96-.8 2.24-1.57.28-.77.28-1.43.19-1.57-.08-.14-.3-.22-.63-.39z"/>
+ </svg>
 
-    ];
+</a>
 
-    let slideshowIndex = 0;
+<script>
 
-    setInterval(() => {
+/* MOBILE NAVIGATION */
 
-      slideshowIndex =
-        (slideshowIndex + 1) % slideshowPhotos.length;
+const menuToggle = document.getElementById('menuToggle');
+const mainNav = document.getElementById('mainNav');
 
-      slideshowImage.src = slideshowPhotos[slideshowIndex];
+menuToggle.addEventListener('click', () => {
+ const isOpen = mainNav.classList.toggle('open');
 
-    }, 7000);
+ menuToggle.setAttribute('aria-expanded',String(isOpen));
+ menuToggle.setAttribute(
+  'aria-label',
+  isOpen ? 'Close navigation' : 'Open navigation'
+ );
+ menuToggle.textContent = isOpen ? '×' : '☰';
+});
 
-  </script>
+mainNav.querySelectorAll('a').forEach(link => {
+ link.addEventListener('click',() => {
+  mainNav.classList.remove('open');
+  menuToggle.setAttribute('aria-expanded','false');
+  menuToggle.setAttribute('aria-label','Open navigation');
+  menuToggle.textContent = '☰';
+ });
+});
+
+/* CURRENT YEAR */
+
+document.getElementById('year').textContent =
+ new Date().getFullYear();
+
+/* ONE WAY AND ROUND TRIP */
+
+const oneWayTab = document.getElementById('oneWayTab');
+const roundTripTab = document.getElementById('roundTripTab');
+
+const tripTypeInput = document.getElementById('tripType');
+const returnField = document.getElementById('returnField');
+const returnDate = document.getElementById('returnDate');
+const travelDate = document.getElementById('travelDate');
+
+function setTripType(type){
+ const isRoundTrip = type === 'round-trip';
+
+ tripTypeInput.value = type;
+
+ oneWayTab.classList.toggle('active',!isRoundTrip);
+ roundTripTab.classList.toggle('active',isRoundTrip);
+
+ oneWayTab.setAttribute('aria-pressed',String(!isRoundTrip));
+ roundTripTab.setAttribute('aria-pressed',String(isRoundTrip));
+
+ returnField.hidden = !isRoundTrip;
+ returnDate.required = isRoundTrip;
+}
+
+oneWayTab.addEventListener('click',()=>{
+ setTripType('one-way');
+});
+
+roundTripTab.addEventListener('click',()=>{
+ setTripType('round-trip');
+});
+
+/* DATE VALIDATION USING KENYA LOCAL DATE */
+
+function getKenyaToday(){
+ const parts = new Intl.DateTimeFormat('en-CA',{
+  timeZone:'Africa/Nairobi',
+  year:'numeric',
+  month:'2-digit',
+  day:'2-digit'
+ }).formatToParts(new Date());
+
+ const year = parts.find(p=>p.type==='year').value;
+ const month = parts.find(p=>p.type==='month').value;
+ const day = parts.find(p=>p.type==='day').value;
+
+ return `${year}-${month}-${day}`;
+}
+
+function updateDateLimits(){
+ const today = getKenyaToday();
+
+ travelDate.min = today;
+ returnDate.min = travelDate.value || today;
+
+ if(travelDate.value && travelDate.value<today){
+  travelDate.value = today;
+ }
+
+ if(returnDate.value &&
+    returnDate.value<(travelDate.value||today)){
+  returnDate.value = '';
+ }
+}
+
+travelDate.value = getKenyaToday();
+updateDateLimits();
+
+travelDate.addEventListener('change',()=>{
+ updateDateLimits();
+});
+
+returnDate.addEventListener('change',()=>{
+ const earliest = travelDate.value || getKenyaToday();
+
+ if(returnDate.value && returnDate.value<earliest){
+  returnDate.setCustomValidity(
+   'Return date cannot be before the travel date.'
+  );
+ }else{
+  returnDate.setCustomValidity('');
+ }
+});
+
+/* PREVENT SAME DEPARTURE AND DESTINATION */
+
+const fromSelect = document.getElementById('from');
+const toSelect = document.getElementById('to');
+
+function validateRoute(){
+ toSelect.setCustomValidity(
+  fromSelect.value===toSelect.value
+   ? 'Departure and destination cannot be the same.'
+   : ''
+ );
+}
+
+fromSelect.addEventListener('change',validateRoute);
+toSelect.addEventListener('change',validateRoute);
+
+/* HOMEPAGE BOOKING FORM */
+
+document.getElementById('homeBookingForm')
+ .addEventListener('submit',function(event){
+
+  validateRoute();
+  updateDateLimits();
+
+  if(returnDate.value &&
+     returnDate.value<travelDate.value){
+   returnDate.setCustomValidity(
+    'Return date cannot be before the travel date.'
+   );
+  }else{
+   returnDate.setCustomValidity('');
+  }
+
+  if(!this.checkValidity()){
+   event.preventDefault();
+   this.reportValidity();
+   return;
+  }
+ });
+
+/* HOMEPAGE SLIDESHOW: 12 IMAGES, 7-SECOND INTERVAL */
+
+const slideshowImage =
+ document.getElementById('homepageSlideshowImage');
+
+const slideshowPhotos = [
+ 'images/slideshow/slide-01.jpg',
+ 'images/slideshow/slide-02.jpg',
+ 'images/slideshow/slide-03.jpg',
+ 'images/slideshow/slide-04.jpg',
+ 'images/slideshow/slide-05.jpg',
+ 'images/slideshow/slide-06.jpg',
+ 'images/slideshow/slide-07.jpg',
+ 'images/slideshow/slide-08.jpg',
+ 'images/slideshow/slide-09.jpg',
+ 'images/slideshow/slide-10.jpg',
+ 'images/slideshow/slide-11.jpg',
+ 'images/slideshow/slide-12.jpg'
+];
+
+let slideshowIndex = 0;
+
+setInterval(()=>{
+ slideshowIndex =
+  (slideshowIndex+1)%slideshowPhotos.length;
+
+ slideshowImage.src = slideshowPhotos[slideshowIndex];
+},7000);
+
+</script>
 
 </body>
 </html>
